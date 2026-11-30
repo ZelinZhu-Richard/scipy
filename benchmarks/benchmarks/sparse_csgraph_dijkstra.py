@@ -266,3 +266,35 @@ class DijkstraWideKeys(Benchmark):
 
     def time_multiple_sources(self, dominant_leaves):
         dijkstra(self.graph, directed=True, indices=self.indices)
+
+
+class DijkstraForests(Benchmark):
+    """Repeated undirected searches, including forest-rejection overhead."""
+
+    params = [['chain', 'random_tree', 'disconnected', 'cycle']]
+    param_names = ['kind']
+
+    def setup(self, kind):
+        n = 100_000
+        require_memory(8 * 16 * n + 80 * n)
+        rng = np.random.default_rng(4567)
+        vertices = np.arange(n, dtype=np.int32)
+        if kind == 'random_tree':
+            cols = vertices[1:]
+            rows = rng.integers(0, cols, dtype=np.int32)
+        elif kind == 'cycle':
+            rows = vertices
+            cols = (vertices + 1) % n
+        else:
+            rows = vertices[:-1]
+            if kind == 'disconnected':
+                # Each source reaches only a ten-vertex component.
+                rows = rows[(rows + 1) % 10 != 0]
+            cols = rows + 1
+        data = rng.uniform(0.25, 1.0, size=rows.size)
+        self.graph = scipy.sparse.csr_array(
+            (data, (rows, cols)), shape=(n, n))
+        self.indices = np.linspace(0, n - 1, 16, dtype=np.int32)
+
+    def time_multiple_sources(self, kind):
+        dijkstra(self.graph, directed=False, indices=self.indices)

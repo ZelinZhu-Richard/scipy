@@ -1,0 +1,702 @@
+{
+  "timestamp_utc": "2026-11-30T22:21:03.072573+00:00",
+  "driver_sha256": "e7e2752d1d1d2c56d34600a40d537251899b6d27b4cd53744f4f749db4208b6b",
+  "benchmark_sha256": "318408545cb290fa2f5a0c4171eba52ed98f5bfb6544c2d829600655adf81a7a",
+  "build_metadata": {
+    "components": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "59f58dcefd7b8eacbaa9274c02cc5f42e30d71ed2362a02cfc97873a38b3d9e9",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+        "input_sha256": {
+          "_shortest_path.pyx": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f"
+        },
+        "binary_sha256": "4080c618cc87e84651ed76a3a813b1b88aea9425d3861ef14175917875c485e7",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825"
+      }
+    },
+    "forest": {
+      "module": "dijkstra_forest_components",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "base_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "59f58dcefd7b8eacbaa9274c02cc5f42e30d71ed2362a02cfc97873a38b3d9e9",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+          "input_sha256": {
+            "_shortest_path.pyx": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f"
+          },
+          "binary_sha256": "4080c618cc87e84651ed76a3a813b1b88aea9425d3861ef14175917875c485e7",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825"
+        }
+      },
+      "source_sha256": "f9f01ef9541daad06d6a80cef37f346bb637969e262f128e1a2aad79b658c36c",
+      "header_sha256": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f",
+      "binary_sha256": "c442075e88d6f841be7461f78366aa0bc9f311aa0ee6fbf4fbe688e8b8e3f6be",
+      "driver_sha256": "eac7e5598e0511e83bb43fdabd004982465c5fdc4b07ce4afe68b48dd4bf6d9e",
+      "kernel_sha256": "d59f137c16304c498676b37a45d8a04975b740b4ff43fa0886ee75a20af46027",
+      "component_ranges": true
+    }
+  },
+  "settings": {
+    "cpu": 4,
+    "repeats": 8,
+    "sample_seconds": 0.025,
+    "alternating_order": true,
+    "extended": true
+  },
+  "verification": {
+    "status": "passed",
+    "queries": 417,
+    "forest_graphs": 200,
+    "cycle_graphs": 4,
+    "strided_readonly_forest_graphs": 67,
+    "seed": 87021
+  },
+  "measurements": [
+    {
+      "kind": "star",
+      "vertices": 300,
+      "min_only": false,
+      "stored_edges": 598,
+      "graph_sha256": "41a340bf34f4f2d00abf5ad1ca430f26ab0ca7caa525ee4a5f420f49ef84803e",
+      "counts": {
+        "components": 40,
+        "forest": 300
+      },
+      "samples": {
+        "components": [
+          0.000619145675,
+          0.0006429679,
+          0.0007234175,
+          0.0006172373750000001,
+          0.000647025225,
+          0.000560397625,
+          0.00058639725,
+          0.0006084411000000001
+        ],
+        "forest": [
+          0.00013724061333333335,
+          0.00013213022,
+          0.00012790386333333333,
+          0.00013777279333333333,
+          0.00012741435333333333,
+          0.00014263385000000002,
+          0.0001396475766666667,
+          0.00013194837666666667
+        ]
+      },
+      "seconds": {
+        "components": 0.000618191525,
+        "forest": 0.00013468541666666667
+      },
+      "speedup": 4.589892063295642
+    },
+    {
+      "kind": "star",
+      "vertices": 300,
+      "min_only": true,
+      "stored_edges": 598,
+      "graph_sha256": "41a340bf34f4f2d00abf5ad1ca430f26ab0ca7caa525ee4a5f420f49ef84803e",
+      "counts": {
+        "components": 400,
+        "forest": 400
+      },
+      "samples": {
+        "components": [
+          0.0001180830075,
+          9.7769475e-05,
+          9.64888875e-05,
+          9.11074475e-05,
+          0.00010966490000000001,
+          0.00010029831500000001,
+          0.0001057024875,
+          9.0996015e-05
+        ],
+        "forest": [
+          8.29524425e-05,
+          9.0886005e-05,
+          9.114048250000001e-05,
+          9.713828000000001e-05,
+          9.38598725e-05,
+          8.98444175e-05,
+          9.929578500000001e-05,
+          9.615761750000001e-05
+        ]
+      },
+      "seconds": {
+        "components": 9.9033895e-05,
+        "forest": 9.25001775e-05
+      },
+      "speedup": 1.070634648241621
+    },
+    {
+      "kind": "star",
+      "vertices": 900,
+      "min_only": false,
+      "stored_edges": 1798,
+      "graph_sha256": "a25e5afc596f2b08bdb9385a1a3e5a91ad1457836fe927a06a146c456eda3d82",
+      "counts": {
+        "components": 6,
+        "forest": 100
+      },
+      "samples": {
+        "components": [
+          0.005294181500000001,
+          0.004635548000000001,
+          0.004616597666666667,
+          0.005215458,
+          0.0046578845,
+          0.0047764086666666665,
+          0.005014360666666667,
+          0.005005228166666667
+        ],
+        "forest": [
+          0.00050012239,
+          0.0005451818000000001,
+          0.0006044666100000001,
+          0.0005494168000000001,
+          0.0005199268100000001,
+          0.00053544175,
+          0.0005121390300000001,
+          0.00053629251
+        ]
+      },
+      "seconds": {
+        "components": 0.004890818416666666,
+        "forest": 0.00053586713
+      },
+      "speedup": 9.126923714590717
+    },
+    {
+      "kind": "star",
+      "vertices": 900,
+      "min_only": true,
+      "stored_edges": 1798,
+      "graph_sha256": "a25e5afc596f2b08bdb9385a1a3e5a91ad1457836fe927a06a146c456eda3d82",
+      "counts": {
+        "components": 200,
+        "forest": 200
+      },
+      "samples": {
+        "components": [
+          0.00015535052000000002,
+          0.00014328347500000002,
+          0.000139569455,
+          0.000141034925,
+          0.00014423197,
+          0.000138075375,
+          0.00013946899000000002,
+          0.000139574555
+        ],
+        "forest": [
+          0.00014000397500000002,
+          0.00015634811500000003,
+          0.00014889577,
+          0.00014894524500000001,
+          0.000149281865,
+          0.00015084082000000002,
+          0.00015091794000000002,
+          0.00013334040500000003
+        ]
+      },
+      "seconds": {
+        "components": 0.00014030474,
+        "forest": 0.000149113555
+      },
+      "speedup": 0.9409254577828285
+    },
+    {
+      "kind": "cycle",
+      "vertices": 300,
+      "min_only": false,
+      "stored_edges": 300,
+      "graph_sha256": "ace3c27e2bf6f8637eed30a6a3162cb75d150fe158157c8e68a2568d502b6a29",
+      "counts": {
+        "components": 50,
+        "forest": 80
+      },
+      "samples": {
+        "components": [
+          0.00052720594,
+          0.00051746872,
+          0.00054385822,
+          0.00053665172,
+          0.00046782580000000006,
+          0.00050378368,
+          0.000508551,
+          0.00049096532
+        ],
+        "forest": [
+          0.000520529075,
+          0.0005186769875,
+          0.0004977532750000001,
+          0.0005375975375,
+          0.0005306173500000001,
+          0.0005378890875,
+          0.0005554920125,
+          0.0005367475125
+        ]
+      },
+      "seconds": {
+        "components": 0.0005130098600000001,
+        "forest": 0.0005336824312500001
+      },
+      "speedup": 0.9612642837022377
+    },
+    {
+      "kind": "cycle",
+      "vertices": 300,
+      "min_only": true,
+      "stored_edges": 300,
+      "graph_sha256": "ace3c27e2bf6f8637eed30a6a3162cb75d150fe158157c8e68a2568d502b6a29",
+      "counts": {
+        "components": 700,
+        "forest": 1000
+      },
+      "samples": {
+        "components": [
+          4.501276285714286e-05,
+          4.300286857142857e-05,
+          4.3696617142857146e-05,
+          5.341607571428571e-05,
+          5.1061345714285715e-05,
+          4.475493428571428e-05,
+          4.399435857142857e-05,
+          4.518802857142857e-05
+        ],
+        "forest": [
+          4.3762423e-05,
+          4.4904278e-05,
+          4.3899852000000005e-05,
+          4.7311207e-05,
+          4.2922249e-05,
+          4.6360256000000004e-05,
+          5.9194687e-05,
+          4.8658169e-05
+        ]
+      },
+      "seconds": {
+        "components": 4.4883848571428576e-05,
+        "forest": 4.5632267e-05
+      },
+      "speedup": 0.9835989207248584
+    },
+    {
+      "kind": "cycle",
+      "vertices": 900,
+      "min_only": false,
+      "stored_edges": 900,
+      "graph_sha256": "bd916d3b70c7bb021febdeff6f674249b3bd9b3bb3db33ede481cf37ff05aaf3",
+      "counts": {
+        "components": 7,
+        "forest": 6
+      },
+      "samples": {
+        "components": [
+          0.004746601428571429,
+          0.005257680714285715,
+          0.004300480428571429,
+          0.004256434428571429,
+          0.004164595857142858,
+          0.0042019305714285715,
+          0.004362087857142857,
+          0.004367188142857143
+        ],
+        "forest": [
+          0.004252391166666667,
+          0.005610406000000001,
+          0.004654859333333333,
+          0.0041309795000000005,
+          0.003912632333333333,
+          0.0043067525,
+          0.004799823833333334,
+          0.004047627666666667
+        ]
+      },
+      "seconds": {
+        "components": 0.004331284142857143,
+        "forest": 0.004279571833333334
+      },
+      "speedup": 1.0120835241322566
+    },
+    {
+      "kind": "cycle",
+      "vertices": 900,
+      "min_only": true,
+      "stored_edges": 900,
+      "graph_sha256": "bd916d3b70c7bb021febdeff6f674249b3bd9b3bb3db33ede481cf37ff05aaf3",
+      "counts": {
+        "components": 600,
+        "forest": 300
+      },
+      "samples": {
+        "components": [
+          8.875836666666667e-05,
+          0.00010690155833333336,
+          9.292758500000001e-05,
+          8.535857500000001e-05,
+          9.2576895e-05,
+          9.425082e-05,
+          8.962999000000001e-05,
+          9.032340333333333e-05
+        ],
+        "forest": [
+          9.071205333333335e-05,
+          8.825909333333334e-05,
+          8.528734666666667e-05,
+          9.036119333333334e-05,
+          9.237880666666667e-05,
+          8.495433e-05,
+          9.258461000000001e-05,
+          9.330818333333335e-05
+        ]
+      },
+      "seconds": {
+        "components": 9.145014916666668e-05,
+        "forest": 9.053662333333334e-05
+      },
+      "speedup": 1.0100901248544465
+    },
+    {
+      "kind": "chain",
+      "vertices": 10000,
+      "min_only": false,
+      "stored_edges": 9999,
+      "graph_sha256": "8b303e77df4f4359ff206c1d79cc08b7a3424272bec30d3c47f3b03936cccb29",
+      "counts": {
+        "components": 4,
+        "forest": 30
+      },
+      "samples": {
+        "components": [
+          0.007631986750000001,
+          0.00711317,
+          0.00716966025,
+          0.00811140525,
+          0.007293794,
+          0.006849890000000001,
+          0.007054630250000001,
+          0.0067563555
+        ],
+        "forest": [
+          0.0012923432000000001,
+          0.0011397889000000002,
+          0.0012201288,
+          0.0014065368333333334,
+          0.0011697666333333333,
+          0.0012774854666666668,
+          0.0013757886666666667,
+          0.0011992702666666667
+        ]
+      },
+      "seconds": {
+        "components": 0.007141415125,
+        "forest": 0.0012488071333333333
+      },
+      "speedup": 5.718589311656185
+    },
+    {
+      "kind": "chain",
+      "vertices": 100000,
+      "min_only": false,
+      "stored_edges": 99999,
+      "graph_sha256": "0644d15fd2d3034916974fd8f94d6ad4dd2024b709797e1a3147741ab9837660",
+      "counts": {
+        "components": 1,
+        "forest": 4
+      },
+      "samples": {
+        "components": [
+          0.07699773500000001,
+          0.07558110700000001,
+          0.108327768,
+          0.08528437800000001,
+          0.068790261,
+          0.072222615,
+          0.07415461500000001,
+          0.06964688200000001
+        ],
+        "forest": [
+          0.012566308250000002,
+          0.011389638,
+          0.01189324225,
+          0.01224790475,
+          0.0121058885,
+          0.012195259750000001,
+          0.011435727750000001,
+          0.01191558675
+        ]
+      },
+      "seconds": {
+        "components": 0.07486786100000001,
+        "forest": 0.012010737625
+      },
+      "speedup": 6.2334107477433145
+    },
+    {
+      "kind": "trees_10",
+      "vertices": 100000,
+      "min_only": false,
+      "stored_edges": 90000,
+      "graph_sha256": "18c9826df9117e5efec603c53143a8dfe2d4b5b0a0390482976fa176850dbfdf",
+      "counts": {
+        "components": 30,
+        "forest": 30
+      },
+      "samples": {
+        "components": [
+          0.0012191209333333335,
+          0.0011646381,
+          0.0010969762333333335,
+          0.0012614624666666666,
+          0.0012913459666666668,
+          0.0012199931666666667,
+          0.0011442095000000002,
+          0.0011614536000000002
+        ],
+        "forest": [
+          0.0011557962,
+          0.0012111031,
+          0.0012183042,
+          0.0016023413666666666,
+          0.0011383953,
+          0.0011802036,
+          0.0011466014,
+          0.0012386406
+        ]
+      },
+      "seconds": {
+        "components": 0.0011918795166666668,
+        "forest": 0.00119565335
+      },
+      "speedup": 0.9968437061349485
+    },
+    {
+      "kind": "trees_1000",
+      "vertices": 100000,
+      "min_only": false,
+      "stored_edges": 99900,
+      "graph_sha256": "90c61ff0a1f92b039c22c969287f3e00e08ebd4171969199db0d31df782afdd4",
+      "counts": {
+        "components": 20,
+        "forest": 20
+      },
+      "samples": {
+        "components": [
+          0.0022384971,
+          0.0020345392,
+          0.001956279,
+          0.00186080375,
+          0.0019375293500000002,
+          0.0019172882000000001,
+          0.0019306666,
+          0.0019163854000000002
+        ],
+        "forest": [
+          0.0016563228500000003,
+          0.0016616643,
+          0.00170788825,
+          0.0016468468,
+          0.0017020748000000003,
+          0.00156665255,
+          0.00164618155,
+          0.0016727579500000003
+        ]
+      },
+      "seconds": {
+        "components": 0.001934097975,
+        "forest": 0.0016589935750000002
+      },
+      "speedup": 1.1658260792239656
+    }
+  ],
+  "limitations": [
+    "One host, isolated extension, focused workload cells."
+  ]
+}

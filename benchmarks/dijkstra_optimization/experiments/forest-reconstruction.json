@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "builder_sha256": "7817ea709252c495ff569ff29d91b0e54f845438b7e9f346654c5370d11a1093",
+  "reconstructions": [
+    {
+      "variant": "initial",
+      "source_sha256": "2b2165235b21ffecc4a52ebce4155d8be88401ae084fd48bb10989802f0579d3",
+      "byte_identical": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/experiments/build_forest.py",
+        "--source-build-dir",
+        "/workspace/scratch/0c12673a9383/builds-components",
+        "--build-dir",
+        "/workspace/scratch/0c12673a9383/weighted_work/forest-reconstruction/initial",
+        "--prepare-only",
+        "--cpu",
+        "6"
+      ]
+    },
+    {
+      "variant": "narrow_timed",
+      "source_sha256": "f9f01ef9541daad06d6a80cef37f346bb637969e262f128e1a2aad79b658c36c",
+      "byte_identical": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/experiments/build_forest.py",
+        "--source-build-dir",
+        "/workspace/scratch/0c12673a9383/builds-components",
+        "--build-dir",
+        "/workspace/scratch/0c12673a9383/weighted_work/forest-reconstruction/narrow_timed",
+        "--prepare-only",
+        "--cpu",
+        "6",
+        "--component-ranges",
+        "--without-zero-reuse-guard"
+      ]
+    },
+    {
+      "variant": "narrow_final",
+      "source_sha256": "f00548c3f9bf9421ff6722a8a5d58acbec4fa64afe1976d8f393699b17b566a9",
+      "byte_identical": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/experiments/build_forest.py",
+        "--source-build-dir",
+        "/workspace/scratch/0c12673a9383/builds-components",
+        "--build-dir",
+        "/workspace/scratch/0c12673a9383/weighted_work/forest-reconstruction/narrow_final",
+        "--prepare-only",
+        "--cpu",
+        "6",
+        "--component-ranges"
+      ]
+    }
+  ]
+}

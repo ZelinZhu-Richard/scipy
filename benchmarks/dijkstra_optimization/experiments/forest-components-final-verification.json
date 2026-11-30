@@ -1,0 +1,212 @@
+{
+  "status": "passed",
+  "driver_sha256": "acb669fd7bf8494941ec1203adc7bf310f3ad6a9364fbcbd3008c698fd1c7bcd",
+  "build_metadata": {
+    "module": "dijkstra_forest_components",
+    "configuration": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "numpy": "2.3.5",
+      "support_scipy": "1.17.0",
+      "cython": "3.3.2",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "extra_compile_args": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++17"
+      ],
+      "compiler_directives": {
+        "language_level": 3,
+        "freethreading_compatible": true
+      },
+      "environment": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CFLAGS": null,
+        "CPPFLAGS": null,
+        "CXXFLAGS": null,
+        "LDFLAGS": null,
+        "LDSHARED": null
+      },
+      "python_build_flags": {
+        "CC": "clang -pthread",
+        "CXX": "clang++ -pthread",
+        "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+        "CCSHARED": "-fPIC",
+        "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+      }
+    },
+    "base_build_metadata": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "59f58dcefd7b8eacbaa9274c02cc5f42e30d71ed2362a02cfc97873a38b3d9e9",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+        "input_sha256": {
+          "_shortest_path.pyx": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f"
+        },
+        "binary_sha256": "4080c618cc87e84651ed76a3a813b1b88aea9425d3861ef14175917875c485e7",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825"
+      }
+    },
+    "source_sha256": "f00548c3f9bf9421ff6722a8a5d58acbec4fa64afe1976d8f393699b17b566a9",
+    "header_sha256": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f",
+    "binary_sha256": "f9731731747b25d849f0ea3ce6a9674645df126b4d98b6af46a01b68747ee486",
+    "driver_sha256": "8f08d0c756bdd302164202ed4469e218ddd450d2e7f266d25221b092f07f2ffa",
+    "kernel_sha256": "d59f137c16304c498676b37a45d8a04975b740b4ff43fa0886ee75a20af46027",
+    "component_ranges": true
+  },
+  "focused": {
+    "status": "passed",
+    "queries": 417,
+    "forest_graphs": 200,
+    "cycle_graphs": 4,
+    "strided_readonly_forest_graphs": 67,
+    "seed": 87021
+  },
+  "all_pairs": [
+    {
+      "kind": "positive",
+      "return_predecessors": false,
+      "status": "passed"
+    },
+    {
+      "kind": "positive",
+      "return_predecessors": true,
+      "status": "passed"
+    },
+    {
+      "kind": "zero",
+      "return_predecessors": false,
+      "status": "passed"
+    },
+    {
+      "kind": "zero",
+      "return_predecessors": true,
+      "status": "passed"
+    },
+    {
+      "kind": "nonfinite",
+      "return_predecessors": false,
+      "status": "passed"
+    },
+    {
+      "kind": "nonfinite",
+      "return_predecessors": true,
+      "status": "passed"
+    }
+  ],
+  "asv": [
+    {
+      "kind": "chain",
+      "shape": [
+        16,
+        100000
+      ],
+      "stored_edges": 99999,
+      "status": "passed"
+    },
+    {
+      "kind": "random_tree",
+      "shape": [
+        16,
+        100000
+      ],
+      "stored_edges": 99999,
+      "status": "passed"
+    },
+    {
+      "kind": "disconnected",
+      "shape": [
+        16,
+        100000
+      ],
+      "stored_edges": 90000,
+      "status": "passed"
+    },
+    {
+      "kind": "cycle",
+      "shape": [
+        16,
+        100000
+      ],
+      "stored_edges": 100000,
+      "status": "passed"
+    }
+  ]
+}

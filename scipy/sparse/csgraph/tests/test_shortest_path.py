@@ -1150,3 +1150,117 @@ def test_shortest_path_explicit_dijkstra_readonly_overwrite():
         assert_array_equal(actual_array, expected_array)
     assert_array_equal(graph, before)
     assert not graph.flags.writeable
+
+
+def _dijkstra_forest_multigraph():
+    tiny = np.nextafter(0., 1.)
+    large = np.finfo(float).max
+    rows = np.array([0, 1, 2, 1, 4, 5, 6, 8, 9, 1, 0, 10, 3, 7, 0, 4, 9, 11])
+    cols = np.array([1, 2, 3, 4, 5, 6, 7, 9, 10, 0, 1, 9, 8, 8, 0, 4, 9, 11])
+    data = np.array([1e16, 1., 1., tiny, large, large, -0., .25, 2.,
+                     1e16 + 4., 1e16 + 8., 3., np.nan, np.inf,
+                     7., np.nan, np.inf, 0.])
+    order = np.argsort(rows, kind='stable')
+    indptr = np.r_[0, np.cumsum(np.bincount(rows, minlength=14))]
+    # Preserve duplicate and opposite-direction edges as separate entries.
+    graph = scipy.sparse.csr_array(
+        (data[order], cols[order], indptr), shape=(14, 14)
+    )
+    weights = np.full((14, 14), np.inf)
+    finite = np.isfinite(data)
+    np.minimum.at(weights, (rows[finite], cols[finite]), data[finite])
+    return graph, weights
+
+
+@pytest.mark.parametrize('layout', ['csr', 'csc', 'strided'])
+@pytest.mark.parametrize('indices', [None, [[0, 3], [4, -7]], [8, 10, 11, 0, 0]])
+@pytest.mark.parametrize('return_predecessors', [False, True])
+def test_dijkstra_forest_multigraph(layout, indices, return_predecessors):
+    graph, weights = _dijkstra_forest_multigraph()
+    weights = np.minimum(weights, weights.T)
+    if layout == 'csc':
+        graph = graph.tocsc()
+    elif layout == 'strided':
+        for name in ('data', 'indices', 'indptr'):
+            original = getattr(graph, name)
+            backing = np.empty(2 * original.size, dtype=original.dtype)
+            backing[::2] = original
+            setattr(graph, name, backing[::2])
+    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
+    for array in (graph.data, graph.indices, graph.indptr):
+        array.flags.writeable = False
+    sources = np.arange(14) if indices is None else np.asarray(indices) % 14
+    # Scalar queries exercise the general priority queue independently of
+    # preprocessing shared by multiple source rows.
+    expected = np.stack([dijkstra(graph, directed=False, indices=int(source))
+                         for source in sources.ravel()])
+    expected = expected.reshape(sources.shape + (14,))
+    actual = dijkstra(graph, directed=False, indices=indices,
+                      return_predecessors=return_predecessors)
+    distances = actual[0] if return_predecessors else actual
+    assert_array_equal(distances, expected)
+    if return_predecessors:
+        _check_dijkstra_paths(weights, sources.ravel(), actual, False)
+    if indices is None:
+        # Preserve source-to-target addition order, including overflow.
+        assert distances[0, 3] == 1e16
+        assert distances[3, 0] == 1e16 + 2.
+        assert distances[4, 1] == np.nextafter(0., 1.)
+        assert distances[4, 6] == np.inf
+        assert distances[6, 7] == 0.
+        assert distances[3, 8] == np.inf
+    for actual_array, original in zip(
+            (graph.data, graph.indices, graph.indptr), before):
+        assert_array_equal(actual_array, original)
+        assert actual_array.dtype == original.dtype
+        assert not actual_array.flags.writeable
+
+
+@pytest.mark.parametrize('indices', [[0, 3], [0, 4], [4, 0], [4, 6], [7, 7]])
+def test_dijkstra_forest_queried_components(indices):
+    # A cycle in an unqueried component cannot affect a tree query. A cycle
+    # discovered after an earlier tree component must leave clean fallback
+    # state for every requested row.
+    graph = scipy.sparse.csr_array(
+        ([2., 3., 4., 1.25, 2.5, .75, 5.],
+         ([0, 1, 1, 4, 5, 6, 8], [1, 2, 3, 5, 6, 4, 9])), shape=(10, 10)
+    )
+    expected = bellman_ford(graph, directed=False, indices=indices)
+    actual = dijkstra(graph, directed=False, indices=indices,
+                      return_predecessors=True)
+    assert_array_equal(actual[0], expected)
+    weights = graph.toarray()
+    weights[weights == 0] = np.inf
+    weights = np.minimum(weights, weights.T)
+    _check_dijkstra_paths(weights, np.asarray(indices), actual, False)
+
+
+@pytest.mark.parametrize('options', [
+    {'directed': True},
+    {'limit': 0.},
+    {'limit': .5},
+    {'limit': 1e16},
+    {'limit': np.nan},
+    {'min_only': True},
+    {'min_only': True, 'limit': 1e16},
+    {'unweighted': True},
+])
+def test_dijkstra_forest_other_query_modes(options):
+    graph, weights = _dijkstra_forest_multigraph()
+    indices = np.array([[0, 3], [4, 0]])
+    kwargs = dict(directed=False)
+    kwargs.update(options)
+    min_only = kwargs.pop('min_only', False)
+    expected = np.stack([dijkstra(graph, indices=int(source), **kwargs)
+                         for source in indices.ravel()])
+    expected = (expected.min(axis=0) if min_only
+                else expected.reshape(indices.shape + (14,)))
+    actual = dijkstra(graph, indices=indices, min_only=min_only,
+                      return_predecessors=True, **kwargs)
+    assert_array_equal(actual[0], expected)
+    if kwargs.get('unweighted', False):
+        stored = graph.tocoo()
+        weights[stored.row, stored.col] = 1.
+    if not kwargs['directed']:
+        weights = np.minimum(weights, weights.T)
+    _check_dijkstra_paths(weights, indices.ravel(), actual, min_only)

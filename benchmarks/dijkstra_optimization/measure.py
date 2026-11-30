@@ -31,7 +31,8 @@ REPO = Path(__file__).resolve().parents[2]
 PRIMARY = ('Dijkstra', 'DijkstraDensity')
 SPARSE = ('DijkstraSparse', 'DijkstraLimited', 'DijkstraDuplicateSources',
           'DijkstraRepeatedSources', 'DijkstraUnitFrontier',
-          'DijkstraZeroWeightConnectivity', 'DijkstraWideKeys')
+          'DijkstraZeroWeightConnectivity', 'DijkstraWideKeys',
+          'DijkstraForests')
 
 
 def command_output(command):
