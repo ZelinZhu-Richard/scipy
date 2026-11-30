@@ -210,3 +210,25 @@ class DijkstraUnitFrontier(Benchmark):
     def time_multiple_sources(self, degree):
         dijkstra(self.graph, indices=self.indices, directed=True,
                  unweighted=False)
+
+
+class DijkstraZeroWeightConnectivity(Benchmark):
+    """All-pairs queries with connected or disconnected zero-weight edges."""
+
+    params = [['connected', 'disconnected', 'positive']]
+    param_names = ['kind']
+
+    def setup(self, kind):
+        n = 1000
+        rng = np.random.default_rng(1234)
+        self.graph = scipy.sparse.random_array(
+            shape=(n, n), density=0.02, format='csr', rng=rng,
+            data_sampler=lambda size: rng.uniform(0.25, 1, size=size))
+        # Explicit zeros form an undirected spanning path. Set them after
+        # constructing CSR so any random edges at those positions are replaced.
+        self.graph.setdiag(0 if kind != 'positive' else 0.5, k=1)
+        if kind == 'disconnected':
+            self.graph[n // 2 - 1, n // 2] = 0.5
+
+    def time_all_pairs(self, kind):
+        dijkstra(self.graph, directed=False)

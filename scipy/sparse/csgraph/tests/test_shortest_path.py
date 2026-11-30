@@ -808,3 +808,126 @@ def test_dijkstra_unit_weight_all_sources(min_only):
     expected = np.zeros(6) if min_only else np.ones((6, 6)) - np.eye(6)
     assert_array_equal(result[0], expected)
     _check_dijkstra_paths(np.ones((6, 6)), np.arange(6), result, min_only)
+
+
+def _dijkstra_zero_component_graph():
+    # The zero edges connect all vertices only when directions are ignored.
+    # Other stored edges include finite, infinite, and NaN weights.
+    return scipy.sparse.csr_array(
+        ([0., 0., 0., -0., 0., 0., 3., np.inf, np.nan, -0., 0.],
+         ([0, 2, 2, 4, 5, 6, 0, 6, 1, 2, 0],
+          [1, 1, 3, 3, 4, 5, 4, 0, 5, 2, 2])), shape=(7, 7)
+    )
+
+
+@pytest.mark.parametrize('limit', [0., 1.5, np.inf, np.nan])
+@pytest.mark.parametrize('sparse_format', ['csr', 'csc'])
+def test_dijkstra_zero_component_all_pairs(limit, sparse_format):
+    graph = _dijkstra_zero_component_graph().asformat(sparse_format)
+    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
+    for array in (graph.data, graph.indices, graph.indptr):
+        array.flags.writeable = False
+    result = dijkstra(graph, directed=False, limit=limit)
+    expected = np.zeros((7, 7))
+    if np.isnan(limit):
+        expected.fill(np.inf)
+        np.fill_diagonal(expected, 0)
+    assert_array_equal(result, expected)
+    assert not np.any(np.signbit(result))
+    for actual, original in zip((graph.data, graph.indices, graph.indptr), before):
+        assert_array_equal(actual, original)
+
+
+@pytest.mark.parametrize('limit', [0., 2., 2.5, np.inf, np.nan])
+@pytest.mark.parametrize('bridge_weight', [2.5, np.nextafter(0., 1.)])
+def test_dijkstra_zero_component_disconnected(limit, bridge_weight):
+    graph = _dijkstra_zero_component_graph()
+    graph[4, 3] = bridge_weight
+    # Positive edges now connect two distinct zero-weight components.
+    expected = bellman_ford(graph, directed=False)
+    expected = np.where(expected <= limit, expected, np.inf)
+    np.fill_diagonal(expected, 0)
+    result = dijkstra(graph, directed=False, limit=limit)
+    assert_array_equal(result, expected)
+
+
+@pytest.mark.parametrize('directed, min_only, indices', [
+    (True, False, None),
+    (False, False, None),
+    (False, False, [0, 4, 0]),
+    (False, False, -1),
+    (False, True, None),
+    (False, True, [0, 4, 0]),
+])
+@pytest.mark.parametrize('limit', [0., np.inf, np.nan])
+def test_dijkstra_zero_component_query_modes(directed, min_only, indices, limit):
+    graph = _dijkstra_zero_component_graph()
+    normalized = (np.arange(7) if indices is None
+                  else np.asarray(indices, dtype=int).ravel() % 7)
+    expected = bellman_ford(graph, directed=directed)[normalized]
+    expected = np.where(expected <= limit, expected, np.inf)
+    expected[np.arange(len(normalized)), normalized] = 0
+    if min_only:
+        expected = expected.min(axis=0)
+    elif np.ndim(indices) == 0 and indices is not None:
+        expected = expected[0]
+    result = dijkstra(graph, directed=directed, indices=indices, limit=limit,
+                      min_only=min_only, return_predecessors=True)
+    assert_array_equal(result[0], expected)
+    assert_array_equal(dijkstra(graph, directed=directed, indices=indices,
+                                limit=limit, min_only=min_only), expected)
+    weights = np.full((7, 7), np.inf)
+    coo = graph.tocoo()
+    finite = np.isfinite(coo.data)
+    np.minimum.at(weights, (coo.row[finite], coo.col[finite]), coo.data[finite])
+    if not directed:
+        weights = np.minimum(weights, weights.T)
+    _check_dijkstra_paths(weights, normalized, result, min_only)
+
+
+@pytest.mark.parametrize('n', [1, 5])
+@pytest.mark.parametrize('sparse_input', [True, False])
+def test_dijkstra_zero_non_edges(n, sparse_input):
+    graph = (scipy.sparse.csr_array((n, n)) if sparse_input
+             else np.zeros((n, n)))
+    expected = np.full((n, n), np.inf)
+    np.fill_diagonal(expected, 0)
+    assert_array_equal(dijkstra(graph, directed=False), expected)
+
+
+@pytest.mark.parametrize('limit', [0., np.nextafter(0., 1.), 1., np.inf, np.nan])
+def test_dijkstra_zero_components_floating_point(limit):
+    # Reversing the nonzero additions changes rounding. Zero-connected rows
+    # agree exactly, but the entire floating-point distance matrix need not
+    # be symmetric, even though the graph is undirected.
+    graph = scipy.sparse.csr_array(
+        ([0., 1e16, 1., 1., 1., 0., np.nextafter(0., 1.)],
+         (np.arange(7), np.arange(1, 8))), shape=(8, 8)
+    )
+    expected = np.stack([dijkstra(graph, directed=False, indices=source,
+                                  limit=limit) for source in range(8)])
+    result = dijkstra(graph, directed=False, limit=limit)
+    assert_array_equal(result, expected)
+    if np.isinf(limit):
+        assert expected[0, 5] != expected[5, 0]
+        assert_array_equal(expected[0], expected[1])
+        assert_array_equal(expected[5], expected[6])
+
+
+@pytest.mark.parametrize('limit', [0., 1., 3., np.inf, np.nan])
+def test_dijkstra_interleaved_zero_components(limit):
+    # Component members are interleaved by index; the final vertex is isolated.
+    graph = scipy.sparse.csr_array(
+        ([0., 0., 0., 0., 0., 0., 0., 2.5, 1., 7.],
+         ([5, 9, 7, 4, 6, 3, 8, 9, 4, 2],
+          [0, 5, 1, 7, 2, 6, 3, 7, 8, 0])), shape=(11, 11)
+    )
+    component_distances = np.array([[0., 2.5, 3.5, np.inf],
+                                    [2.5, 0., 1., np.inf],
+                                    [3.5, 1., 0., np.inf],
+                                    [np.inf, np.inf, np.inf, 0.]])
+    components = np.array([0, 1, 2, 2, 1, 0, 2, 1, 2, 0, 3])
+    expected = component_distances[components[:, None], components]
+    expected = np.where(expected <= limit, expected, np.inf)
+    np.fill_diagonal(expected, 0)
+    assert_array_equal(dijkstra(graph, directed=False, limit=limit), expected)

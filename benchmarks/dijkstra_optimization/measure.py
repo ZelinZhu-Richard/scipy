@@ -30,7 +30,8 @@ import scipy
 REPO = Path(__file__).resolve().parents[2]
 PRIMARY = ('Dijkstra', 'DijkstraDensity')
 SPARSE = ('DijkstraSparse', 'DijkstraLimited', 'DijkstraDuplicateSources',
-          'DijkstraRepeatedSources', 'DijkstraUnitFrontier')
+          'DijkstraRepeatedSources', 'DijkstraUnitFrontier',
+          'DijkstraZeroWeightConnectivity')
 
 
 def command_output(command):

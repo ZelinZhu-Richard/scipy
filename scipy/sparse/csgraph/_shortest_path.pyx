@@ -27,7 +27,8 @@ cimport cython
 from libc.math cimport INFINITY
 
 from libcpp.algorithm cimport lower_bound
-from libcpp.queue cimport priority_queue
+from libcpp.optional cimport optional
+from cython.operator cimport dereference
 from libcpp.pair cimport pair
 from libcpp.vector cimport vector
 
@@ -611,7 +612,8 @@ def dijkstra(csgraph, directed=True, indices=None,
     # validate csgraph and convert to csr
     csgraph = validate_graph(csgraph, directed, DTYPE, dense_output=False)
 
-    if np.any(csgraph.data < 0):
+    cdef bint negative_weights = np.any(csgraph.data < 0)
+    if negative_weights:
         warnings.warn("Graph has negative weights: dijkstra will give "
                       "inaccurate results if the graph contains negative "
                       "cycles. Consider johnson or bellman_ford.")
@@ -674,6 +676,8 @@ def dijkstra(csgraph, directed=True, indices=None,
     # A bounded query can visit far fewer edges than this scan would read.
     cdef bint unit_weights = unweighted or (
         limitf == INFINITY and _dijkstra_is_unit_weight(csgraph.data))
+    cdef bint use_radix = (not negative_weights
+                           and dijkstra_radix_heap_supported())
     csr_data = csgraph.data
     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
 
@@ -697,13 +701,13 @@ def dijkstra(csgraph, directed=True, indices=None,
                     csr_data, csr_indices, csr_indptr,
                     csrT_data, csrT_indices, csrT_indptr,
                     dist_matrix, predecessor_matrix, source_matrix,
-                    limitf, deduplicate_sources=True)
+                    limitf, deduplicate_sources=True, use_radix=use_radix)
     else:
         _dijkstra_multi_separate(
             indices, csr_data, csr_indices, csr_indptr,
             csrT_data, csrT_indices, csrT_indptr,
             dist_matrix, predecessor_matrix, source_matrix,
-            limitf, unit_weights)
+            limitf, unit_weights, use_radix)
 
     if return_predecessors:
         if min_only:
@@ -719,7 +723,26 @@ def dijkstra(csgraph, directed=True, indices=None,
 
 ctypedef unsigned int uint_t
 ctypedef pair[DTYPE_t, uint_t] dist_index_pair_t
-ctypedef priority_queue[dist_index_pair_t] dijkstra_queue_t
+cdef extern from "dijkstra_radix_heap.h" namespace "scipy::sparse::csgraph" nogil:
+    bint dijkstra_radix_heap_supported() noexcept
+
+    cdef cppclass DijkstraBinaryHeap:
+        DijkstraBinaryHeap() except +
+        size_t size() noexcept
+        void push(const dist_index_pair_t&) except +
+        dist_index_pair_t top() noexcept
+        void pop() noexcept
+
+    cdef cppclass DijkstraRadixHeap:
+        DijkstraRadixHeap() noexcept
+        size_t size() noexcept
+        void push(const dist_index_pair_t&) except +
+        dist_index_pair_t top() except +
+        void pop() noexcept
+
+ctypedef fused dijkstra_queue_t:
+    DijkstraBinaryHeap
+    DijkstraRadixHeap
 
 
 @cython.boundscheck(False)
@@ -804,7 +827,7 @@ cdef void _dijkstra_unweighted(
 
 
 @cython.boundscheck(False)
-cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
+cdef int _dijkstra_scan_heap(dijkstra_queue_t &heap,
                          dist_index_pair_t v,
                          const double[:] csr_weights,
                          const int[:] csr_indices,
@@ -814,7 +837,7 @@ cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
                          int return_pred,
                          int[:] sources,
                          int return_source,
-                         DTYPE_t limit) noexcept nogil:
+                         DTYPE_t limit) except -1 nogil:
     cdef:
         ITYPE_t j
         unsigned int j_current
@@ -836,10 +859,12 @@ cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
                     pred[j_current] = v.second
                 if return_source:
                     sources[j_current] = sources[v.second]
+    return 0
 
 
 @cython.boundscheck(False)
-cdef int _dijkstra(
+cdef int _dijkstra_run(
+            dijkstra_queue_t &heap,
             const int[:] source_indices,
             const double[:] csr_weights,
             const int[:] csr_indices,
@@ -860,9 +885,6 @@ cdef int _dijkstra(
         bint return_sources = (sources.shape[0] > 0)
         bint directed = (csrT_weights.shape[0] == 0)
 
-        # pairs of {-distance, vertex index} will be pushed
-        # to treat it as a min-heap instead of max-heap
-        dijkstra_queue_t heap = dijkstra_queue_t()
         dist_index_pair_t v
 
     if return_pred and pred.shape[0] != N:
@@ -894,8 +916,7 @@ cdef int _dijkstra(
         # after v was pushed to the queue, in which case
         # _dijkstra_scan_heap should have already been called with
         # the vertex v.second
-        # This assures _dijkstra_scan_heap is only called once per vertex
-        # and the total complexity is O(Mlog(M)) per source
+        # For nonnegative weights this scans each vertex at most once.
         if dist_matrix[v.second] < v.first :
             continue
 
@@ -908,6 +929,68 @@ cdef int _dijkstra(
                                 dist_matrix, pred, return_pred,
                                 sources, return_sources, limit)
     return 0
+
+cdef int _dijkstra(
+            const int[:] source_indices,
+            const double[:] csr_weights,
+            const int[:] csr_indices,
+            const int[:] csr_indptr,
+            const double[:] csrT_weights,
+            const int[:] csrT_indices,
+            const int[:] csrT_indptr,
+            double[:] dist_matrix,
+            int[:] pred,
+            int[:] sources,
+            DTYPE_t limit,
+            bint deduplicate_sources=False,
+            bint use_radix=False) except -1:
+    cdef DijkstraBinaryHeap binary_heap
+    cdef optional[DijkstraRadixHeap] radix_heap
+
+    # The binary heap also handles negative labels in Johnson and Yen.
+    # Construct the radix buckets only after nonnegative weights were checked.
+    if use_radix:
+        radix_heap.emplace()
+        with nogil:
+            return _dijkstra_run(
+                dereference(radix_heap), source_indices,
+                csr_weights, csr_indices, csr_indptr,
+                csrT_weights, csrT_indices, csrT_indptr,
+                dist_matrix, pred, sources, limit, deduplicate_sources)
+    else:
+        with nogil:
+            return _dijkstra_run(
+                binary_heap, source_indices,
+                csr_weights, csr_indices, csr_indptr,
+                csrT_weights, csrT_indices, csrT_indptr,
+                dist_matrix, pred, sources, limit, deduplicate_sources)
+
+
+@cython.boundscheck(False)
+cdef int _dijkstra_run_multi(
+            dijkstra_queue_t &heap,
+            const int[:] source_indices,
+            const double[:] csr_weights,
+            const int[:] csr_indices,
+            const int[:] csr_indptr,
+            const double[:] csrT_weights,
+            const int[:] csrT_indices,
+            const int[:] csrT_indptr,
+            double[:, :] dist_matrix,
+            int[:, :] pred,
+            int[:, :] sources,
+            DTYPE_t limit,
+            int[:] source_view) except -1 nogil:
+    cdef Py_ssize_t i
+    # Each search drains the heap. Reuse its storage for the next source.
+    for i in range(source_indices.shape[0]):
+        source_view[0] = source_indices[i]
+        _dijkstra_run(
+            heap, source_view, csr_weights, csr_indices, csr_indptr,
+            csrT_weights, csrT_indices, csrT_indptr,
+            dist_matrix[i], pred[i], sources[i], limit)
+    return 0
+
 
 @cython.boundscheck(False)
 cdef int _dijkstra_multi_separate(
@@ -922,13 +1005,16 @@ cdef int _dijkstra_multi_separate(
             int[:, :] pred,
             int[:, :] sources,
             DTYPE_t limit,
-            bint unweighted=False) except -1:
+            bint unweighted=False,
+            bint use_radix=False) except -1:
     cdef:
         unsigned int Nind = source_indices.shape[0]
         unsigned int i
         int source_list[1]
         int[:] source_view = source_list
         int[:] queue
+        DijkstraBinaryHeap binary_heap
+        optional[DijkstraRadixHeap] radix_heap
 
     if dist_matrix.shape[0] != Nind:
         raise RuntimeError(
@@ -952,13 +1038,21 @@ cdef int _dijkstra_multi_separate(
                     source_view, csr_indices, csr_indptr,
                     csrT_indices, csrT_indptr,
                     dist_matrix[i], pred[i], sources[i], queue, limit)
+    elif use_radix:
+        radix_heap.emplace()
+        with nogil:
+            _dijkstra_run_multi(
+                dereference(radix_heap), source_indices,
+                csr_weights, csr_indices, csr_indptr,
+                csrT_weights, csrT_indices, csrT_indptr,
+                dist_matrix, pred, sources, limit, source_view)
     else:
-        for i in range(Nind):
-            source_list[0] = source_indices[i]
-            _dijkstra(source_view,
-                      csr_weights, csr_indices, csr_indptr,
-                      csrT_weights, csrT_indices, csrT_indptr,
-                      dist_matrix[i], pred[i], sources[i], limit)
+        with nogil:
+            _dijkstra_run_multi(
+                binary_heap, source_indices,
+                csr_weights, csr_indices, csr_indptr,
+                csrT_weights, csrT_indices, csrT_indptr,
+                dist_matrix, pred, sources, limit, source_view)
 
 
 def bellman_ford(csgraph, directed=True, indices=None,
