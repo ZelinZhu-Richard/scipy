@@ -1,0 +1,121 @@
+--- a/scipy/sparse/csgraph/dijkstra_radix_heap.h
++++ b/scipy/sparse/csgraph/dijkstra_radix_heap.h
+@@ -7,6 +7,7 @@
+ #include <cstddef>
+ #include <cstdint>
+ #include <cstring>
++#include <functional>
+ #include <limits>
+ #include <queue>
+ #include <utility>
+@@ -54,26 +55,41 @@
+     std::size_t size() const noexcept { return size_; }
+ 
+     void push(const value_type& value) {
+-        // Normalize either signed zero to the unsigned representation of +0.
+-        const double distance = value.first == 0.0 ? 0.0 : -value.first;
+-        const auto key = to_key(distance);
+-        // A drained queue may be reused for another source beginning at zero.
+-        if (empty() && key == 0) {
+-            last_ = 0;
++        if (binary_mode_) {
++            binary_heap_.push(value);
++        } else {
++            // Normalize signed zero; a drained queue can begin another source.
++            const double distance = value.first == 0.0 ? 0.0 : -value.first;
++            const auto key = to_key(distance);
++            if (empty() && key == 0) {
++                last_ = 0;
++            }
++            assert(key >= last_);
++            buckets_[bucket_index(key ^ last_)].emplace_back(key, value.second);
++            const auto maximum = std::numeric_limits<std::size_t>::max();
++            work_credit_ = work_credit_ > maximum - redistribution_budget_
++                ? maximum : work_credit_ + redistribution_budget_;
+         }
+-        assert(key >= last_);
+-        buckets_[bucket_index(key ^ last_)].emplace_back(key, value.second);
+         ++size_;
++        peak_size_ = std::max(peak_size_, size_);
+     }
+ 
+     value_type top() {
+         assert(!empty());
++        if (binary_mode_) {
++            return binary_heap_.top();
++        }
+         if (buckets_[0].empty()) {
+             std::size_t i = 1;
+             while (buckets_[i].empty()) {
+                 ++i;
+             }
+             auto& bucket = buckets_[i];
++            if (bucket.size() > work_credit_) {
++                switch_to_binary();
++                return binary_heap_.top();
++            }
++            work_credit_ -= bucket.size();
+             last_ = std::numeric_limits<std::uint64_t>::max();
+             for (const auto& value : bucket) {
+                 last_ = std::min(last_, value.first);
+@@ -82,6 +98,13 @@
+                 buckets_[bucket_index(value.first ^ last_)].push_back(value);
+             }
+             bucket.clear();
++            // Otherwise each radix level can retain a full queue's storage.
++            // Bound empty-bucket retention while caching small allocations.
++            const std::size_t retained_limit =
++                std::max<std::size_t>(64, peak_size_ / buckets_.size());
++            if (bucket.capacity() > retained_limit) {
++                std::vector<entry_type>().swap(bucket);
++            }
+         }
+         const auto& value = buckets_[0].back();
+         return {-from_key(value.first), value.second};
+@@ -90,8 +113,13 @@
+     void pop() noexcept {
+         // As for std::priority_queue, the caller must not pop an empty queue.
+         // The Dijkstra loop always calls top() immediately before pop().
+-        assert(!buckets_[0].empty());
+-        buckets_[0].pop_back();
++        assert(!empty());
++        if (binary_mode_) {
++            binary_heap_.pop();
++        } else {
++            assert(!buckets_[0].empty());
++            buckets_[0].pop_back();
++        }
+         --size_;
+     }
+ 
+@@ -100,6 +128,30 @@
+     std::array<std::vector<entry_type>, 65> buckets_;
+     std::uint64_t last_ = 0;
+     std::size_t size_ = 0;
++    std::size_t peak_size_ = 0;
++    // Each successful insertion buys a fixed amount of redistribution work.
++    // The fallback persists when the queue is reused for another source.
++    static constexpr std::size_t redistribution_budget_ = 16;
++    std::size_t work_credit_ = 0;
++    bool binary_mode_ = false;
++    DijkstraBinaryHeap binary_heap_;
++
++    void switch_to_binary() {
++        std::vector<value_type> entries;
++        entries.reserve(size_);
++        for (const auto& bucket : buckets_) {
++            for (const auto& value : bucket) {
++                entries.emplace_back(-from_key(value.first), value.second);
++            }
++        }
++        // Moving the vector into priority_queue performs linear-time heapify.
++        binary_heap_ = DijkstraBinaryHeap(std::less<value_type>(),
++                                          std::move(entries));
++        for (auto& bucket : buckets_) {
++            std::vector<entry_type>().swap(bucket);
++        }
++        binary_mode_ = true;
++    }
+ 
+     static std::uint64_t to_key(double value) noexcept {
+         std::uint64_t key;

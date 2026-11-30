@@ -232,3 +232,37 @@ class DijkstraZeroWeightConnectivity(Benchmark):
 
     def time_all_pairs(self, kind):
         dijkstra(self.graph, directed=False)
+
+
+class DijkstraWideKeys(Benchmark):
+    """Stress redistribution work and retained storage across binary64 keys."""
+
+    params = [[100_000]]
+    param_names = ['dominant_leaves']
+
+    def setup(self, dominant_leaves):
+        # Proper bit prefixes successively rebase a large cluster of equal
+        # maximum-finite keys. All distances are exactly the incident weights.
+        maximum = 0x7fefffffffffffff
+        prefixes = sorted({maximum & ~((1 << bit) - 1)
+                           for bit in range(62, 0, -1)})
+        n = dominant_leaves + len(prefixes) + 1
+        # Include the uncapped radix implementation's possible allocations,
+        # so comparisons against it do not unexpectedly exhaust memory.
+        require_memory(16 * 65 * 2 * n + 8 * 16 * n)
+        bits = np.empty(n - 1, dtype=np.uint64)
+        bits[:dominant_leaves] = maximum
+        bits[dominant_leaves:] = prefixes
+        indices = np.arange(1, n, dtype=np.int32)
+        indptr = np.full(n + 1, n - 1, dtype=np.int32)
+        indptr[0] = 0
+        self.graph = scipy.sparse.csr_array(
+            (bits.view(np.float64), indices, indptr), shape=(n, n))
+        # Repeated root indices exercise queue reuse inside a single call.
+        self.indices = np.zeros(16, dtype=np.int32)
+
+    def time_single_source(self, dominant_leaves):
+        dijkstra(self.graph, directed=True, indices=0)
+
+    def time_multiple_sources(self, dominant_leaves):
+        dijkstra(self.graph, directed=True, indices=self.indices)

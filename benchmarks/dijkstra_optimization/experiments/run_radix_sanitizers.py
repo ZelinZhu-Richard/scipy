@@ -26,6 +26,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--compiler', default='g++')
     parser.add_argument('--cpu', type=int)
+    parser.add_argument('--header', type=Path,
+                        help='Test an isolated header instead of the checkout header')
+    parser.add_argument('--expect-fallback', action='store_true',
+                        help='Assert adaptive fallback and persistence with a test-only probe')
     parser.add_argument('--no-leak-detection', action='store_true',
                         help='Disable LeakSanitizer, for example under ptrace')
     args = parser.parse_args()
@@ -33,9 +37,19 @@ def main():
         os.sched_setaffinity(0, {args.cpu})
     directory = Path(__file__).resolve().parent
     repo = directory.parents[2]
-    header_path = repo / 'scipy/sparse/csgraph/dijkstra_radix_heap.h'
+    production_header = repo / 'scipy/sparse/csgraph/dijkstra_radix_heap.h'
+    header_path = (args.header.resolve() if args.header is not None
+                   else production_header)
     source_path = directory / 'radix_heap_stress.cpp'
     original = header_path.read_text()
+    if args.expect_fallback:
+        if 'bool binary_mode_' not in original:
+            raise ValueError('The selected header has no adaptive fallback state')
+        original = original.replace(
+            'private:\n',
+            '    bool experimental_binary_mode() const noexcept {\n'
+            '        return binary_mode_;\n'
+            '    }\n\nprivate:\n', 1)
     selector = '#if defined(__GNUC__) || defined(__clang__)'
     if original.count(selector) != 1:
         raise ValueError('Header bucket selector changed; review fallback forcing')
@@ -50,6 +64,8 @@ def main():
         command = [args.compiler, '-std=c++17', '-O1', '-g', '-Wall', '-Wextra',
                    '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
                    '-I', str(work), str(source_path), '-o', str(binary)]
+        if args.expect_fallback:
+            command.append('-DSCIPY_EXPECT_ADAPTIVE_FALLBACK')
         compiled = subprocess.run(command, capture_output=True, text=True,
                                   check=True, timeout=180)
         environment = os.environ.copy()
@@ -75,7 +91,12 @@ def main():
                                             text=True).splitlines()[0],
         'affinity': (sorted(os.sched_getaffinity(0))
                      if hasattr(os, 'sched_getaffinity') else None),
-        'production_header_sha256': digest(header_path),
+        'production_header_sha256': digest(production_header),
+        'tested_header_sha256': digest(header_path),
+        'tested_header_path': str(header_path),
+        'fallback_assertions': args.expect_fallback,
+        'test_probe': ('Injected a const state accessor into isolated header copies'
+                       if args.expect_fallback else None),
         'stress_source_sha256': digest(source_path),
         'driver_sha256': digest(__file__),
         'sanitizers': ['AddressSanitizer', 'UndefinedBehaviorSanitizer'],

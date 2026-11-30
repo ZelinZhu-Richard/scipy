@@ -959,3 +959,32 @@ def test_dijkstra_concurrent_readonly_graph(unweighted):
     for result, reference in zip(actual, expected):
         for array, expected_array in zip(result, reference):
             assert_array_equal(array, expected_array)
+
+
+def test_dijkstra_broad_binary64_keys_and_heap_reuse():
+    # These weights have successively longer common binary64 prefixes.
+    # Include the full finite exponent range and reuse the drained queue
+    # across independent sources, including an isolated source in between.
+    prefixes = 2. - np.ldexp(1., -np.arange(53))
+    weights = np.r_[np.repeat(prefixes, 8), np.nextafter(0., 1.),
+                    np.finfo(float).tiny, np.ldexp(1., -500),
+                    np.ldexp(1., 500), np.finfo(float).max]
+    n = len(weights) + 3
+    graph = scipy.sparse.csr_array(
+        (np.r_[weights, weights[::-1]],
+         (np.repeat([0, 1], len(weights)), np.tile(np.arange(3, n), 2))),
+        shape=(n, n)
+    )
+    indices = [0, 2, 1, 0]
+    expected = np.full((4, n), np.inf)
+    expected[np.arange(4), indices] = 0
+    expected[0, 3:] = expected[3, 3:] = weights
+    expected[2, 3:] = weights[::-1]
+    expected_predecessors = np.full((4, n), -9999, dtype=np.int32)
+    expected_predecessors[0, 3:] = expected_predecessors[3, 3:] = 0
+    expected_predecessors[2, 3:] = 1
+    distances, predecessors = dijkstra(
+        graph, indices=indices, return_predecessors=True
+    )
+    assert_array_equal(distances, expected)
+    assert_array_equal(predecessors, expected_predecessors)

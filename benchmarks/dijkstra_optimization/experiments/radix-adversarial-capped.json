@@ -1,0 +1,1040 @@
+{
+  "timestamp_utc": "2026-11-30T21:36:09.525000+00:00",
+  "driver_sha256": "47fb1c48bbd3a66a921320c9fa5464ec90c82876dc3196f6e53020762e6b258b",
+  "build_metadata": {
+    "baseline": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+        "input_sha256": {
+          "_shortest_path.pyx": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+        },
+        "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975"
+      }
+    },
+    "candidate": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+        "input_sha256": {
+          "_shortest_path.pyx": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+        },
+        "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975"
+      }
+    },
+    "capped": {
+      "module": "dijkstra_capped",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "base_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+          "input_sha256": {
+            "_shortest_path.pyx": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+          },
+          "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975"
+        }
+      },
+      "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+      "header_sha256": "a0d85935eab2534b977dad404e00196aa26a3da49d95b7cdb4dd1ea4d4441d59",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "patch_sha256": "fe77952a3228da4873f18f289a64ea839ed34fb3694ecea6fcf72eff0c5c3489",
+      "driver_sha256": "b1db11b03f3a91855a87dd8ea1ea07d9a5c8b15c462d605f717947977e45a27f",
+      "change": "Release drained nonzero buckets above max(64, peak_size_/65)"
+    }
+  },
+  "settings": {
+    "count": 100000,
+    "samples": 3,
+    "cpu": 2
+  },
+  "summary": [
+    {
+      "case": "adversarial",
+      "sources": 1,
+      "variant": "baseline",
+      "observed_peak_bytes": 56389632,
+      "incremental_peak_bytes": 3076096,
+      "seconds": 0.014310925
+    },
+    {
+      "case": "adversarial",
+      "sources": 1,
+      "variant": "candidate",
+      "observed_peak_bytes": 155779072,
+      "incremental_peak_bytes": 103272448,
+      "seconds": 0.115789072
+    },
+    {
+      "case": "adversarial",
+      "sources": 1,
+      "variant": "capped",
+      "observed_peak_bytes": 58978304,
+      "incremental_peak_bytes": 5390336,
+      "seconds": 0.037508336
+    },
+    {
+      "case": "adversarial",
+      "sources": 16,
+      "variant": "baseline",
+      "observed_peak_bytes": 69455872,
+      "incremental_peak_bytes": 16150528,
+      "seconds": 0.198906819
+    },
+    {
+      "case": "adversarial",
+      "sources": 16,
+      "variant": "candidate",
+      "observed_peak_bytes": 168534016,
+      "incremental_peak_bytes": 115204096,
+      "seconds": 0.46224054400000003
+    },
+    {
+      "case": "adversarial",
+      "sources": 16,
+      "variant": "capped",
+      "observed_peak_bytes": 72568832,
+      "incremental_peak_bytes": 18935808,
+      "seconds": 0.53345222
+    },
+    {
+      "case": "random",
+      "sources": 16,
+      "variant": "baseline",
+      "observed_peak_bytes": 78413824,
+      "incremental_peak_bytes": 16220160,
+      "seconds": 0.729900725
+    },
+    {
+      "case": "random",
+      "sources": 16,
+      "variant": "candidate",
+      "observed_peak_bytes": 81879040,
+      "incremental_peak_bytes": 19906560,
+      "seconds": 0.390397094
+    },
+    {
+      "case": "random",
+      "sources": 16,
+      "variant": "capped",
+      "observed_peak_bytes": 78413824,
+      "incremental_peak_bytes": 16728064,
+      "seconds": 0.45388100200000003
+    }
+  ],
+  "samples": [
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53186560,
+      "setup_current_rss_bytes": 53313536,
+      "setup_peak_bytes": 53313536,
+      "reported_peak_bytes": 56397824,
+      "observed_peak_bytes": 56397824,
+      "incremental_peak_bytes": 3084288,
+      "rss_with_output_bytes": 54411264,
+      "seconds": 0.021026369,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52350976,
+      "setup_current_rss_bytes": 52498432,
+      "setup_peak_bytes": 52498432,
+      "reported_peak_bytes": 155770880,
+      "observed_peak_bytes": 155770880,
+      "incremental_peak_bytes": 103272448,
+      "rss_with_output_bytes": 55070720,
+      "seconds": 0.313698511,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53329920,
+      "setup_current_rss_bytes": 53628928,
+      "setup_peak_bytes": 53628928,
+      "reported_peak_bytes": 58978304,
+      "observed_peak_bytes": 58978304,
+      "incremental_peak_bytes": 5349376,
+      "rss_with_output_bytes": 54583296,
+      "seconds": 0.037508336,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52359168,
+      "setup_current_rss_bytes": 52510720,
+      "setup_peak_bytes": 52510720,
+      "reported_peak_bytes": 155779072,
+      "observed_peak_bytes": 155779072,
+      "incremental_peak_bytes": 103268352,
+      "rss_with_output_bytes": 55083008,
+      "seconds": 0.076148301,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53460992,
+      "setup_current_rss_bytes": 53633024,
+      "setup_peak_bytes": 53633024,
+      "reported_peak_bytes": 59113472,
+      "observed_peak_bytes": 59113472,
+      "incremental_peak_bytes": 5480448,
+      "rss_with_output_bytes": 54591488,
+      "seconds": 0.034959025000000005,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53059584,
+      "setup_current_rss_bytes": 53321728,
+      "setup_peak_bytes": 53321728,
+      "reported_peak_bytes": 56389632,
+      "observed_peak_bytes": 56389632,
+      "incremental_peak_bytes": 3067904,
+      "rss_with_output_bytes": 54415360,
+      "seconds": 0.014310925,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53338112,
+      "setup_current_rss_bytes": 53587968,
+      "setup_peak_bytes": 53587968,
+      "reported_peak_bytes": 58978304,
+      "observed_peak_bytes": 58978304,
+      "incremental_peak_bytes": 5390336,
+      "rss_with_output_bytes": 54542336,
+      "seconds": 0.055051426,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53022720,
+      "setup_current_rss_bytes": 53256192,
+      "setup_peak_bytes": 53256192,
+      "reported_peak_bytes": 56332288,
+      "observed_peak_bytes": 56332288,
+      "incremental_peak_bytes": 3076096,
+      "rss_with_output_bytes": 54349824,
+      "seconds": 0.014129843000000001,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52363264,
+      "setup_current_rss_bytes": 52510720,
+      "setup_peak_bytes": 52510720,
+      "reported_peak_bytes": 155791360,
+      "observed_peak_bytes": 155791360,
+      "incremental_peak_bytes": 103280640,
+      "rss_with_output_bytes": 55083008,
+      "seconds": 0.115789072,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53186560,
+      "setup_current_rss_bytes": 53329920,
+      "setup_peak_bytes": 53329920,
+      "reported_peak_bytes": 69316608,
+      "observed_peak_bytes": 69480448,
+      "incremental_peak_bytes": 16150528,
+      "rss_with_output_bytes": 69480448,
+      "seconds": 0.19940971000000002,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 52244480,
+      "setup_current_rss_bytes": 52518912,
+      "setup_peak_bytes": 52518912,
+      "reported_peak_bytes": 167669760,
+      "observed_peak_bytes": 167669760,
+      "incremental_peak_bytes": 115150848,
+      "rss_with_output_bytes": 67096576,
+      "seconds": 0.460864574,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53383168,
+      "setup_current_rss_bytes": 53645312,
+      "setup_peak_bytes": 53645312,
+      "reported_peak_bytes": 72581120,
+      "observed_peak_bytes": 72581120,
+      "incremental_peak_bytes": 18935808,
+      "rss_with_output_bytes": 69779456,
+      "seconds": 0.525231188,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53284864,
+      "setup_current_rss_bytes": 53436416,
+      "setup_peak_bytes": 53436416,
+      "reported_peak_bytes": 168779776,
+      "observed_peak_bytes": 168779776,
+      "incremental_peak_bytes": 115343360,
+      "rss_with_output_bytes": 67997696,
+      "seconds": 0.46224054400000003,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53346304,
+      "setup_current_rss_bytes": 53624832,
+      "setup_peak_bytes": 53624832,
+      "reported_peak_bytes": 72568832,
+      "observed_peak_bytes": 72568832,
+      "incremental_peak_bytes": 18944000,
+      "rss_with_output_bytes": 69767168,
+      "seconds": 0.53345222,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53059584,
+      "setup_current_rss_bytes": 53305344,
+      "setup_peak_bytes": 53305344,
+      "reported_peak_bytes": 69300224,
+      "observed_peak_bytes": 69455872,
+      "incremental_peak_bytes": 16150528,
+      "rss_with_output_bytes": 69455872,
+      "seconds": 0.191010214,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "capped",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53354496,
+      "setup_current_rss_bytes": 53612544,
+      "setup_peak_bytes": 53612544,
+      "reported_peak_bytes": 72548352,
+      "observed_peak_bytes": 72548352,
+      "incremental_peak_bytes": 18935808,
+      "rss_with_output_bytes": 69754880,
+      "seconds": 0.632239674,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53051392,
+      "setup_current_rss_bytes": 53301248,
+      "setup_peak_bytes": 53301248,
+      "reported_peak_bytes": 69292032,
+      "observed_peak_bytes": 69451776,
+      "incremental_peak_bytes": 16150528,
+      "rss_with_output_bytes": 69451776,
+      "seconds": 0.198906819,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 16,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "ef1373e2ba07ce469c3da9d15e70982e9490eadeacf6e8f3a0071530699e280a",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12807936,
+      "setup_historical_peak_bytes": 53161984,
+      "setup_current_rss_bytes": 53329920,
+      "setup_peak_bytes": 53329920,
+      "reported_peak_bytes": 168534016,
+      "observed_peak_bytes": 168534016,
+      "incremental_peak_bytes": 115204096,
+      "rss_with_output_bytes": 67940352,
+      "seconds": 0.529717624,
+      "sample": 2
+    },
+    {
+      "case": "random",
+      "variant": "baseline",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61214720,
+      "setup_current_rss_bytes": 61386752,
+      "setup_peak_bytes": 61386752,
+      "reported_peak_bytes": 77508608,
+      "observed_peak_bytes": 77602816,
+      "incremental_peak_bytes": 16216064,
+      "rss_with_output_bytes": 77602816,
+      "seconds": 0.735170411,
+      "sample": 0
+    },
+    {
+      "case": "random",
+      "variant": "candidate",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61943808,
+      "setup_current_rss_bytes": 62021632,
+      "setup_peak_bytes": 62021632,
+      "reported_peak_bytes": 82190336,
+      "observed_peak_bytes": 82190336,
+      "incremental_peak_bytes": 20168704,
+      "rss_with_output_bytes": 75776000,
+      "seconds": 0.390397094,
+      "sample": 0
+    },
+    {
+      "case": "random",
+      "variant": "capped",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61509632,
+      "setup_current_rss_bytes": 61689856,
+      "setup_peak_bytes": 61689856,
+      "reported_peak_bytes": 78368768,
+      "observed_peak_bytes": 78368768,
+      "incremental_peak_bytes": 16678912,
+      "rss_with_output_bytes": 74604544,
+      "seconds": 0.44671171400000004,
+      "sample": 0
+    },
+    {
+      "case": "random",
+      "variant": "candidate",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61349888,
+      "setup_current_rss_bytes": 61440000,
+      "setup_peak_bytes": 61440000,
+      "reported_peak_bytes": 81215488,
+      "observed_peak_bytes": 81215488,
+      "incremental_peak_bytes": 19775488,
+      "rss_with_output_bytes": 74534912,
+      "seconds": 0.385035106,
+      "sample": 1
+    },
+    {
+      "case": "random",
+      "variant": "capped",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61517824,
+      "setup_current_rss_bytes": 61689856,
+      "setup_peak_bytes": 61689856,
+      "reported_peak_bytes": 78417920,
+      "observed_peak_bytes": 78417920,
+      "incremental_peak_bytes": 16728064,
+      "rss_with_output_bytes": 74604544,
+      "seconds": 0.45388100200000003,
+      "sample": 1
+    },
+    {
+      "case": "random",
+      "variant": "baseline",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61972480,
+      "setup_current_rss_bytes": 62193664,
+      "setup_peak_bytes": 62193664,
+      "reported_peak_bytes": 78311424,
+      "observed_peak_bytes": 78413824,
+      "incremental_peak_bytes": 16220160,
+      "rss_with_output_bytes": 78413824,
+      "seconds": 0.7094445970000001,
+      "sample": 1
+    },
+    {
+      "case": "random",
+      "variant": "capped",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "dc5e3f2987ee2214f7216eabffb6aeea849d025a9e858682565620473cb60c57",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61513728,
+      "setup_current_rss_bytes": 61681664,
+      "setup_peak_bytes": 61681664,
+      "reported_peak_bytes": 78413824,
+      "observed_peak_bytes": 78413824,
+      "incremental_peak_bytes": 16732160,
+      "rss_with_output_bytes": 74596352,
+      "seconds": 0.511648155,
+      "sample": 2
+    },
+    {
+      "case": "random",
+      "variant": "baseline",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 62132224,
+      "setup_current_rss_bytes": 62271488,
+      "setup_peak_bytes": 62271488,
+      "reported_peak_bytes": 78389248,
+      "observed_peak_bytes": 78491648,
+      "incremental_peak_bytes": 16220160,
+      "rss_with_output_bytes": 78491648,
+      "seconds": 0.729900725,
+      "sample": 2
+    },
+    {
+      "case": "random",
+      "variant": "candidate",
+      "vertices": 100000,
+      "stored_edges": 800000,
+      "sources_in_one_call": 16,
+      "details": {
+        "degree": 8
+      },
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "7e515e1c25fc9cffc8fe3d443b1da1c6882380db9e23de8aeef6dbcc10d235bd",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 12800000,
+      "setup_historical_peak_bytes": 61870080,
+      "setup_current_rss_bytes": 61972480,
+      "setup_peak_bytes": 61972480,
+      "reported_peak_bytes": 81879040,
+      "observed_peak_bytes": 81879040,
+      "incremental_peak_bytes": 19906560,
+      "rss_with_output_bytes": 75202560,
+      "seconds": 0.413450107,
+      "sample": 2
+    }
+  ],
+  "limitations": [
+    "Fresh-process single-call timings are diagnostic, not calibrated ASV results.",
+    "RSS includes Python, libraries, input/output arrays, and allocator retention.",
+    "Linux high-water reset and smaps_rollup are required.",
+    "All compared variants must use equivalent build configurations."
+  ]
+}

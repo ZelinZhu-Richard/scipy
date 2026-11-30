@@ -149,6 +149,35 @@ int main() {
         oracle.drain();
         total += oracle.extractions();
     }
+    Heap adversarial;
+    for (int round = 0; round < 2; ++round) {
+        Oracle oracle(adversarial);
+        oracle.push(0.0);
+#ifdef SCIPY_EXPECT_ADAPTIVE_FALLBACK
+        if (round != 0) {
+            require(adversarial.experimental_binary_mode(),
+                    "binary fallback did not persist into another source");
+        }
+#endif
+        for (unsigned int i = 0; i < 4096; ++i) {
+            oracle.push(std::numeric_limits<double>::max());
+        }
+        const std::uint64_t maximum = UINT64_C(0x7fefffffffffffff);
+        std::uint64_t previous = 0;
+        for (int bit = 62; bit > 0; --bit) {
+            const auto prefix = maximum & ~((UINT64_C(1) << bit) - 1);
+            if (prefix != previous) {
+                oracle.push(from_bits(prefix));
+                previous = prefix;
+            }
+        }
+        oracle.drain();
+#ifdef SCIPY_EXPECT_ADAPTIVE_FALLBACK
+        require(adversarial.experimental_binary_mode(),
+                "adversary did not exercise adaptive fallback");
+#endif
+        total += oracle.extractions();
+    }
     std::cout << "{\"status\":\"passed\",\"extractions\":" << total
-              << ",\"reused_queue_runs\":44}" << std::endl;
+              << ",\"reused_queue_runs\":46}" << std::endl;
 }

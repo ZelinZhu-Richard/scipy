@@ -1,0 +1,359 @@
+{
+  "timestamp_utc": "2026-11-30T21:32:53.103588+00:00",
+  "driver_sha256": "47fb1c48bbd3a66a921320c9fa5464ec90c82876dc3196f6e53020762e6b258b",
+  "build_metadata": {
+    "baseline": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+        "input_sha256": {
+          "_shortest_path.pyx": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+        },
+        "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975"
+      }
+    },
+    "candidate": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+        "input_sha256": {
+          "_shortest_path.pyx": "d6fab740cfaf37a1acad200e9493205b1f77f3a765a34fc9dd56e49326997227",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+        },
+        "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "c75fe9d35638a5844ea4408c9155a39600b12975"
+      }
+    }
+  },
+  "settings": {
+    "count": 100000,
+    "samples": 3,
+    "cpu": 2
+  },
+  "summary": [
+    {
+      "case": "adversarial",
+      "sources": 1,
+      "variant": "baseline",
+      "observed_peak_bytes": 56356864,
+      "incremental_peak_bytes": 3063808,
+      "seconds": 0.022450624000000002
+    },
+    {
+      "case": "adversarial",
+      "sources": 1,
+      "variant": "candidate",
+      "observed_peak_bytes": 156442624,
+      "incremental_peak_bytes": 103276544,
+      "seconds": 0.09592536800000001
+    }
+  ],
+  "samples": [
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52224000,
+      "setup_current_rss_bytes": 52449280,
+      "setup_peak_bytes": 52449280,
+      "reported_peak_bytes": 55513088,
+      "observed_peak_bytes": 55513088,
+      "incremental_peak_bytes": 3063808,
+      "rss_with_output_bytes": 53538816,
+      "seconds": 0.024387352,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53153792,
+      "setup_current_rss_bytes": 53321728,
+      "setup_peak_bytes": 53321728,
+      "reported_peak_bytes": 156598272,
+      "observed_peak_bytes": 156598272,
+      "incremental_peak_bytes": 103276544,
+      "rss_with_output_bytes": 55898112,
+      "seconds": 0.434378229,
+      "sample": 0
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52850688,
+      "setup_current_rss_bytes": 53035008,
+      "setup_peak_bytes": 53035008,
+      "reported_peak_bytes": 156442624,
+      "observed_peak_bytes": 156442624,
+      "incremental_peak_bytes": 103407616,
+      "rss_with_output_bytes": 55742464,
+      "seconds": 0.07868776200000001,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53153792,
+      "setup_current_rss_bytes": 53325824,
+      "setup_peak_bytes": 53325824,
+      "reported_peak_bytes": 56500224,
+      "observed_peak_bytes": 56500224,
+      "incremental_peak_bytes": 3174400,
+      "rss_with_output_bytes": 54476800,
+      "seconds": 0.014702334000000001,
+      "sample": 1
+    },
+    {
+      "case": "adversarial",
+      "variant": "baseline",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "b7926d0dd1407eaf51dab3407a33b02c6d8a58b7165abcf251d7465316c768f5",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 53043200,
+      "setup_current_rss_bytes": 53293056,
+      "setup_peak_bytes": 53293056,
+      "reported_peak_bytes": 56356864,
+      "observed_peak_bytes": 56356864,
+      "incremental_peak_bytes": 3063808,
+      "rss_with_output_bytes": 54386688,
+      "seconds": 0.022450624000000002,
+      "sample": 2
+    },
+    {
+      "case": "adversarial",
+      "variant": "candidate",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "sources_in_one_call": 1,
+      "details": {
+        "dominant_equal_keys": 100000,
+        "prefix_keys": 61
+      },
+      "graph_sha256": "8d76a1dd156eeb08477b127a198f9bffe3e30c6df6b078acc5a0a7d473567ad5",
+      "result_sha256": "de2292aa2282c9e8bfefab1a0d73b701d4ebfc3b7c476d941603e3b2a4bed8ef",
+      "binary_sha256": "a83d1d58550a7f3ae9ffd1d5176e60be7898e71e3d933cb6bc7dcac39357d1ed",
+      "output_bytes": 800496,
+      "setup_historical_peak_bytes": 52363264,
+      "setup_current_rss_bytes": 52514816,
+      "setup_peak_bytes": 52514816,
+      "reported_peak_bytes": 155783168,
+      "observed_peak_bytes": 155783168,
+      "incremental_peak_bytes": 103268352,
+      "rss_with_output_bytes": 55087104,
+      "seconds": 0.09592536800000001,
+      "sample": 2
+    }
+  ],
+  "limitations": [
+    "Fresh-process single-call timings are diagnostic, not calibrated ASV results.",
+    "RSS includes Python, libraries, input/output arrays, and allocator retention.",
+    "Linux high-water reset and smaps_rollup are required.",
+    "All compared variants must use equivalent build configurations."
+  ]
+}
