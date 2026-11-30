@@ -1,0 +1,417 @@
+{
+  "timestamp_utc": "2026-11-30T21:22:04.879298+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "affinity": [
+    2
+  ],
+  "driver_sha256": "ee9254a80e3c332e9be7f59c8b7dd79daf4f551652db3bbe1502f1fb071f6b68",
+  "build": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "cython": "3.3.2",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "compile_args": [
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++17"
+    ],
+    "cython_directives": {
+      "language_level": 3,
+      "freethreading_compatible": true
+    },
+    "input_sha256": {
+      "weight_classification.pyx": "d152d08c7e18d0536c085fe8106eb5a17986463fe48278dec8cc668dd23745e5",
+      "weight_classification.h": "7cfd473ac0aa82f4024edaa1d0a58f81b300f81ab5f8b89be9614cfc41948a14"
+    },
+    "binary_sha256": "030fb7356c46a830159969b5fd4ab48bee7b10e8d78d1b895c5d476f0d8f5cce",
+    "driver_sha256": "87bb0c6a84a93841a7aa5d61faaa59dcf9c21657b36f856e2c6c5911207b3675",
+    "python_build_flags": {
+      "CC": "clang -pthread",
+      "CXX": "clang++ -pthread",
+      "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+      "CCSHARED": "-fPIC",
+      "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+    },
+    "environment": {
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": null,
+      "CPPFLAGS": null,
+      "CXXFLAGS": null,
+      "LDFLAGS": null,
+      "LDSHARED": null
+    }
+  },
+  "verification": {
+    "semantic_inputs": [
+      {
+        "case": "empty",
+        "layout": "contiguous",
+        "length": 0,
+        "strides": [
+          0
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "empty",
+        "layout": "stride_two",
+        "length": 0,
+        "strides": [
+          0
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "empty",
+        "layout": "reverse",
+        "length": 0,
+        "strides": [
+          0
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "unit",
+        "layout": "contiguous",
+        "length": 10,
+        "strides": [
+          8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "unit",
+        "layout": "stride_two",
+        "length": 10,
+        "strides": [
+          16
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "unit",
+        "layout": "reverse",
+        "length": 10,
+        "strides": [
+          -8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 0
+        }
+      },
+      {
+        "case": "nonnegative",
+        "layout": "contiguous",
+        "length": 5,
+        "strides": [
+          8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 2
+        }
+      },
+      {
+        "case": "nonnegative",
+        "layout": "stride_two",
+        "length": 5,
+        "strides": [
+          16
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 2
+        }
+      },
+      {
+        "case": "nonnegative",
+        "layout": "reverse",
+        "length": 5,
+        "strides": [
+          -8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 2,
+          "True": 2
+        }
+      },
+      {
+        "case": "near_end_negative",
+        "layout": "contiguous",
+        "length": 10,
+        "strides": [
+          8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "near_end_negative",
+        "layout": "stride_two",
+        "length": 10,
+        "strides": [
+          16
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "near_end_negative",
+        "layout": "reverse",
+        "length": 10,
+        "strides": [
+          -8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "nonfinite",
+        "layout": "contiguous",
+        "length": 5,
+        "strides": [
+          8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "nonfinite",
+        "layout": "stride_two",
+        "length": 5,
+        "strides": [
+          16
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "nonfinite",
+        "layout": "reverse",
+        "length": 5,
+        "strides": [
+          -8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "signed_zero_subnormal",
+        "layout": "contiguous",
+        "length": 4,
+        "strides": [
+          8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "signed_zero_subnormal",
+        "layout": "stride_two",
+        "length": 4,
+        "strides": [
+          16
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      },
+      {
+        "case": "signed_zero_subnormal",
+        "layout": "reverse",
+        "length": 4,
+        "strides": [
+          -8
+        ],
+        "read_only": true,
+        "expected_flags": {
+          "False": 3,
+          "True": 3
+        }
+      }
+    ],
+    "dtype_inputs": [
+      {
+        "dtype": "bool",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "int8",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "int16",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "int32",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "int64",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "uint8",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "uint16",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "uint32",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "uint64",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "float16",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "float32",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "float64",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "longdouble",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": []
+      },
+      {
+        "dtype": "complex64",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": [
+          "Casting complex values to real discards the imaginary part"
+        ]
+      },
+      {
+        "dtype": "complex128",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": [
+          "Casting complex values to real discards the imaginary part"
+        ]
+      },
+      {
+        "dtype": "clongdouble",
+        "validation": "accepted",
+        "validated_dtype": "float64",
+        "warnings": [
+          "Casting complex values to real discards the imaginary part"
+        ]
+      }
+    ],
+    "semantic_input_count": 18,
+    "dtype_input_count": 16,
+    "all_methods_agreed": true
+  },
+  "measurements": [],
+  "settings": {
+    "lengths": [
+      0,
+      10,
+      1000,
+      400000,
+      40000000
+    ],
+    "patterns": [
+      "unit",
+      "random",
+      "near_end_negative"
+    ],
+    "repeats": 6,
+    "sample_seconds": 0.02,
+    "read_only": true,
+    "rotating_order": true
+  },
+  "limitations": [
+    "Microbenchmarks isolate classification and include a Python wrapper call.",
+    "They do not establish end-to-end dijkstra gains.",
+    "check_unit=False represents both bounded weighted and explicit unweighted modes.",
+    "Timed arrays are contiguous; noncontiguous and read-only behavior is verified separately.",
+    "No fast-math options or assumptions about finite values are used."
+  ]
+}
