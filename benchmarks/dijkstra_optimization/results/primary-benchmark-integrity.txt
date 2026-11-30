@@ -1,0 +1,12 @@
+Baseline: 9b093b82af8ffbc0ef8256af5ef57482c46e8926
+File: benchmarks/benchmarks/sparse_csgraph_dijkstra.py
+Method: ast.dump(class_node, include_attributes=False)
+Comments and source locations excluded; class definitions and constants compared.
+
+Dijkstra: PASS, identical AST
+AST SHA-256: 634fb88dc785cf7ffa3b21caaa034a3e6a4b8d7c1f6d515e8bac8c6c723dcbb5
+DijkstraDensity: PASS, identical AST
+AST SHA-256: b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94
+
+Result: both original benchmark classes are unchanged from the pinned baseline.
+All 12 Dijkstra and all 12 DijkstraDensity parameter combinations are preserved.
