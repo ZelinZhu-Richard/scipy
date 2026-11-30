@@ -931,3 +931,31 @@ def test_dijkstra_interleaved_zero_components(limit):
     expected = np.where(expected <= limit, expected, np.inf)
     np.fill_diagonal(expected, 0)
     assert_array_equal(dijkstra(graph, directed=False, limit=limit), expected)
+
+
+@pytest.mark.skipif(IS_WASM, reason='ThreadPoolExecutor requires thread support')
+@pytest.mark.parametrize('unweighted', [True, False])
+def test_dijkstra_concurrent_readonly_graph(unweighted):
+    from concurrent.futures import ThreadPoolExecutor
+
+    rng = np.random.default_rng(687213)
+    n, degree = 1000, 8
+    graph = scipy.sparse.csr_array(
+        (rng.uniform(.1, 1., size=n * degree),
+         rng.integers(n, size=n * degree),
+         np.arange(0, (n + 1) * degree, degree)), shape=(n, n)
+    )
+    for array in (graph.data, graph.indices, graph.indptr):
+        array.flags.writeable = False
+
+    def query(source):
+        return dijkstra(graph, indices=[source, (source + 111) % n],
+                        unweighted=unweighted, return_predecessors=True)
+
+    sources = [0, 17, 203, 777, 0, 51, 999, 605]
+    expected = [query(source) for source in sources]
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        actual = list(executor.map(query, sources))
+    for result, reference in zip(actual, expected):
+        for array, expected_array in zip(result, reference):
+            assert_array_equal(array, expected_array)

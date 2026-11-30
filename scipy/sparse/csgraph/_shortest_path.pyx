@@ -622,6 +622,7 @@ def dijkstra(csgraph, directed=True, indices=None,
 
     #------------------------------
     # initialize/validate indices
+    cdef bint all_pairs = indices is None and not min_only
     if indices is None:
         indices = np.arange(N, dtype=ITYPE)
         if min_only:
@@ -691,6 +692,19 @@ def dijkstra(csgraph, directed=True, indices=None,
         csrT_indices, csrT_indptr = safely_cast_index_arrays(csrT, ITYPE, msg="csgraph")
         csrT_data = csrT.data
 
+    zero_representatives = None
+    if (all_pairs and not directed and not return_predecessors
+            and not unit_weights and not negative_weights and limitf >= 0):
+        # Sources connected by zero-cost paths have identical distance rows.
+        # This applies to the original nonnegative weights, not to Johnson's
+        # reweighted graph or to unweighted=True. NaN limits forbid traversal.
+        zero_representatives, n_components = _dijkstra_zero_components(
+            csr_data, csr_indices, csr_indptr,
+            csrT_data, csrT_indices, csrT_indptr)
+        if n_components == 1:
+            dist_matrix.fill(0)
+            return dist_matrix.reshape(return_shape)
+
     if min_only:
         if unit_weights:
             _dijkstra_unweighted(
@@ -707,7 +721,7 @@ def dijkstra(csgraph, directed=True, indices=None,
             indices, csr_data, csr_indices, csr_indptr,
             csrT_data, csrT_indices, csrT_indptr,
             dist_matrix, predecessor_matrix, source_matrix,
-            limitf, unit_weights, use_radix)
+            limitf, unit_weights, use_radix, zero_representatives)
 
     if return_predecessors:
         if min_only:
@@ -743,6 +757,48 @@ cdef extern from "dijkstra_radix_heap.h" namespace "scipy::sparse::csgraph" nogi
 ctypedef fused dijkstra_queue_t:
     DijkstraBinaryHeap
     DijkstraRadixHeap
+
+
+@cython.boundscheck(False)
+@cython.wraparound(False)
+cdef tuple _dijkstra_zero_components(
+        const double[:] weights, const int[:] indices, const int[:] indptr,
+        const double[:] weights_t, const int[:] indices_t,
+        const int[:] indptr_t):
+    """Minimum-index representative of each undirected zero-cost component."""
+    cdef:
+        Py_ssize_t n = indptr.shape[0] - 1
+        Py_ssize_t i, j, head, tail, n_components = 0
+        int u, v
+        int[:] queue = np.empty(n, dtype=ITYPE)
+    representatives = np.full(n, NULL_IDX, dtype=ITYPE)
+    cdef int[:] representative = representatives
+
+    with nogil:
+        for i in range(n):
+            if representative[i] != NULL_IDX:
+                continue
+            n_components += 1
+            representative[i] = i
+            queue[0] = i
+            head = 0
+            tail = 1
+            while head < tail:
+                u = queue[head]
+                head += 1
+                for j in range(indptr[u], indptr[u + 1]):
+                    v = indices[j]
+                    if weights[j] == 0 and representative[v] == NULL_IDX:
+                        representative[v] = i
+                        queue[tail] = v
+                        tail += 1
+                for j in range(indptr_t[u], indptr_t[u + 1]):
+                    v = indices_t[j]
+                    if weights_t[j] == 0 and representative[v] == NULL_IDX:
+                        representative[v] = i
+                        queue[tail] = v
+                        tail += 1
+    return representatives, n_components
 
 
 @cython.boundscheck(False)
@@ -980,10 +1036,23 @@ cdef int _dijkstra_run_multi(
             int[:, :] pred,
             int[:, :] sources,
             DTYPE_t limit,
-            int[:] source_view) except -1 nogil:
-    cdef Py_ssize_t i
+            int[:] source_view,
+            const int[:] zero_representatives) except -1 nogil:
+    cdef Py_ssize_t i, j
+    cdef int representative
+    cdef bint reuse_rows = zero_representatives is not None
     # Each search drains the heap. Reuse its storage for the next source.
     for i in range(source_indices.shape[0]):
+        if reuse_rows:
+            # Only the public, undirected, distance-only all-pairs call sets
+            # this mapping. Representatives have smaller indices, so their
+            # rows have already been computed. Do not assume column symmetry:
+            # reversing a path can change its floating-point summation order.
+            representative = zero_representatives[i]
+            if representative != i:
+                for j in range(dist_matrix.shape[1]):
+                    dist_matrix[i, j] = dist_matrix[representative, j]
+                continue
         source_view[0] = source_indices[i]
         _dijkstra_run(
             heap, source_view, csr_weights, csr_indices, csr_indptr,
@@ -1006,7 +1075,8 @@ cdef int _dijkstra_multi_separate(
             int[:, :] sources,
             DTYPE_t limit,
             bint unweighted=False,
-            bint use_radix=False) except -1:
+            bint use_radix=False,
+            const int[:] zero_representatives=None) except -1:
     cdef:
         unsigned int Nind = source_indices.shape[0]
         unsigned int i
@@ -1045,14 +1115,16 @@ cdef int _dijkstra_multi_separate(
                 dereference(radix_heap), source_indices,
                 csr_weights, csr_indices, csr_indptr,
                 csrT_weights, csrT_indices, csrT_indptr,
-                dist_matrix, pred, sources, limit, source_view)
+                dist_matrix, pred, sources, limit, source_view,
+                zero_representatives)
     else:
         with nogil:
             _dijkstra_run_multi(
                 binary_heap, source_indices,
                 csr_weights, csr_indices, csr_indptr,
                 csrT_weights, csrT_indices, csrT_indptr,
-                dist_matrix, pred, sources, limit, source_view)
+                dist_matrix, pred, sources, limit, source_view,
+                zero_representatives)
 
 
 def bellman_ford(csgraph, directed=True, indices=None,

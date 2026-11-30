@@ -153,6 +153,98 @@ def run_cases(baseline, candidate, seed, iterations, progress):
     progress.pop('current_case', None)
 
 
+def run_zero_component_cases(baseline, candidate, seed, iterations, progress):
+    import numpy as np
+    from numpy.testing import assert_array_equal
+    from scipy.sparse import csr_array
+    from scipy.sparse.csgraph._validation import validate_graph
+
+    # Separate random stream preserves the default cases and their sequence.
+    rng = np.random.default_rng(np.random.SeedSequence([seed, 1]))
+    for iteration in range(iterations):
+        n = int(rng.integers(2, 50))
+        count = int(rng.integers(1, min(n, 8) + 1))
+        components = np.array_split(rng.permutation(n), count)
+        rows, cols, data = [], [], []
+        for component in components:
+            for u, v in zip(component[:-1], component[1:]):
+                if rng.integers(2):
+                    u, v = v, u
+                rows.append(u)
+                cols.append(v)
+                data.append(-0. if rng.integers(2) else 0.)
+        # Parallel nonfinite/positive entries must not erase a stored zero.
+        if rows and iteration % 3 == 0:
+            rows.extend([rows[0]] * 3)
+            cols.extend([cols[0]] * 3)
+            data.extend([np.nan, np.inf, 2.5])
+        active = (np.concatenate(components[:-1])
+                  if count > 1 and iteration % 5 == 0 else np.arange(n))
+        m = int(rng.integers(n, n * 4))
+        rows.extend(rng.choice(active, size=m))
+        cols.extend(rng.choice(active, size=m))
+        mode = iteration % 3
+        if mode == 0:
+            positive = rng.uniform(.01, 10., size=m)
+        elif mode == 1:
+            positive = np.ldexp(rng.uniform(1., 2., size=m),
+                               rng.integers(-1074, 1023, size=m))
+        else:
+            positive = rng.choice([.25, .5, 1., 2.5, np.nextafter(1., 0.),
+                                   np.nextafter(1., 2.), np.finfo(float).max,
+                                   np.nextafter(0., 1.)], size=m)
+        data.extend(positive)
+        order = np.argsort(rows, kind='stable')
+        sorted_rows = np.asarray(rows, dtype=int)[order]
+        ptr = np.r_[0, np.cumsum(np.bincount(sorted_rows, minlength=n))]
+        graph = csr_array((np.asarray(data)[order],
+                           np.asarray(cols, dtype=int)[order], ptr), shape=(n, n))
+        if iteration % 4 == 1:
+            graph = graph.tocsc()
+        elif iteration % 4 == 2:
+            for name in ('data', 'indices', 'indptr'):
+                old = getattr(graph, name)
+                backing = np.empty(old.size * 2, old.dtype)
+                view = backing[::2]
+                view[:] = old
+                view.flags.writeable = False
+                setattr(graph, name, view)
+        limits = [np.inf, 0., float(rng.choice(positive)), np.nan]
+        for limit in limits:
+            progress['current_case'] = {
+                'family': 'zero_components', 'iteration': iteration,
+                'nodes': n, 'planted_components': count, 'limit': repr(limit),
+                'weight_mode': mode,
+            }
+            kwargs = dict(directed=False, limit=limit)
+            expected = baseline.dijkstra(graph, **kwargs)
+            actual = candidate.dijkstra(graph, **kwargs)
+            assert_array_equal(actual, expected)
+            # Explicit indices bypass the component-row specialization.
+            separate = candidate.dijkstra(graph, indices=np.arange(n), **kwargs)
+            assert_array_equal(actual, separate)
+            if not np.isnan(limit):
+                for component in components:
+                    for member in component[1:]:
+                        assert_array_equal(actual[member], actual[component[0]])
+            if np.isinf(limit):
+                result = candidate.dijkstra(graph, return_predecessors=True,
+                                             **kwargs)
+                assert_array_equal(result[0], expected)
+                validated = validate_graph(graph, False, dense_output=False)
+                edge_rows = np.repeat(np.arange(n), np.diff(validated.indptr))
+                finite = np.isfinite(validated.data)
+                weights = np.full((n, n), np.inf)
+                np.minimum.at(weights,
+                              (edge_rows[finite], validated.indices[finite]),
+                              validated.data[finite])
+                weights = np.minimum(weights, weights.T)
+                check_paths(weights, np.arange(n), result, False)
+            progress['cases_passed'] += 1
+            progress['zero_cases_passed'] += 1
+    progress.pop('current_case', None)
+
+
 def module_provenance(build_dir, variant, module, recorded):
     work = build_dir / (variant + '_source')
     binary = Path(module.__file__).resolve()
@@ -183,9 +275,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--seed', type=int, default=20261130)
     parser.add_argument('--iterations', type=int, default=500)
+    parser.add_argument('--zero-iterations', type=int, default=0,
+                        help='additional planted zero-component graphs')
     args = parser.parse_args()
     if args.iterations <= 0 or args.seed < 0:
         parser.error('iterations must be positive and seed nonnegative')
+    if args.zero_iterations < 0:
+        parser.error('zero-iterations must be nonnegative')
     if not __debug__:
         parser.error('run without Python -O so path assertions are enabled')
     build_dir = args.build_dir.resolve()
@@ -202,8 +298,10 @@ def main():
         'format_version': 1,
         'status': 'running',
         'cases_passed': 0,
+        'zero_cases_passed': 0,
         'seed': args.seed,
         'iterations': args.iterations,
+        'zero_iterations': args.zero_iterations,
         'python': sys.version,
         'numpy': np.__version__,
         'support_scipy': scipy.__version__,
@@ -227,6 +325,15 @@ def main():
     start = time.monotonic()
     try:
         run_cases(baseline, candidate, args.seed, args.iterations, report)
+        if args.zero_iterations:
+            report['coverage'].extend([
+                'planted interleaved zero components and isolated components',
+                'continuous and broad-exponent positive bridge weights',
+                'parallel zero, nonfinite, and positive entries',
+                'exact all-pairs, explicit-index, and baseline comparisons',
+            ])
+            run_zero_component_cases(baseline, candidate, args.seed,
+                                     args.zero_iterations, report)
         report['status'] = 'passed'
     except Exception:
         report['status'] = 'failed'
@@ -235,8 +342,9 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({key: report[key] for key in
-                      ('status', 'cases_passed', 'seed', 'iterations',
-                       'elapsed_seconds')}, indent=2))
+                      ('status', 'cases_passed', 'zero_cases_passed', 'seed',
+                       'iterations', 'zero_iterations', 'elapsed_seconds')},
+                     indent=2))
     if report['status'] == 'failed':
         print(report['failure'], file=sys.stderr)
         return 1
