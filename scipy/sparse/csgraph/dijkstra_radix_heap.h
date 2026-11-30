@@ -65,7 +65,9 @@ public:
                 last_ = 0;
             }
             assert(key >= last_);
-            buckets_[bucket_index(key ^ last_)].emplace_back(key, value.second);
+            const auto target = bucket_index(key ^ last_);
+            buckets_[target].emplace_back(key, value.second);
+            nonempty_mask_ |= UINT64_C(1) << target;
             const auto maximum = std::numeric_limits<std::size_t>::max();
             work_credit_ = work_credit_ > maximum - redistribution_budget_
                 ? maximum : work_credit_ + redistribution_budget_;
@@ -80,10 +82,9 @@ public:
             return binary_heap_.top();
         }
         if (buckets_[0].empty()) {
-            std::size_t i = 1;
-            while (buckets_[i].empty()) {
-                ++i;
-            }
+            assert(nonempty_mask_ != 0);
+            const auto lowest = nonempty_mask_ & -nonempty_mask_;
+            const auto i = bucket_index(lowest) - 1;
             auto& bucket = buckets_[i];
             if (bucket.size() > work_credit_) {
                 switch_to_binary();
@@ -94,10 +95,15 @@ public:
             for (const auto& value : bucket) {
                 last_ = std::min(last_, value.first);
             }
+            std::uint64_t redistributed_mask = 0;
             for (const auto& value : bucket) {
-                buckets_[bucket_index(value.first ^ last_)].push_back(value);
+                const auto target = bucket_index(value.first ^ last_);
+                buckets_[target].push_back(value);
+                redistributed_mask |= UINT64_C(1) << target;
             }
             bucket.clear();
+            nonempty_mask_ = (nonempty_mask_ & ~(UINT64_C(1) << i))
+                | redistributed_mask;
             // Otherwise each radix level can retain a full queue's storage.
             // Bound empty-bucket retention while caching small allocations.
             const std::size_t retained_limit =
@@ -119,14 +125,20 @@ public:
         } else {
             assert(!buckets_[0].empty());
             buckets_[0].pop_back();
+            if (buckets_[0].empty()) {
+                nonempty_mask_ &= ~UINT64_C(1);
+            }
         }
         --size_;
     }
 
 private:
     using entry_type = std::pair<std::uint64_t, unsigned int>;
-    std::array<std::vector<entry_type>, 65> buckets_;
+    // Finite nonnegative keys have a clear sign bit, so only 64 buckets
+    // (including bucket zero) are needed.
+    std::array<std::vector<entry_type>, 64> buckets_;
     std::uint64_t last_ = 0;
+    std::uint64_t nonempty_mask_ = 0;
     std::size_t size_ = 0;
     std::size_t peak_size_ = 0;
     // Each successful insertion buys a fixed amount of redistribution work.
@@ -150,6 +162,7 @@ private:
         for (auto& bucket : buckets_) {
             std::vector<entry_type>().swap(bucket);
         }
+        nonempty_mask_ = 0;
         binary_mode_ = true;
     }
 

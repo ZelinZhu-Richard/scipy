@@ -1,0 +1,136 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "cases_passed": 5200,
+  "zero_cases_passed": 1200,
+  "seed": 20261130,
+  "iterations": 500,
+  "zero_iterations": 300,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "support_scipy": "1.17.0",
+  "runner_sha256": "c66bfdd8e1041e4a3254337e21c950551fd114a49413dc905146e1bf6dea903a",
+  "baseline": {
+    "module": "dijkstra_baseline",
+    "binary": "/workspace/scratch/0c12673a9383/builds-streamlined/dijkstra_baseline.cpython-312-x86_64-linux-gnu.so",
+    "binary_sha256": "369347e957004f8c4854d34c354d0e87d321d4ba32e0b85db51857e7f54aafd0",
+    "source_sha256": {
+      "dijkstra_baseline.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+      "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+    }
+  },
+  "candidate": {
+    "module": "dijkstra_candidate",
+    "binary": "/workspace/scratch/0c12673a9383/builds-streamlined/dijkstra_candidate.cpython-312-x86_64-linux-gnu.so",
+    "binary_sha256": "a099911ce8030d11e179e040713e98633624834d4056a95a29b8e92257bf2f95",
+    "source_sha256": {
+      "dijkstra_candidate.pyx": "d61fb349c00f178cb84afae0a151b00343da1943f4ddf5b2050028248b1b6a45",
+      "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663",
+      "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+    }
+  },
+  "build_metadata": {
+    "format_version": 2,
+    "scope": "isolated Cython extension with installed SciPy support modules",
+    "baseline": {
+      "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+      "input_sha256": {
+        "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+      },
+      "binary_sha256": "369347e957004f8c4854d34c354d0e87d321d4ba32e0b85db51857e7f54aafd0",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "3e9e4c2081bbf20f3fc446ae69e6f72fcb28441e",
+      "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+    },
+    "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "candidate": {
+      "source_sha256": "d61fb349c00f178cb84afae0a151b00343da1943f4ddf5b2050028248b1b6a45",
+      "input_sha256": {
+        "_shortest_path.pyx": "d61fb349c00f178cb84afae0a151b00343da1943f4ddf5b2050028248b1b6a45",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+        "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+      },
+      "binary_sha256": "a099911ce8030d11e179e040713e98633624834d4056a95a29b8e92257bf2f95",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "3e9e4c2081bbf20f3fc446ae69e6f72fcb28441e"
+    }
+  },
+  "coverage": [
+    "raw duplicate CSR, CSC, COO, dense, masked",
+    "strided read-only data, indices, and indptr",
+    "exact unit and adjacent-to-unit weights",
+    "zero, NaN, infinity, subnormal, and overflow weights",
+    "all, scalar, negative, multidimensional, empty, duplicate sources",
+    "both directions, weighted modes, and min_only modes",
+    "finite, fractional, infinite, and NaN limits",
+    "exact baseline distances and valid predecessor/source paths",
+    "planted interleaved zero components and isolated components",
+    "continuous and broad-exponent positive bridge weights",
+    "parallel zero, nonfinite, and positive entries",
+    "exact all-pairs, explicit-index, and baseline comparisons"
+  ],
+  "elapsed_seconds": 18.915579464000984
+}

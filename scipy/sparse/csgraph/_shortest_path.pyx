@@ -231,6 +231,13 @@ def shortest_path(csgraph, method='auto',
     """
     csgraph = convert_pydata_sparse_to_scipy(csgraph, accept_fv=[0, np.inf, np.nan])
 
+    if method == 'D':
+        # Dijkstra validates the graph itself. Avoid making and discarding a
+        # second validated copy; overwrite applies only to Floyd-Warshall.
+        return dijkstra(csgraph, directed,
+                        return_predecessors=return_predecessors,
+                        unweighted=unweighted, indices=indices)
+
     # validate here to catch errors early but don't store the result;
     # we'll validate again later
     validate_graph(csgraph, directed, DTYPE,

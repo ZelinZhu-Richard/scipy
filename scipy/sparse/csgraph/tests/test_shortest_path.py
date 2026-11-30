@@ -1033,3 +1033,120 @@ def test_dijkstra_zero_quotient_multigraph(sparse_format, limit):
         assert_array_equal(actual, original)
         assert actual.dtype == original.dtype
         assert not actual.flags.writeable
+
+
+@pytest.mark.parametrize('graph_format',
+                         ['csr', 'csc', 'coo', 'bsr', 'dense', 'masked'])
+@pytest.mark.parametrize('overwrite', [False, True])
+@pytest.mark.parametrize('directed, indices, return_predecessors, unweighted', [
+    (True, None, False, False),
+    (False, [[0, -1], [1, 0]], True, False),
+    (True, -1, True, True),
+    (False, [0, 2], False, True),
+])
+def test_shortest_path_explicit_dijkstra(graph_format, overwrite, directed,
+                                         indices, return_predecessors,
+                                         unweighted):
+    graph = np.array([[0., 2., 0., 0.],
+                       [0., 0., 3., 0.],
+                       [1., 0., 0., 4.],
+                       [0., 0., 0., 0.]])
+    if graph_format == 'masked':
+        mask = graph == 0
+        mask[0, 3] = False  # A real zero-weight edge in the masked graph.
+        graph = np.ma.array(graph, mask=mask)
+    elif graph_format == 'bsr':
+        graph = scipy.sparse.csr_array(graph).tobsr(blocksize=(2, 2))
+    elif graph_format != 'dense':
+        graph = scipy.sparse.csr_array(graph).asformat(graph_format)
+    before = graph.copy()
+    kwargs = dict(directed=directed, indices=indices,
+                  return_predecessors=return_predecessors, unweighted=unweighted)
+    expected = dijkstra(graph, **kwargs)
+    actual = shortest_path(graph, method='D', overwrite=overwrite, **kwargs)
+    if return_predecessors:
+        for actual_array, expected_array in zip(actual, expected):
+            assert_array_equal(actual_array, expected_array)
+    else:
+        assert_array_equal(actual, expected)
+
+    # overwrite applies only to Floyd-Warshall, including for dense inputs.
+    assert graph.shape == before.shape
+    assert graph.dtype == before.dtype
+    if scipy.sparse.issparse(graph):
+        assert graph.format == before.format
+        for name in ('data', 'indices', 'indptr', 'row', 'col'):
+            if hasattr(before, name):
+                assert_array_equal(getattr(graph, name), getattr(before, name))
+                assert getattr(graph, name).dtype == getattr(before, name).dtype
+    elif np.ma.isMaskedArray(graph):
+        assert_array_equal(graph.data, before.data)
+        assert_array_equal(np.ma.getmaskarray(graph), np.ma.getmaskarray(before))
+    else:
+        assert_array_equal(graph, before)
+
+
+@pytest.mark.parametrize('overwrite', [False, True])
+@pytest.mark.parametrize('graph, indices, error', [
+    (np.ones(3), None, ValueError),
+    (np.zeros((2, 3)), None, ValueError),
+    (np.zeros((2, 2, 1)), None, ValueError),
+    (scipy.sparse.csr_array((2, 3)), None, ValueError),
+    (np.array([['not a weight']]), None, TypeError),
+    (np.eye(3), 3, ValueError),
+    (np.eye(3), -4, ValueError),
+    (np.eye(3), [0, 3], ValueError),
+    (np.eye(3), 'not an index', ValueError),
+])
+def test_shortest_path_explicit_dijkstra_errors(graph, indices, error, overwrite):
+    with pytest.raises(error):
+        dijkstra(graph.copy(), indices=indices)
+    with pytest.raises(error):
+        shortest_path(graph.copy(), method='D', indices=indices,
+                      overwrite=overwrite)
+
+
+@pytest.mark.parametrize('sparse_input', [False, True])
+@pytest.mark.parametrize('complex_weights', [False, True])
+@pytest.mark.parametrize('unweighted', [False, True])
+def test_shortest_path_explicit_dijkstra_warnings(sparse_input, complex_weights,
+                                                 unweighted):
+    # No negative cycle: the warning is required even in unweighted mode.
+    graph = np.array([[0., -2., 4.], [0., 0., 1.], [0., 0., 0.]])
+    if complex_weights:
+        graph = graph.astype(complex)
+        graph[0, 1] += .5j
+    if sparse_input:
+        graph = scipy.sparse.csr_array(graph)
+    kwargs = dict(indices=0, unweighted=unweighted, return_predecessors=True)
+    with warnings.catch_warnings(record=True) as expected_warnings:
+        warnings.simplefilter('always')
+        expected = dijkstra(graph, **kwargs)
+    with warnings.catch_warnings(record=True) as actual_warnings:
+        warnings.simplefilter('always')
+        actual = shortest_path(graph, method='D', overwrite=True, **kwargs)
+    for actual_array, expected_array in zip(actual, expected):
+        assert_array_equal(actual_array, expected_array)
+    assert any('Graph has negative weights' in str(item.message)
+               for item in actual_warnings)
+    if complex_weights:
+        assert any(issubclass(item.category, np.exceptions.ComplexWarning)
+                   for item in actual_warnings)
+    # A redundant validation formerly emitted an additional complex warning.
+    # Warning categories, rather than duplicate warning counts, are contractual.
+    assert {item.category for item in actual_warnings} == {
+        item.category for item in expected_warnings
+    }
+
+
+def test_shortest_path_explicit_dijkstra_readonly_overwrite():
+    graph = np.array([[0., 2., 0.], [0., 0., 3.], [0., 0., 0.]])
+    before = graph.copy()
+    graph.flags.writeable = False
+    expected = dijkstra(graph, indices=[0, 2], return_predecessors=True)
+    actual = shortest_path(graph, method='D', indices=[0, 2],
+                           return_predecessors=True, overwrite=True)
+    for actual_array, expected_array in zip(actual, expected):
+        assert_array_equal(actual_array, expected_array)
+    assert_array_equal(graph, before)
+    assert not graph.flags.writeable
