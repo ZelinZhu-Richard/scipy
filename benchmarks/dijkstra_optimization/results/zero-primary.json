@@ -1,0 +1,2283 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-30T21:12:02.704104+00:00",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 9,
+    "affinity": [
+      2
+    ],
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy_support": "1.17.0",
+    "cython": "3.3.2",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "repository_head": "c75fe9d35638a5844ea4408c9155a39600b12975",
+    "implementation_sha256": "d5b99711e7bcfc17406ebed6870fc691d6aae5413586e751451fb938dfdc985d",
+    "benchmark_sha256": "ef490e04fb257b45eb3597dec26839e997108ddd4bf8422eafbc20baf6ff0017",
+    "driver_sha256": "fbd1b6c35aa23d116c42c70d37b15d09cdcbb9c78781c213a0d75cae4b7d4b85",
+    "build_metadata": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "f7cd73522ed4f5c599d9def29db4a258bbd5009a13272e3a5140f87bb544493b",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4ee8c6feeac78616ebe35b76e21db4dc9cb0d405",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d5b99711e7bcfc17406ebed6870fc691d6aae5413586e751451fb938dfdc985d",
+        "input_sha256": {
+          "_shortest_path.pyx": "d5b99711e7bcfc17406ebed6870fc691d6aae5413586e751451fb938dfdc985d",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+        },
+        "binary_sha256": "0c6a34b1f1498669b10bb6c3d15fe9736a7cf725960027093c32d828665d5f44",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4ee8c6feeac78616ebe35b76e21db4dc9cb0d405"
+      }
+    },
+    "extensions": {
+      "baseline": {
+        "path": "/workspace/scratch/0c12673a9383/builds-zero/dijkstra_baseline.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "f7cd73522ed4f5c599d9def29db4a258bbd5009a13272e3a5140f87bb544493b"
+      },
+      "candidate": {
+        "path": "/workspace/scratch/0c12673a9383/builds-zero/dijkstra_candidate.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "0c6a34b1f1498669b10bb6c3d15fe9736a7cf725960027093c32d828665d5f44"
+      }
+    },
+    "settings": {
+      "suite": "primary",
+      "case_regex": null,
+      "repeats": 7,
+      "target_sample_seconds": 0.05,
+      "warmups": 1,
+      "timer": "time.perf_counter_ns",
+      "gc_disabled_during_timing": true,
+      "alternating_order": true,
+      "scipy_xslow": "1",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": null
+      }
+    }
+  },
+  "planned_case_count": 24,
+  "run_complete": true,
+  "results": [
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 30,
+        "min_only": true,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 360,
+        "candidate": 400
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.053154163000000004,
+          0.052299814,
+          0.050375366000000005,
+          0.050467899000000004,
+          0.048886990000000005,
+          0.048235931,
+          0.053533841000000006
+        ],
+        "candidate": [
+          0.055332921,
+          0.054257687000000006,
+          0.056531790000000005,
+          0.056781085,
+          0.051581310000000005,
+          0.060923737000000006,
+          0.05919365100000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0001476504527777778,
+          0.0001452772611111111,
+          0.00013993157222222223,
+          0.00014018860833333335,
+          0.00013579719444444446,
+          0.00013398869722222224,
+          0.0001487051138888889
+        ],
+        "candidate": [
+          0.0001383323025,
+          0.0001356442175,
+          0.00014132947500000001,
+          0.0001419527125,
+          0.00012895327500000002,
+          0.0001523093425,
+          0.00014798412750000002
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00014018860833333335,
+        "candidate": 0.00014132947500000001
+      },
+      "speedup": 0.991927609816235
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 30,
+        "min_only": true,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.089548789,
+          0.091122565,
+          0.084490881,
+          0.09440859600000001,
+          0.093542501,
+          0.08672908,
+          0.08803806900000001
+        ],
+        "candidate": [
+          0.088712627,
+          0.085932357,
+          0.08309247900000001,
+          0.08739335300000001,
+          0.087503802,
+          0.08645126,
+          0.08688064000000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00011193598625000001,
+          0.00011390320625,
+          0.00010561360125,
+          0.00011801074500000001,
+          0.00011692812625,
+          0.00010841135,
+          0.00011004758625000001
+        ],
+        "candidate": [
+          0.00011089078375,
+          0.00010741544625,
+          0.00010386559875000002,
+          0.00010924169125000001,
+          0.00010937975250000001,
+          0.000108064075,
+          0.00010860080000000001
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00011193598625000001,
+        "candidate": 0.00010860080000000001
+      },
+      "speedup": 1.0307105127218215
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 30,
+        "min_only": false,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 360,
+        "candidate": 520
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.055194032000000004,
+          0.057599525000000006,
+          0.057222447,
+          0.055469724000000005,
+          0.051340949000000004,
+          0.053478983,
+          0.056645996000000004
+        ],
+        "candidate": [
+          0.07695779400000001,
+          0.077101573,
+          0.07542259100000001,
+          0.07691626700000001,
+          0.07595700600000001,
+          0.0738423,
+          0.075547431
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00015331675555555556,
+          0.00015999868055555558,
+          0.00015895124166666666,
+          0.00015408256666666668,
+          0.00014261374722222223,
+          0.00014855273055555557,
+          0.0001573499888888889
+        ],
+        "candidate": [
+          0.0001479957576923077,
+          0.0001482722557692308,
+          0.00014504344423076925,
+          0.00014791589807692309,
+          0.0001460711653846154,
+          0.00014200442307692307,
+          0.00014528352115384616
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00015408256666666668,
+        "candidate": 0.0001460711653846154
+      },
+      "speedup": 1.054845877767571
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 30,
+        "min_only": false,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 600,
+        "candidate": 760
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.065987444,
+          0.07509898300000001,
+          0.071216875,
+          0.086540978,
+          0.080730724,
+          0.065139425,
+          0.071272053
+        ],
+        "candidate": [
+          0.084283205,
+          0.09270078300000001,
+          0.08749660100000001,
+          0.082998522,
+          0.089061525,
+          0.085876225,
+          0.08617935
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00010997907333333334,
+          0.00012516497166666668,
+          0.00011869479166666667,
+          0.00014423496333333335,
+          0.00013455120666666667,
+          0.00010856570833333333,
+          0.000118786755
+        ],
+        "candidate": [
+          0.00011089895394736843,
+          0.00012197471447368422,
+          0.00011512710657894738,
+          0.00010920858157894737,
+          0.00011718621710526316,
+          0.00011299503289473685,
+          0.00011339388157894737
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.000118786755,
+        "candidate": 0.00011339388157894737
+      },
+      "speedup": 1.0475587690090493
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 300,
+        "min_only": true,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 140,
+        "candidate": 200
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.058246294000000004,
+          0.060256658000000005,
+          0.056638231000000004,
+          0.059211144,
+          0.05372745,
+          0.057229175,
+          0.052659735000000006
+        ],
+        "candidate": [
+          0.062503679,
+          0.065660962,
+          0.067717832,
+          0.063303158,
+          0.060730502000000006,
+          0.063952987,
+          0.07273575800000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0004160449571428572,
+          0.00043040470000000003,
+          0.0004045587928571429,
+          0.0004229367428571429,
+          0.00038376750000000004,
+          0.00040877982142857144,
+          0.00037614096428571433
+        ],
+        "candidate": [
+          0.000312518395,
+          0.00032830481000000004,
+          0.00033858916000000005,
+          0.00031651579,
+          0.00030365251000000003,
+          0.000319764935,
+          0.0003636787900000001
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00040877982142857144,
+        "candidate": 0.000319764935
+      },
+      "speedup": 1.2783760090160337
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 300,
+        "min_only": true,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 400,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.054007048,
+          0.051753064,
+          0.056309559,
+          0.059501958,
+          0.055809385,
+          0.052861199000000005,
+          0.058017952000000005
+        ],
+        "candidate": [
+          0.105668488,
+          0.13896657,
+          0.118440952,
+          0.11463513500000001,
+          0.11921632,
+          0.12231372500000001,
+          0.109074951
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00013501762000000001,
+          0.00012938266,
+          0.0001407738975,
+          0.000148754895,
+          0.0001395234625,
+          0.00013215299750000002,
+          0.00014504488000000002
+        ],
+        "candidate": [
+          0.00013208561,
+          0.0001737082125,
+          0.00014805119,
+          0.00014329391875000003,
+          0.0001490204,
+          0.00015289215625,
+          0.00013634368875
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0001395234625,
+        "candidate": 0.00014805119
+      },
+      "speedup": 0.942400142140026
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 300,
+        "min_only": false,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 17,
+        "candidate": 100
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.05031071,
+          0.054343244000000006,
+          0.048734859000000005,
+          0.052878769000000006,
+          0.05032153,
+          0.04983042,
+          0.047854516
+        ],
+        "candidate": [
+          0.067161019,
+          0.055569923,
+          0.063168841,
+          0.053037193,
+          0.055871072,
+          0.05573655,
+          0.057382159
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0029594535294117648,
+          0.003196661411764706,
+          0.0028667564117647064,
+          0.003110515823529412,
+          0.0029600900000000003,
+          0.002931201176470588,
+          0.0028149715294117647
+        ],
+        "candidate": [
+          0.00067161019,
+          0.00055569923,
+          0.00063168841,
+          0.00053037193,
+          0.00055871072,
+          0.0005573655,
+          0.00057382159
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0029594535294117648,
+        "candidate": 0.00055871072
+      },
+      "speedup": 5.296933499704042
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 300,
+        "min_only": false,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 120,
+        "candidate": 120
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.08663643,
+          0.11756365,
+          0.058597413,
+          0.048996996,
+          0.054592035000000004,
+          0.064355462,
+          0.053487774
+        ],
+        "candidate": [
+          0.175139861,
+          0.06317207700000001,
+          0.095265507,
+          0.070406621,
+          0.072168151,
+          0.078477025,
+          0.066109634
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00072197025,
+          0.0009796970833333334,
+          0.000488311775,
+          0.0004083083,
+          0.000454933625,
+          0.0005362955166666667,
+          0.00044573145000000004
+        ],
+        "candidate": [
+          0.0014594988416666667,
+          0.0005264339750000001,
+          0.000793879225,
+          0.0005867218416666667,
+          0.0006014012583333333,
+          0.0006539752083333333,
+          0.0005509136166666667
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.000488311775,
+        "candidate": 0.0006014012583333333
+      },
+      "speedup": 0.8119566898700231
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 900,
+        "min_only": true,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 32,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.090949335,
+          0.09152801,
+          0.09944372900000001,
+          0.120599679,
+          0.087615591,
+          0.102134189,
+          0.09005141900000001
+        ],
+        "candidate": [
+          0.09219590800000001,
+          0.09366408500000001,
+          0.093270033,
+          0.10010779900000001,
+          0.128866101,
+          0.13255687800000002,
+          0.09677384900000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00284216671875,
+          0.0028602503125,
+          0.0031076165312500003,
+          0.00376873996875,
+          0.00273798721875,
+          0.00319169340625,
+          0.0028141068437500002
+        ],
+        "candidate": [
+          0.0023048977,
+          0.0023416021250000003,
+          0.0023317508250000002,
+          0.002502694975,
+          0.0032216525250000003,
+          0.0033139219500000006,
+          0.002419346225
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0028602503125,
+        "candidate": 0.002419346225
+      },
+      "speedup": 1.1822410050053915
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 900,
+        "min_only": true,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 220,
+        "candidate": 300
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.068394465,
+          0.059528071,
+          0.049604546000000006,
+          0.056739169000000006,
+          0.051072697,
+          0.051226296000000004,
+          0.048578175
+        ],
+        "candidate": [
+          0.082078565,
+          0.052773908,
+          0.055548202000000005,
+          0.067974791,
+          0.051430167000000006,
+          0.053779352,
+          0.047549122000000006
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00031088393181818183,
+          0.00027058214090909093,
+          0.00022547520909090913,
+          0.0002579053136363637,
+          0.00023214862272727272,
+          0.00023284680000000002,
+          0.00022080988636363636
+        ],
+        "candidate": [
+          0.00027359521666666666,
+          0.00017591302666666666,
+          0.00018516067333333334,
+          0.0002265826366666667,
+          0.00017143389000000002,
+          0.00017926450666666668,
+          0.00015849707333333337
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00023284680000000002,
+        "candidate": 0.00017926450666666668
+      },
+      "speedup": 1.2989007379635218
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+      "suite": "primary",
+      "parameters": {
+        "n": 900,
+        "min_only": false,
+        "format": "random"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 12
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.066679927,
+          0.060713925,
+          0.057080988000000006,
+          0.058362381000000005,
+          0.057206104,
+          0.054211458000000004,
+          0.057227979000000005
+        ],
+        "candidate": [
+          0.075817443,
+          0.054425322000000005,
+          0.061498141000000006,
+          0.049955139,
+          0.058152317,
+          0.055345802000000006,
+          0.05088894
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.066679927,
+          0.060713925,
+          0.057080988000000006,
+          0.058362381000000005,
+          0.057206104,
+          0.054211458000000004,
+          0.057227979000000005
+        ],
+        "candidate": [
+          0.00631812025,
+          0.004535443500000001,
+          0.0051248450833333336,
+          0.0041629282500000005,
+          0.004846026416666667,
+          0.004612150166666667,
+          0.004240745
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.057227979000000005,
+        "candidate": 0.004612150166666667
+      },
+      "speedup": 12.408091005709881
+    },
+    {
+      "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+      "suite": "primary",
+      "parameters": {
+        "n": 900,
+        "min_only": false,
+        "format": "star"
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 18,
+        "candidate": 13
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.097297938,
+          0.095759456,
+          0.088155838,
+          0.094246044,
+          0.088972389,
+          0.090885251,
+          0.10936709200000001
+        ],
+        "candidate": [
+          0.058812676,
+          0.07621617500000001,
+          0.06681168,
+          0.057326227,
+          0.056708322000000005,
+          0.054705752,
+          0.050620860000000004
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.005405441,
+          0.005319969777777778,
+          0.004897546555555556,
+          0.0052358913333333335,
+          0.0049429105,
+          0.005049180611111111,
+          0.006075949555555556
+        ],
+        "candidate": [
+          0.004524052,
+          0.005862782692307693,
+          0.00513936,
+          0.004409709769230769,
+          0.004362178615384616,
+          0.00420813476923077,
+          0.003893912307692308
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0052358913333333335,
+        "candidate": 0.004409709769230769
+      },
+      "speedup": 1.187355088506581
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.0753548,
+          0.07201331500000001,
+          0.07271469600000001,
+          0.070528887,
+          0.071656939,
+          0.11997552400000001,
+          0.11934359800000001
+        ],
+        "candidate": [
+          0.06810600500000001,
+          0.07455108,
+          0.079447846,
+          0.073561288,
+          0.07601558800000001,
+          0.06934875900000001,
+          0.07043479600000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          9.41935e-05,
+          9.001664375000002e-05,
+          9.089337000000001e-05,
+          8.816110875e-05,
+          8.957117375e-05,
+          0.00014996940500000002,
+          0.0001491794975
+        ],
+        "candidate": [
+          8.513250625000001e-05,
+          9.318885000000001e-05,
+          9.93098075e-05,
+          9.195161e-05,
+          9.5019485e-05,
+          8.668594875000002e-05,
+          8.804349500000001e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 9.089337000000001e-05,
+        "candidate": 9.195161e-05
+      },
+      "speedup": 0.9884913379983233
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.083959422,
+          0.07459863,
+          0.08588878100000001,
+          0.08036322400000001,
+          0.07141235800000001,
+          0.086372955,
+          0.079342197
+        ],
+        "candidate": [
+          0.077217402,
+          0.07168882800000001,
+          0.080983813,
+          0.101561233,
+          0.081635728,
+          0.078617878,
+          0.072815735
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0001049492775,
+          9.32482875e-05,
+          0.00010736097625000002,
+          0.00010045403000000001,
+          8.926544750000001e-05,
+          0.00010796619375,
+          9.917774625e-05
+        ],
+        "candidate": [
+          9.652175250000001e-05,
+          8.961103500000002e-05,
+          0.00010122976625,
+          0.00012695154125,
+          0.00010204466,
+          9.82723475e-05,
+          9.101966875e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00010045403000000001,
+        "candidate": 9.82723475e-05
+      },
+      "speedup": 1.0222003702516622
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.07870234300000001,
+          0.07770553200000001,
+          0.08286154700000001,
+          0.075610678,
+          0.06968572,
+          0.084435785,
+          0.078760957
+        ],
+        "candidate": [
+          0.07959392700000001,
+          0.0802272,
+          0.074694782,
+          0.078366297,
+          0.080488873,
+          0.07318851,
+          0.087598039
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          9.837792875000001e-05,
+          9.7131915e-05,
+          0.00010357693375000001,
+          9.45133475e-05,
+          8.710715e-05,
+          0.00010554473125,
+          9.845119625000001e-05
+        ],
+        "candidate": [
+          9.949240875000001e-05,
+          0.000100284,
+          9.336847750000001e-05,
+          9.795787125e-05,
+          0.00010061109125,
+          9.14856375e-05,
+          0.00010949754875
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 9.837792875000001e-05,
+        "candidate": 9.949240875000001e-05
+      },
+      "speedup": 0.9887983413608931
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 720
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.076692784,
+          0.08102218400000001,
+          0.083041089,
+          0.074185525,
+          0.079743911,
+          0.08142542800000001,
+          0.083034154
+        ],
+        "candidate": [
+          0.07153258200000001,
+          0.073121277,
+          0.07971088500000001,
+          0.06753384100000001,
+          0.08056859000000001,
+          0.076220646,
+          0.07209894800000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          9.586598e-05,
+          0.00010127773000000001,
+          0.00010380136125,
+          9.273190625e-05,
+          9.967988875e-05,
+          0.00010178178500000001,
+          0.0001037926925
+        ],
+        "candidate": [
+          9.935080833333335e-05,
+          0.00010155732916666667,
+          0.00011070956250000002,
+          9.37970013888889e-05,
+          0.00011190081944444445,
+          0.00010586200833333334,
+          0.0001001374277777778
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00010127773000000001,
+        "candidate": 0.00010155732916666667
+      },
+      "speedup": 0.9972468834208135
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 21,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.07594158300000001,
+          0.08331496000000001,
+          0.095424703,
+          0.088723379,
+          0.07655700800000001,
+          0.07779411800000001,
+          0.077745057
+        ],
+        "candidate": [
+          0.07169144400000001,
+          0.064553497,
+          0.07931626400000001,
+          0.07376025600000001,
+          0.07278909,
+          0.06872858700000001,
+          0.069963784
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0036162658571428576,
+          0.003967379047619048,
+          0.004544033476190476,
+          0.00422492280952381,
+          0.00364557180952381,
+          0.00370448180952381,
+          0.0037021455714285716
+        ],
+        "candidate": [
+          0.0017922861000000002,
+          0.001613837425,
+          0.0019829066,
+          0.0018440064000000002,
+          0.00181972725,
+          0.0017182146750000001,
+          0.0017490946
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00370448180952381,
+        "candidate": 0.0017922861000000002
+      },
+      "speedup": 2.066903163241521
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 9,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.054570667,
+          0.050909729,
+          0.050772375,
+          0.052863328,
+          0.052822986,
+          0.050980114,
+          0.052319481
+        ],
+        "candidate": [
+          0.085204874,
+          0.07965746900000001,
+          0.084568137,
+          0.078799217,
+          0.078127921,
+          0.078175457,
+          0.07878992800000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.006063407444444445,
+          0.005656636555555556,
+          0.0056413750000000006,
+          0.005873703111111111,
+          0.005869220666666667,
+          0.005664457111111111,
+          0.005813275666666667
+        ],
+        "candidate": [
+          0.00213012185,
+          0.001991436725,
+          0.002114203425,
+          0.001969980425,
+          0.001953198025,
+          0.0019543864250000003,
+          0.0019697482000000004
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.005813275666666667,
+        "candidate": 0.001969980425
+      },
+      "speedup": 2.950930675702865
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 8,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.058095131,
+          0.081303926,
+          0.13567019400000002,
+          0.061685395000000004,
+          0.057776223,
+          0.060167259,
+          0.056146999
+        ],
+        "candidate": [
+          0.094761311,
+          0.088560396,
+          0.084731505,
+          0.08147473300000001,
+          0.077949144,
+          0.084187757,
+          0.083796361
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.007261891375,
+          0.01016299075,
+          0.016958774250000003,
+          0.0077106743750000005,
+          0.007222027875,
+          0.007520907375,
+          0.007018374875
+        ],
+        "candidate": [
+          0.002369032775,
+          0.0022140099,
+          0.002118287625,
+          0.0020368683250000003,
+          0.0019487286,
+          0.002104693925,
+          0.002094909025
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.007520907375,
+        "candidate": 0.002104693925
+      },
+      "speedup": 3.5733971983598516
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 6,
+        "candidate": 60
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.052956493,
+          0.05586096,
+          0.0522521,
+          0.052805926,
+          0.051095306,
+          0.056078939,
+          0.056024651
+        ],
+        "candidate": [
+          0.051345611000000006,
+          0.060664422,
+          0.056287867000000005,
+          0.053170943000000005,
+          0.047767162,
+          0.055006555000000006,
+          0.052543627
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.008826082166666667,
+          0.00931016,
+          0.008708683333333333,
+          0.008800987666666668,
+          0.008515884333333333,
+          0.009346489833333334,
+          0.009337441833333333
+        ],
+        "candidate": [
+          0.0008557601833333334,
+          0.0010110737,
+          0.0009381311166666667,
+          0.0008861823833333334,
+          0.0007961193666666667,
+          0.0009167759166666667,
+          0.0008757271166666668
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.008826082166666667,
+        "candidate": 0.0008861823833333334
+      },
+      "speedup": 9.959667820824619
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 1
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          1.1367662440000001,
+          1.1457040550000002,
+          1.098799364,
+          1.370764593,
+          1.12592942,
+          1.162440001,
+          1.168877815
+        ],
+        "candidate": [
+          0.10578812000000001,
+          0.09858858300000001,
+          0.093069551,
+          0.09384864300000001,
+          0.10337774000000001,
+          0.097701936,
+          0.099088561
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          1.1367662440000001,
+          1.1457040550000002,
+          1.098799364,
+          1.370764593,
+          1.12592942,
+          1.162440001,
+          1.168877815
+        ],
+        "candidate": [
+          0.10578812000000001,
+          0.09858858300000001,
+          0.093069551,
+          0.09384864300000001,
+          0.10337774000000001,
+          0.097701936,
+          0.099088561
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 1.1457040550000002,
+        "candidate": 0.09858858300000001
+      },
+      "speedup": 11.621062197435174
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 5
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          1.7386030380000002,
+          1.726332224,
+          1.6944918740000001,
+          1.7473532470000002,
+          1.6931024840000002,
+          1.706600592,
+          1.71888842
+        ],
+        "candidate": [
+          0.046007658,
+          0.053868801,
+          0.043706786000000004,
+          0.050594392,
+          0.047322252,
+          0.048875557,
+          0.04588906
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          1.7386030380000002,
+          1.726332224,
+          1.6944918740000001,
+          1.7473532470000002,
+          1.6931024840000002,
+          1.706600592,
+          1.71888842
+        ],
+        "candidate": [
+          0.0092015316,
+          0.0107737602,
+          0.008741357200000001,
+          0.0101188784,
+          0.009464450400000001,
+          0.0097751114,
+          0.009177812
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 1.71888842,
+        "candidate": 0.009464450400000001
+      },
+      "speedup": 181.61523885211548
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 8
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          2.317196935,
+          2.2642225320000002,
+          2.365591089,
+          2.386615318,
+          2.5915026,
+          2.230407028,
+          2.273302514
+        ],
+        "candidate": [
+          0.054592914000000006,
+          0.04884028,
+          0.055535987,
+          0.048196368,
+          0.05184783900000001,
+          0.050475577,
+          0.055002873
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          2.317196935,
+          2.2642225320000002,
+          2.365591089,
+          2.386615318,
+          2.5915026,
+          2.230407028,
+          2.273302514
+        ],
+        "candidate": [
+          0.006824114250000001,
+          0.006105035,
+          0.006941998375,
+          0.006024546,
+          0.006480979875000001,
+          0.006309447125,
+          0.006875359125
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 2.317196935,
+        "candidate": 0.006480979875000001
+      },
+      "speedup": 357.5380543825558
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 10
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          3.1436984150000002,
+          3.1745798090000004,
+          3.250145249,
+          3.253851688,
+          3.1488810590000003,
+          3.0576269540000003,
+          3.1206321160000003
+        ],
+        "candidate": [
+          0.09656394600000001,
+          0.097697461,
+          0.096209635,
+          0.097191468,
+          0.09401311600000001,
+          0.10005688600000001,
+          0.09859725200000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          3.1436984150000002,
+          3.1745798090000004,
+          3.250145249,
+          3.253851688,
+          3.1488810590000003,
+          3.0576269540000003,
+          3.1206321160000003
+        ],
+        "candidate": [
+          0.009656394600000002,
+          0.0097697461,
+          0.0096209635,
+          0.0097191468,
+          0.0094013116,
+          0.010005688600000002,
+          0.0098597252
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 3.1488810590000003,
+        "candidate": 0.0097191468
+      },
+      "speedup": 323.9873955808549
+    }
+  ],
+  "summary": {
+    "primary": {
+      "case_count": 24,
+      "geometric_mean_speedup": 3.4294133772040514,
+      "minimum_speedup": 0.8119566898700231,
+      "maximum_speedup": 357.5380543825558,
+      "cases_at_least_10x": 5,
+      "cases_at_least_100x": 3
+    },
+    "all": {
+      "case_count": 24,
+      "geometric_mean_speedup": 3.4294133772040514,
+      "minimum_speedup": 0.8119566898700231,
+      "maximum_speedup": 357.5380543825558,
+      "cases_at_least_10x": 5,
+      "cases_at_least_100x": 3
+    }
+  },
+  "completed_at_utc": "2026-11-30T21:13:54.626846+00:00"
+}

@@ -1,0 +1,1602 @@
+{
+  "timestamp_utc": "2026-11-30T21:01:53.906056+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "driver_sha256": "c5a3be0df5f4b1e6cbf539f70dc7d9fd2c40195179fd4fa6d0e9ec76ec856194",
+  "build_metadata": {
+    "format_version": 2,
+    "scope": "isolated Cython extension with installed SciPy support modules",
+    "baseline": {
+      "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+      "input_sha256": {
+        "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+      },
+      "binary_sha256": "6bf472dc1c9c213117907fa68e94208e334ae168d5db2b80e910b75619aae897",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "57c0334e15d4bd43df2d2e1b41100af0bb593c0c",
+      "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+    },
+    "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "candidate": {
+      "source_sha256": "826209445fcfa0598ab317c1ba414474a7bbf6a4f81ad7375fcfcf32fcfa52a1",
+      "input_sha256": {
+        "_shortest_path.pyx": "826209445fcfa0598ab317c1ba414474a7bbf6a4f81ad7375fcfcf32fcfa52a1",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+        "dijkstra_radix_heap.h": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66"
+      },
+      "binary_sha256": "b780bf09fee60aef7f62f60196a0eccbf1eb697edb8d2373acdd6195c9293626",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "57c0334e15d4bd43df2d2e1b41100af0bb593c0c"
+    }
+  },
+  "settings": {
+    "n": 100000,
+    "degree": 8,
+    "samples": 3,
+    "seed": 48291,
+    "cpu": 6,
+    "cases": [
+      "float",
+      "integer",
+      "broad_exponents",
+      "repeated_queries"
+    ],
+    "reset_peak_requested": true
+  },
+  "interpretation": [
+    "Each sample uses a fresh process. Graph generation is outside the call interval.",
+    "Total RSS includes Python, shared libraries, the graph, outputs, and allocator arenas.",
+    "Observed peak is the maximum of ru_maxrss and the resident snapshots after each call.",
+    "New peak above call start is an observed increase, not exact allocation volume.",
+    "Current RSS uses smaps_rollup when available; statm is only a fallback.",
+    "When peak reset fails or is disabled, setup high-water marks can hide call allocations.",
+    "Peak above setup resident memory includes page residency changes and allocator retention.",
+    "Repeated queries release each prior output; the final output remains live when RSS is read.",
+    "Linux RSS counters are approximate and may disagree by several hundred KiB; page-accounting granularity and fresh-process variation limit precision.",
+    "Build snapshots are verified; the current checkout may have advanced since those builds.",
+    "This experiment measures memory only; concurrent workloads invalidate timing inferences."
+  ],
+  "summary": [
+    {
+      "case": "float",
+      "variant": "baseline",
+      "call_peak_rss_bytes_median": 65818624,
+      "new_peak_above_call_start_bytes_median": 3444736,
+      "peak_above_setup_current_bytes_median": 3444736,
+      "rss_with_final_output_bytes_median": 63946752,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "float",
+      "variant": "candidate",
+      "call_peak_rss_bytes_median": 67391488,
+      "new_peak_above_call_start_bytes_median": 4714496,
+      "peak_above_setup_current_bytes_median": 4714496,
+      "rss_with_final_output_bytes_median": 66441216,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "integer",
+      "variant": "baseline",
+      "call_peak_rss_bytes_median": 66666496,
+      "new_peak_above_call_start_bytes_median": 4300800,
+      "peak_above_setup_current_bytes_median": 4300800,
+      "rss_with_final_output_bytes_median": 66666496,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "integer",
+      "variant": "candidate",
+      "call_peak_rss_bytes_median": 67125248,
+      "new_peak_above_call_start_bytes_median": 5550080,
+      "peak_above_setup_current_bytes_median": 5550080,
+      "rss_with_final_output_bytes_median": 67125248,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "baseline",
+      "call_peak_rss_bytes_median": 69169152,
+      "new_peak_above_call_start_bytes_median": 6926336,
+      "peak_above_setup_current_bytes_median": 6926336,
+      "rss_with_final_output_bytes_median": 69169152,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "candidate",
+      "call_peak_rss_bytes_median": 67489792,
+      "new_peak_above_call_start_bytes_median": 5234688,
+      "peak_above_setup_current_bytes_median": 5234688,
+      "rss_with_final_output_bytes_median": 67489792,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "baseline",
+      "call_peak_rss_bytes_median": 66740224,
+      "new_peak_above_call_start_bytes_median": 4177920,
+      "peak_above_setup_current_bytes_median": 4177920,
+      "rss_with_final_output_bytes_median": 66732032,
+      "all_peak_resets_succeeded": true
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "candidate",
+      "call_peak_rss_bytes_median": 67756032,
+      "new_peak_above_call_start_bytes_median": 5246976,
+      "peak_above_setup_current_bytes_median": 5246976,
+      "rss_with_final_output_bytes_median": 63586304,
+      "all_peak_resets_succeeded": true
+    }
+  ],
+  "samples": [
+    {
+      "case": "float",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 61911040,
+      "setup_current_rss_bytes": 62074880,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61911040,
+      "call_start_peak_rss_bytes": 62074880,
+      "call_reported_peak_rss_bytes": 65818624,
+      "call_peak_rss_bytes": 65818624,
+      "new_peak_above_call_start_bytes": 3743744,
+      "peak_above_setup_current_bytes": 3743744,
+      "rss_with_final_output_bytes": 63741952,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65818624,
+          "current_rss_bytes": 63741952
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "float",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62279680,
+      "setup_current_rss_bytes": 62701568,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62410752,
+      "call_start_peak_rss_bytes": 62701568,
+      "call_reported_peak_rss_bytes": 67416064,
+      "call_peak_rss_bytes": 67416064,
+      "new_peak_above_call_start_bytes": 4714496,
+      "peak_above_setup_current_bytes": 4714496,
+      "rss_with_final_output_bytes": 66469888,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67416064,
+          "current_rss_bytes": 66469888
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "float",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 61562880,
+      "setup_current_rss_bytes": 61825024,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61562880,
+      "call_start_peak_rss_bytes": 61825024,
+      "call_reported_peak_rss_bytes": 66490368,
+      "call_peak_rss_bytes": 66490368,
+      "new_peak_above_call_start_bytes": 4665344,
+      "peak_above_setup_current_bytes": 4665344,
+      "rss_with_final_output_bytes": 65585152,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66490368,
+          "current_rss_bytes": 65585152
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "float",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62066688,
+      "setup_current_rss_bytes": 62410752,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62066688,
+      "call_start_peak_rss_bytes": 62410752,
+      "call_reported_peak_rss_bytes": 65855488,
+      "call_peak_rss_bytes": 65855488,
+      "new_peak_above_call_start_bytes": 3444736,
+      "peak_above_setup_current_bytes": 3444736,
+      "rss_with_final_output_bytes": 63946752,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65855488,
+          "current_rss_bytes": 63946752
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "float",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62066688,
+      "setup_current_rss_bytes": 62414848,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62066688,
+      "call_start_peak_rss_bytes": 62414848,
+      "call_reported_peak_rss_bytes": 65736704,
+      "call_peak_rss_bytes": 65736704,
+      "new_peak_above_call_start_bytes": 3321856,
+      "peak_above_setup_current_bytes": 3321856,
+      "rss_with_final_output_bytes": 63950848,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65736704,
+          "current_rss_bytes": 63950848
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "float",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "4bdd077e69e3ed99d593e81cefbea2dc4664d50be1e2d8dcfa57b8949fc3e2d6",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62091264,
+      "setup_current_rss_bytes": 62410752,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62091264,
+      "call_start_peak_rss_bytes": 62410752,
+      "call_reported_peak_rss_bytes": 67391488,
+      "call_peak_rss_bytes": 67391488,
+      "new_peak_above_call_start_bytes": 4980736,
+      "peak_above_setup_current_bytes": 4980736,
+      "rss_with_final_output_bytes": 66441216,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67391488,
+          "current_rss_bytes": 66441216
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "integer",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68427776,
+      "setup_current_rss_bytes": 62345216,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62066688,
+      "call_start_peak_rss_bytes": 62345216,
+      "call_reported_peak_rss_bytes": 66433024,
+      "call_peak_rss_bytes": 66666496,
+      "new_peak_above_call_start_bytes": 4321280,
+      "peak_above_setup_current_bytes": 4321280,
+      "rss_with_final_output_bytes": 66666496,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66433024,
+          "current_rss_bytes": 66666496
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "integer",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68505600,
+      "setup_current_rss_bytes": 62418944,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62246912,
+      "call_start_peak_rss_bytes": 62418944,
+      "call_reported_peak_rss_bytes": 67624960,
+      "call_peak_rss_bytes": 67969024,
+      "new_peak_above_call_start_bytes": 5550080,
+      "peak_above_setup_current_bytes": 5550080,
+      "rss_with_final_output_bytes": 67969024,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67624960,
+          "current_rss_bytes": 67969024
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "integer",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 67940352,
+      "setup_current_rss_bytes": 61833216,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61542400,
+      "call_start_peak_rss_bytes": 61833216,
+      "call_reported_peak_rss_bytes": 66789376,
+      "call_peak_rss_bytes": 67121152,
+      "new_peak_above_call_start_bytes": 5287936,
+      "peak_above_setup_current_bytes": 5287936,
+      "rss_with_final_output_bytes": 67121152,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66789376,
+          "current_rss_bytes": 67121152
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "integer",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68481024,
+      "setup_current_rss_bytes": 62431232,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62128128,
+      "call_start_peak_rss_bytes": 62431232,
+      "call_reported_peak_rss_bytes": 66392064,
+      "call_peak_rss_bytes": 66732032,
+      "new_peak_above_call_start_bytes": 4300800,
+      "peak_above_setup_current_bytes": 4300800,
+      "rss_with_final_output_bytes": 66732032,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66392064,
+          "current_rss_bytes": 66732032
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "integer",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 67653632,
+      "setup_current_rss_bytes": 61595648,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61292544,
+      "call_start_peak_rss_bytes": 61595648,
+      "call_reported_peak_rss_bytes": 65015808,
+      "call_peak_rss_bytes": 65302528,
+      "new_peak_above_call_start_bytes": 3706880,
+      "peak_above_setup_current_bytes": 3706880,
+      "rss_with_final_output_bytes": 65302528,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65015808,
+          "current_rss_bytes": 65302528
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "integer",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "b7ad13dc5084a86c88ef1a7062ad6c11e7bc29c6aaa6f12b7ad9e99326728f41",
+      "result_sha256": "30f0bce1969d1c5350a57ce48bf3a489ffcaae9bd468534d8716e5f4637c803a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 67612672,
+      "setup_current_rss_bytes": 61575168,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61276160,
+      "call_start_peak_rss_bytes": 61575168,
+      "call_reported_peak_rss_bytes": 66789376,
+      "call_peak_rss_bytes": 67125248,
+      "new_peak_above_call_start_bytes": 5550080,
+      "peak_above_setup_current_bytes": 5550080,
+      "rss_with_final_output_bytes": 67125248,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66789376,
+          "current_rss_bytes": 67125248
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68329472,
+      "setup_current_rss_bytes": 62242816,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62001152,
+      "call_start_peak_rss_bytes": 62242816,
+      "call_reported_peak_rss_bytes": 68878336,
+      "call_peak_rss_bytes": 69169152,
+      "new_peak_above_call_start_bytes": 6926336,
+      "peak_above_setup_current_bytes": 6926336,
+      "rss_with_final_output_bytes": 69169152,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 68878336,
+          "current_rss_bytes": 69169152
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 67600384,
+      "setup_current_rss_bytes": 61444096,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61345792,
+      "call_start_peak_rss_bytes": 61444096,
+      "call_reported_peak_rss_bytes": 66342912,
+      "call_peak_rss_bytes": 66678784,
+      "new_peak_above_call_start_bytes": 5234688,
+      "peak_above_setup_current_bytes": 5234688,
+      "rss_with_final_output_bytes": 66678784,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 66342912,
+          "current_rss_bytes": 66678784
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68509696,
+      "setup_current_rss_bytes": 62312448,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62144512,
+      "call_start_peak_rss_bytes": 62312448,
+      "call_reported_peak_rss_bytes": 67166208,
+      "call_peak_rss_bytes": 67489792,
+      "new_peak_above_call_start_bytes": 5177344,
+      "peak_above_setup_current_bytes": 5177344,
+      "rss_with_final_output_bytes": 67489792,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67166208,
+          "current_rss_bytes": 67489792
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 67592192,
+      "setup_current_rss_bytes": 61382656,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 61100032,
+      "call_start_peak_rss_bytes": 61382656,
+      "call_reported_peak_rss_bytes": 67682304,
+      "call_peak_rss_bytes": 67911680,
+      "new_peak_above_call_start_bytes": 6529024,
+      "peak_above_setup_current_bytes": 6529024,
+      "rss_with_final_output_bytes": 67911680,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 67911680
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68444160,
+      "setup_current_rss_bytes": 62316544,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62148608,
+      "call_start_peak_rss_bytes": 62316544,
+      "call_reported_peak_rss_bytes": 69165056,
+      "call_peak_rss_bytes": 69378048,
+      "new_peak_above_call_start_bytes": 7061504,
+      "peak_above_setup_current_bytes": 7061504,
+      "rss_with_final_output_bytes": 69378048,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 69165056,
+          "current_rss_bytes": 69378048
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "broad_exponents",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 1,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "fc58761e005ead22be9d16a398c79d33e7820452aa9b6f1766060ec8d0eb0417",
+      "result_sha256": "fddbea480b12514860b6391615b5609cb1691cce7937407dda1209373f893620",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 68485120,
+      "setup_current_rss_bytes": 62300160,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62001152,
+      "call_start_peak_rss_bytes": 62300160,
+      "call_reported_peak_rss_bytes": 67256320,
+      "call_peak_rss_bytes": 67538944,
+      "new_peak_above_call_start_bytes": 5238784,
+      "peak_above_setup_current_bytes": 5238784,
+      "rss_with_final_output_bytes": 67538944,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67256320,
+          "current_rss_bytes": 67538944
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62078976,
+      "setup_current_rss_bytes": 62431232,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62078976,
+      "call_start_peak_rss_bytes": 62431232,
+      "call_reported_peak_rss_bytes": 66543616,
+      "call_peak_rss_bytes": 66740224,
+      "new_peak_above_call_start_bytes": 4308992,
+      "peak_above_setup_current_bytes": 4308992,
+      "rss_with_final_output_bytes": 66732032,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65871872,
+          "current_rss_bytes": 63971328
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66732032
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66736128
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66736128
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66732032
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66736128
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66727936
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66732032
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66732032
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66740224
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 66543616,
+          "current_rss_bytes": 66732032
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62177280,
+      "setup_current_rss_bytes": 62459904,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62177280,
+      "call_start_peak_rss_bytes": 62459904,
+      "call_reported_peak_rss_bytes": 68055040,
+      "call_peak_rss_bytes": 68055040,
+      "new_peak_above_call_start_bytes": 5595136,
+      "peak_above_setup_current_bytes": 5595136,
+      "rss_with_final_output_bytes": 63598592,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67174400,
+          "current_rss_bytes": 66228224
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 65179648
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 64577536
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 64577536
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 64598016
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 64122880
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 64122880
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 67682304,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 67694592,
+          "current_rss_bytes": 65269760
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 68055040,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 68055040,
+          "current_rss_bytes": 64565248
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 68055040,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 68055040,
+          "current_rss_bytes": 63598592
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 68055040,
+          "current_rss_bytes": 63598592
+        }
+      ],
+      "sample": 0
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62357504,
+      "setup_current_rss_bytes": 62701568,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62357504,
+      "call_start_peak_rss_bytes": 62701568,
+      "call_reported_peak_rss_bytes": 67756032,
+      "call_peak_rss_bytes": 67756032,
+      "new_peak_above_call_start_bytes": 5054464,
+      "peak_above_setup_current_bytes": 5054464,
+      "rss_with_final_output_bytes": 63582208,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67420160,
+          "current_rss_bytes": 66461696
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 65159168
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 63582208
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 64557056
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 64557056
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 63582208
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 64581632
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 64106496
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 64106496
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 67661824,
+          "current_rss_bytes": 63582208
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 65249280
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 64630784
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 64630784
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 63582208
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 63582208
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 67756032,
+          "current_rss_bytes": 63582208
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62308352,
+      "setup_current_rss_bytes": 62590976,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62308352,
+      "call_start_peak_rss_bytes": 62590976,
+      "call_reported_peak_rss_bytes": 66506752,
+      "call_peak_rss_bytes": 66768896,
+      "new_peak_above_call_start_bytes": 4177920,
+      "peak_above_setup_current_bytes": 4177920,
+      "rss_with_final_output_bytes": 66760704,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65830912,
+          "current_rss_bytes": 64000000
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66760704
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66752512
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66760704
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66756608
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66764800
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66752512
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66760704
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66760704
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66768896
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 66506752,
+          "current_rss_bytes": 66760704
+        }
+      ],
+      "sample": 1
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "baseline",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62328832,
+      "setup_current_rss_bytes": 62558208,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62328832,
+      "call_start_peak_rss_bytes": 62558208,
+      "call_reported_peak_rss_bytes": 65945600,
+      "call_peak_rss_bytes": 66207744,
+      "new_peak_above_call_start_bytes": 3649536,
+      "peak_above_setup_current_bytes": 3649536,
+      "rss_with_final_output_bytes": 66207744,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 65273856,
+          "current_rss_bytes": 63438848
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66195456
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66199552
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66199552
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66199552
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66203648
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66207744
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 65945600,
+          "current_rss_bytes": 66207744
+        }
+      ],
+      "sample": 2
+    },
+    {
+      "case": "repeated_queries",
+      "variant": "candidate",
+      "n": 100000,
+      "stored_edges": 800000,
+      "query_count": 16,
+      "graph_storage_bytes": 10000004,
+      "graph_sha256": "cd456e6c8b58c5f4a3459f82ef7262f1872d0ab602bbe0200f103c5b5816f059",
+      "result_sha256": "f714399268781abb22b7a8f4cda0480621b2487b73db5f9dabe11ab2f23a397a",
+      "result_bytes": 800000,
+      "finite_result_count": 99963,
+      "affinity": [
+        6
+      ],
+      "peak_reset_succeeded": true,
+      "peak_reset_error": null,
+      "setup_historical_peak_rss_bytes": 62152704,
+      "setup_current_rss_bytes": 62443520,
+      "current_rss_method": "smaps_rollup",
+      "call_start_reported_peak_rss_bytes": 62152704,
+      "call_start_peak_rss_bytes": 62443520,
+      "call_reported_peak_rss_bytes": 67690496,
+      "call_peak_rss_bytes": 67690496,
+      "new_peak_above_call_start_bytes": 5246976,
+      "peak_above_setup_current_bytes": 5246976,
+      "rss_with_final_output_bytes": 63586304,
+      "queries": [
+        {
+          "query": 1,
+          "source": 0,
+          "peak_rss_bytes": 67448832,
+          "current_rss_bytes": 66469888
+        },
+        {
+          "query": 2,
+          "source": 7919,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 65163264
+        },
+        {
+          "query": 3,
+          "source": 15838,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 63586304
+        },
+        {
+          "query": 4,
+          "source": 23757,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 64561152
+        },
+        {
+          "query": 5,
+          "source": 31676,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 64561152
+        },
+        {
+          "query": 6,
+          "source": 39595,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 63586304
+        },
+        {
+          "query": 7,
+          "source": 47514,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 64585728
+        },
+        {
+          "query": 8,
+          "source": 55433,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 64110592
+        },
+        {
+          "query": 9,
+          "source": 63352,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 64110592
+        },
+        {
+          "query": 10,
+          "source": 71271,
+          "peak_rss_bytes": 67674112,
+          "current_rss_bytes": 63586304
+        },
+        {
+          "query": 11,
+          "source": 79190,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 65253376
+        },
+        {
+          "query": 12,
+          "source": 87109,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 64634880
+        },
+        {
+          "query": 13,
+          "source": 95028,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 64634880
+        },
+        {
+          "query": 14,
+          "source": 2947,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 63586304
+        },
+        {
+          "query": 15,
+          "source": 10866,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 63586304
+        },
+        {
+          "query": 16,
+          "source": 18785,
+          "peak_rss_bytes": 67690496,
+          "current_rss_bytes": 63586304
+        }
+      ],
+      "sample": 2
+    }
+  ]
+}

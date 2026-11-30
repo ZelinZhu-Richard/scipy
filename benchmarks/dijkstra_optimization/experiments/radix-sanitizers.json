@@ -1,0 +1,82 @@
+{
+  "timestamp_utc": "2026-11-30T21:00:52.475875+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "affinity": [
+    6
+  ],
+  "production_header_sha256": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66",
+  "stress_source_sha256": "98b6d13de0eaee7de2004214dd08c3a04216a652f278bd4d9d957643881407c0",
+  "driver_sha256": "2e1326e115a136bfa04a2cc378b435319f7c7e54186405e7aa6a730d6e594a47",
+  "sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer"
+  ],
+  "leak_detection": {
+    "enabled": false,
+    "reason": "Disabled explicitly through --no-leak-detection"
+  },
+  "portable_transformation": "Replace the unique '#if defined(__GNUC__) || defined(__clang__)' with \"#if 0\"",
+  "limitations": [
+    "Portable fallback is exercised on the host compiler, not MSVC or 32-bit hardware.",
+    "This stresses the queue header, not the entire Cython extension under sanitizers.",
+    "Only valid finite nonnegative monotone insertions are tested.",
+    "LeakSanitizer is disabled by request."
+  ],
+  "runs": [
+    {
+      "mode": "native",
+      "compile_command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/workspace/scratch/0c12673a9383/weighted_work/sanitizers/native",
+        "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/experiments/radix_heap_stress.cpp",
+        "-o",
+        "/workspace/scratch/0c12673a9383/weighted_work/sanitizers/native/radix_heap_stress"
+      ],
+      "header_sha256": "89fe219409441f32be424852f00ff79f40e17c755857aeea87bbf3102c175e66",
+      "binary_sha256": "e2effc389789b57e8e1060993dddbe1c5578e491748d32c89c613d1ec52223be",
+      "compiler_stderr": "",
+      "sanitizer_stderr": "",
+      "result": {
+        "status": "passed",
+        "extractions": 240162,
+        "reused_queue_runs": 44
+      }
+    },
+    {
+      "mode": "portable",
+      "compile_command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/workspace/scratch/0c12673a9383/weighted_work/sanitizers/portable",
+        "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/experiments/radix_heap_stress.cpp",
+        "-o",
+        "/workspace/scratch/0c12673a9383/weighted_work/sanitizers/portable/radix_heap_stress"
+      ],
+      "header_sha256": "a75545d5446ce2d09da446b36f80bce6ebc534a69ed1efc8a16cd808dd11c5b4",
+      "binary_sha256": "812f3cd7945b9ef14527cf4705ed2a0c6ed8cd0d914eb4a6debc54b5711c8dd1",
+      "compiler_stderr": "",
+      "sanitizer_stderr": "",
+      "result": {
+        "status": "passed",
+        "extractions": 240162,
+        "reused_queue_runs": 44
+      }
+    }
+  ]
+}

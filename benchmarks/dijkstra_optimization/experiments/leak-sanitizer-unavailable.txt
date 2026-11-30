@@ -1,0 +1,10 @@
+Initial native-header run with ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+completed the queue assertions, then exited with status 1:
+
+{"status":"passed","extractions":240162,"reused_queue_runs":44}
+==2==LeakSanitizer has encountered a fatal error.
+==2==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==2==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+The recorded successful native and portable runs explicitly disable only leak
+checking. AddressSanitizer and UndefinedBehaviorSanitizer remain enabled.

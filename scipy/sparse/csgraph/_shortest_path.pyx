@@ -21,10 +21,12 @@ from scipy.sparse import csr_array, issparse
 from scipy.sparse.csgraph._validation import validate_graph
 from scipy.sparse._sputils import (convert_pydata_sparse_to_scipy,
                                    safely_cast_index_arrays)
+from scipy.sparse._sparsetools import csr_tocsc as _csr_tocsc
 
 cimport cython
 
 from libc.math cimport INFINITY
+from libc.limits cimport INT_MAX
 
 from libcpp.algorithm cimport lower_bound
 from libcpp.optional cimport optional
@@ -687,7 +689,18 @@ def dijkstra(csgraph, directed=True, indices=None,
         csrT_data = np.empty(0, dtype=DTYPE)
         csrT_indices = np.empty(0, dtype=ITYPE)
         csrT_indptr = csrT_indices
+    elif N < INT_MAX:
+        # Use the already validated/cast arrays directly, avoiding temporary
+        # CSC/CSR objects and a second index cast for int64 input graphs.
+        csrT_indptr = np.empty(N + 1, dtype=ITYPE)
+        csrT_indices = np.empty(csgraph.nnz, dtype=ITYPE)
+        csrT_data = np.empty(csgraph.nnz, dtype=DTYPE)
+        _csr_tocsc(N, N, csr_indptr, csr_indices, csr_data,
+                  csrT_indptr, csrT_indices, csrT_data)
     else:
+        # Sparse-tools dispatches on array dtypes, and its transpose loop
+        # increments through N. Preserve the original conversion when N + 1
+        # does not fit int32, even when the stored indices themselves fit.
         csrT = csgraph.T.tocsr()
         csrT_indices, csrT_indptr = safely_cast_index_arrays(csrT, ITYPE, msg="csgraph")
         csrT_data = csrT.data
