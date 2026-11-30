@@ -988,3 +988,48 @@ def test_dijkstra_broad_binary64_keys_and_heap_reuse():
     )
     assert_array_equal(distances, expected)
     assert_array_equal(predecessors, expected_predecessors)
+
+
+@pytest.mark.parametrize('sparse_format', ['csr', 'csc'])
+@pytest.mark.parametrize('limit', [0., 1., 2., 1e16, np.inf, np.nan])
+def test_dijkstra_zero_quotient_multigraph(sparse_format, limit):
+    # Four interleaved zero components have minimum members 0, 2, 3, and 4;
+    # vertex 12 is isolated. Representatives cannot serve as compact labels.
+    # The 25 stored edges meet the C*C <= nnz scratch-space guard exactly.
+    rows = np.array([0, 8, 5, 9, 3, 10, 7, 7,
+                     8, 8, 2, 1, 5, 9, 9, 3, 5, 6, 11, 10,
+                     0, 2, 3, 4, 12])
+    cols = np.array([1, 1, 2, 5, 6, 3, 4, 11,
+                     9, 9, 0, 5, 8, 10, 10, 2, 6, 7, 10, 11,
+                     0, 2, 3, 4, 12])
+    data = np.array([0., 0., 0., -0., 0., 0., 0., 0.,
+                     1e16, 1e16 + 4., 1e16 + 8., np.nan, np.inf,
+                     1., 3., 2., np.nan, 1., 4., np.inf,
+                     2., 4., np.nan, np.inf, 7.])
+    order = np.argsort(rows, kind='stable')
+    indptr = np.r_[0, np.cumsum(np.bincount(rows, minlength=13))]
+    # Raw CSR construction preserves parallel edges with different weights.
+    graph = scipy.sparse.csr_array(
+        (data[order], cols[order], indptr), shape=(13, 13)
+    ).asformat(sparse_format)
+    assert graph.nnz == 25
+    expected = bellman_ford(graph, directed=False)
+    expected = np.where(expected <= limit, expected, np.inf)
+    np.fill_diagonal(expected, 0)
+    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
+    for array in (graph.data, graph.indices, graph.indptr):
+        array.flags.writeable = False
+
+    result = dijkstra(graph, directed=False, limit=limit)
+    assert_array_equal(result, expected)
+    # Explicit indices also check the original per-source computation route.
+    separate = dijkstra(graph, directed=False, indices=np.arange(13), limit=limit)
+    assert_array_equal(result, separate)
+    if np.isinf(limit):
+        # Adjacency is symmetric, but reversing floating additions is not.
+        assert result[0, 4] != result[4, 0]
+        assert result[0, 2] == 1e16
+    for actual, original in zip((graph.data, graph.indices, graph.indptr), before):
+        assert_array_equal(actual, original)
+        assert actual.dtype == original.dtype
+        assert not actual.flags.writeable

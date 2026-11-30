@@ -684,6 +684,25 @@ def dijkstra(csgraph, directed=True, indices=None,
     csr_data = csgraph.data
     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
 
+    zero_representatives = None
+    if (all_pairs and not directed and not return_predecessors
+            and not unit_weights and not negative_weights and limitf >= 0):
+        # Sources connected by zero-cost paths have identical distance rows.
+        # This applies to the original nonnegative weights, not to Johnson's
+        # reweighted graph or to unweighted=True. NaN limits forbid traversal.
+        zero_representatives, n_components = _dijkstra_zero_components(
+            csr_data, csr_indices, csr_indptr)
+        if n_components == 1:
+            dist_matrix.fill(0)
+            return dist_matrix.reshape(return_shape)
+        if n_components * n_components <= csgraph.nnz:
+            # A dense quotient fits in O(nnz) scratch and removes parallel
+            # edges between zero-cost components before repeated searches.
+            _dijkstra_dense_components(
+                csr_data, csr_indices, csr_indptr, zero_representatives,
+                n_components, dist_matrix, limitf)
+            return dist_matrix.reshape(return_shape)
+
     if directed:
         # for null transposed CSR
         csrT_data = np.empty(0, dtype=DTYPE)
@@ -704,19 +723,6 @@ def dijkstra(csgraph, directed=True, indices=None,
         csrT = csgraph.T.tocsr()
         csrT_indices, csrT_indptr = safely_cast_index_arrays(csrT, ITYPE, msg="csgraph")
         csrT_data = csrT.data
-
-    zero_representatives = None
-    if (all_pairs and not directed and not return_predecessors
-            and not unit_weights and not negative_weights and limitf >= 0):
-        # Sources connected by zero-cost paths have identical distance rows.
-        # This applies to the original nonnegative weights, not to Johnson's
-        # reweighted graph or to unweighted=True. NaN limits forbid traversal.
-        zero_representatives, n_components = _dijkstra_zero_components(
-            csr_data, csr_indices, csr_indptr,
-            csrT_data, csrT_indices, csrT_indptr)
-        if n_components == 1:
-            dist_matrix.fill(0)
-            return dist_matrix.reshape(return_shape)
 
     if min_only:
         if unit_weights:
@@ -773,45 +779,121 @@ ctypedef fused dijkstra_queue_t:
 
 
 @cython.boundscheck(False)
+cdef int _dijkstra_find_root(int[:] parent, int vertex) noexcept nogil:
+    while parent[vertex] != vertex:
+        parent[vertex] = parent[parent[vertex]]
+        vertex = parent[vertex]
+    return vertex
+
+
+@cython.boundscheck(False)
 @cython.wraparound(False)
 cdef tuple _dijkstra_zero_components(
-        const double[:] weights, const int[:] indices, const int[:] indptr,
-        const double[:] weights_t, const int[:] indices_t,
-        const int[:] indptr_t):
+        const double[:] weights, const int[:] indices, const int[:] indptr):
     """Minimum-index representative of each undirected zero-cost component."""
     cdef:
         Py_ssize_t n = indptr.shape[0] - 1
-        Py_ssize_t i, j, head, tail, n_components = 0
-        int u, v
-        int[:] queue = np.empty(n, dtype=ITYPE)
+        Py_ssize_t i, j, n_components = n
+        int u, v, temporary
+        int[:] parent = np.arange(n, dtype=ITYPE)
+        unsigned char[:] rank = np.zeros(n, dtype=np.uint8)
     representatives = np.full(n, NULL_IDX, dtype=ITYPE)
     cdef int[:] representative = representatives
 
     with nogil:
+        # Union by rank with path halving needs only the original CSR. This
+        # avoids constructing a transpose when components resolve the query.
         for i in range(n):
-            if representative[i] != NULL_IDX:
-                continue
-            n_components += 1
-            representative[i] = i
-            queue[0] = i
-            head = 0
-            tail = 1
-            while head < tail:
-                u = queue[head]
-                head += 1
-                for j in range(indptr[u], indptr[u + 1]):
-                    v = indices[j]
-                    if weights[j] == 0 and representative[v] == NULL_IDX:
-                        representative[v] = i
-                        queue[tail] = v
-                        tail += 1
-                for j in range(indptr_t[u], indptr_t[u + 1]):
-                    v = indices_t[j]
-                    if weights_t[j] == 0 and representative[v] == NULL_IDX:
-                        representative[v] = i
-                        queue[tail] = v
-                        tail += 1
+            for j in range(indptr[i], indptr[i + 1]):
+                if weights[j] != 0:
+                    continue
+                u = _dijkstra_find_root(parent, i)
+                v = _dijkstra_find_root(parent, indices[j])
+                if u == v:
+                    continue
+                if rank[u] < rank[v]:
+                    temporary = u
+                    u = v
+                    v = temporary
+                parent[v] = u
+                if rank[u] == rank[v]:
+                    rank[u] += 1
+                n_components -= 1
+        # All unions are finished. The first member visited is the smallest,
+        # whether or not union by rank selected it as the disjoint-set root.
+        for i in range(n):
+            u = _dijkstra_find_root(parent, i)
+            if representative[u] == NULL_IDX:
+                representative[u] = i
+            representative[i] = representative[u]
     return representatives, n_components
+
+
+@cython.boundscheck(False)
+@cython.wraparound(False)
+cdef void _dijkstra_dense_components(
+        const double[:] weights, const int[:] indices, const int[:] indptr,
+        const int[:] representatives, Py_ssize_t n_components,
+        double[:, :] dist_matrix, DTYPE_t limit):
+    """Compute distance rows on the quotient by zero-cost components."""
+    cdef:
+        Py_ssize_t n = representatives.shape[0]
+        Py_ssize_t i, j, row, step, u, v, source, count = 0
+        double weight, best, candidate
+        int[:] component = np.empty(n, dtype=ITYPE)
+        double[:, :] adjacency = np.full((n_components, n_components), np.inf)
+        double[:] dist = np.empty(n_components, dtype=DTYPE)
+        unsigned char[:] visited = np.empty(n_components, dtype=np.uint8)
+
+    with nogil:
+        # Representatives are minimum vertex indices. Their component IDs
+        # have therefore been assigned before any other member is visited.
+        for i in range(n):
+            if representatives[i] == i:
+                component[i] = count
+                count += 1
+            else:
+                component[i] = component[representatives[i]]
+        for i in range(n):
+            u = component[i]
+            for j in range(indptr[i], indptr[i + 1]):
+                v = component[indices[j]]
+                weight = weights[j]
+                if u != v and weight < adjacency[u, v]:
+                    # Parallel and oppositely directed edges are alternatives,
+                    # not additive weights. NaN and infinity cannot improve.
+                    adjacency[u, v] = weight
+                    adjacency[v, u] = weight
+        for row in range(n):
+            if representatives[row] != row:
+                for j in range(n):
+                    dist_matrix[row, j] = dist_matrix[representatives[row], j]
+                continue
+            source = component[row]
+            for j in range(n_components):
+                dist[j] = INFINITY
+                visited[j] = 0
+            dist[source] = 0
+            # Ordinary Dijkstra with linear minimum selection. C*C <= nnz
+            # bounds both adjacency storage and each source's edge scans.
+            for step in range(n_components):
+                best = INFINITY
+                u = -1
+                for j in range(n_components):
+                    if not visited[j] and dist[j] < best:
+                        best = dist[j]
+                        u = j
+                if u == -1:
+                    break
+                visited[u] = 1
+                for j in range(n_components):
+                    candidate = best + adjacency[u, j]
+                    if candidate <= limit and candidate < dist[j]:
+                        dist[j] = candidate
+            # Keep each path's floating-point addition order: compute every
+            # representative row rather than reflecting a triangular result.
+            for j in range(n):
+                dist_matrix[row, j] = dist[component[j]]
 
 
 @cython.boundscheck(False)

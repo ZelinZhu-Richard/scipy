@@ -1,0 +1,1215 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-30T22:06:23.759795+00:00",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 9,
+    "affinity": [
+      2
+    ],
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy_support": "1.17.0",
+    "cython": "3.3.2",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "repository_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825",
+    "implementation_sha256": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+    "benchmark_sha256": "318408545cb290fa2f5a0c4171eba52ed98f5bfb6544c2d829600655adf81a7a",
+    "driver_sha256": "5d33147d1789911649805f69bc4a3068dc0b0348950cdfb32a609ef7c44926c8",
+    "build_metadata": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "59f58dcefd7b8eacbaa9274c02cc5f42e30d71ed2362a02cfc97873a38b3d9e9",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+        "input_sha256": {
+          "_shortest_path.pyx": "c60bcea2b5cf2ad45940ef8ade7d0423d7624521ade77fdb4a9b0d0ccbf44186",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "07f440a3153765558a3e72b2b0646fabc74f5377d8346b7ba69828e1a4b02a9f"
+        },
+        "binary_sha256": "4080c618cc87e84651ed76a3a813b1b88aea9425d3861ef14175917875c485e7",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "4bff5ad6625008c074f63a0c21dc8e3689fc4825"
+      }
+    },
+    "extensions": {
+      "baseline": {
+        "path": "/workspace/scratch/0c12673a9383/builds-components/dijkstra_baseline.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "59f58dcefd7b8eacbaa9274c02cc5f42e30d71ed2362a02cfc97873a38b3d9e9"
+      },
+      "candidate": {
+        "path": "/workspace/scratch/0c12673a9383/builds-components/dijkstra_candidate.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "4080c618cc87e84651ed76a3a813b1b88aea9425d3861ef14175917875c485e7"
+      }
+    },
+    "settings": {
+      "suite": "primary",
+      "case_regex": "DijkstraDensity",
+      "repeats": 7,
+      "target_sample_seconds": 0.05,
+      "warmups": 1,
+      "timer": "time.perf_counter_ns",
+      "gc_disabled_during_timing": true,
+      "alternating_order": true,
+      "scipy_xslow": "1",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": null
+      }
+    }
+  },
+  "planned_case_count": 12,
+  "run_complete": true,
+  "results": [
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 1200
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.074688587,
+          0.07347706000000001,
+          0.078942758,
+          0.077440242,
+          0.07729981300000001,
+          0.077295029,
+          0.076490178
+        ],
+        "candidate": [
+          0.059288664000000005,
+          0.071410003,
+          0.06401050600000001,
+          0.059996777,
+          0.061915704,
+          0.059055927,
+          0.054830526000000004
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          9.336073375e-05,
+          9.184632500000002e-05,
+          9.867844750000001e-05,
+          9.68003025e-05,
+          9.662476625000002e-05,
+          9.661878625e-05,
+          9.56127225e-05
+        ],
+        "candidate": [
+          4.9407220000000005e-05,
+          5.950833583333333e-05,
+          5.334208833333334e-05,
+          4.999731416666667e-05,
+          5.159642e-05,
+          4.92132725e-05,
+          4.5692105e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 9.661878625e-05,
+        "candidate": 4.999731416666667e-05
+      },
+      "speedup": 1.932479531358826
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 1200
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.076239709,
+          0.086494415,
+          0.086234084,
+          0.069714101,
+          0.075288107,
+          0.078285061,
+          0.08789182200000001
+        ],
+        "candidate": [
+          0.069690583,
+          0.070229962,
+          0.06758485900000001,
+          0.066405183,
+          0.06817523,
+          0.070045193,
+          0.059494232
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          9.529963625e-05,
+          0.00010811801875,
+          0.00010779260500000001,
+          8.714262625e-05,
+          9.411013375000001e-05,
+          9.785632625e-05,
+          0.00010986477750000001
+        ],
+        "candidate": [
+          5.807548583333334e-05,
+          5.852496833333334e-05,
+          5.632071583333334e-05,
+          5.5337652500000004e-05,
+          5.681269166666667e-05,
+          5.837099416666667e-05,
+          4.957852666666667e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 9.785632625e-05,
+        "candidate": 5.681269166666667e-05
+      },
+      "speedup": 1.7224377754207798
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 1600
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.09006699300000001,
+          0.079892933,
+          0.07206813200000001,
+          0.08092031200000001,
+          0.07879609600000001,
+          0.09279401400000001,
+          0.08594947700000001
+        ],
+        "candidate": [
+          0.102015249,
+          0.115163681,
+          0.087085175,
+          0.091083734,
+          0.08566187800000001,
+          0.092607168,
+          0.08802417900000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00011258374125000001,
+          9.986616625e-05,
+          9.008516500000001e-05,
+          0.00010115039,
+          9.849512e-05,
+          0.00011599251750000002,
+          0.00010743684625000001
+        ],
+        "candidate": [
+          6.3759530625e-05,
+          7.1977300625e-05,
+          5.4428234375e-05,
+          5.692733375e-05,
+          5.3538673750000006e-05,
+          5.787948e-05,
+          5.501511187500001e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.00010115039,
+        "candidate": 5.692733375e-05
+      },
+      "speedup": 1.7768334354847597
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 10,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 800,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.08794563000000001,
+          0.083768122,
+          0.08594383100000001,
+          0.07914976400000001,
+          0.07943346200000001,
+          0.082280058,
+          0.08467231700000001
+        ],
+        "candidate": [
+          0.046961843,
+          0.051318591000000004,
+          0.046208908,
+          0.056625665000000006,
+          0.051641997,
+          0.047117924000000005,
+          0.053562452
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.00010993203750000002,
+          0.0001047101525,
+          0.00010742978875000001,
+          9.893720500000001e-05,
+          9.929182750000001e-05,
+          0.0001028500725,
+          0.00010584039625000002
+        ],
+        "candidate": [
+          5.870230375e-05,
+          6.414823875e-05,
+          5.7761135e-05,
+          7.078208125e-05,
+          6.455249625e-05,
+          5.889740500000001e-05,
+          6.6953065e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0001047101525,
+        "candidate": 6.414823875e-05
+      },
+      "speedup": 1.6323153143468028
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 15,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.053981833,
+          0.057218627,
+          0.059210364,
+          0.125958881,
+          0.054400605000000005,
+          0.060057676000000004,
+          0.057807289000000005
+        ],
+        "candidate": [
+          0.076642344,
+          0.073265774,
+          0.073005499,
+          0.08097665400000001,
+          0.074088374,
+          0.071993877,
+          0.07590693200000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.0035987888666666667,
+          0.0038145751333333333,
+          0.0039473576000000005,
+          0.008397258733333333,
+          0.0036267070000000003,
+          0.004003845066666667,
+          0.003853819266666667
+        ],
+        "candidate": [
+          0.0019160586,
+          0.0018316443500000002,
+          0.001825137475,
+          0.00202441635,
+          0.00185220935,
+          0.001799846925,
+          0.0018976733000000002
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.003853819266666667,
+        "candidate": 0.00185220935
+      },
+      "speedup": 2.080660734525861
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 16,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.09698687800000001,
+          0.09470225600000001,
+          0.094825247,
+          0.09973076,
+          0.092371692,
+          0.097043425,
+          0.109242982
+        ],
+        "candidate": [
+          0.083195054,
+          0.08462707700000001,
+          0.086515141,
+          0.08188027,
+          0.085646447,
+          0.08323016300000001,
+          0.088212729
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.006061679875000001,
+          0.005918891000000001,
+          0.0059265779375,
+          0.0062331725,
+          0.00577323075,
+          0.0060652140625,
+          0.006827686375
+        ],
+        "candidate": [
+          0.00207987635,
+          0.002115676925,
+          0.002162878525,
+          0.00204700675,
+          0.002141161175,
+          0.0020807540750000003,
+          0.002205318225
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.006061679875000001,
+        "candidate": 0.002115676925
+      },
+      "speedup": 2.865125484601105
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 8,
+        "candidate": 80
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.055942416,
+          0.055987141000000004,
+          0.056256732000000004,
+          0.058089483000000004,
+          0.059233777,
+          0.14669896200000002,
+          0.055729099000000004
+        ],
+        "candidate": [
+          0.065539754,
+          0.069119699,
+          0.071044656,
+          0.06579531500000001,
+          0.065913452,
+          0.066328366,
+          0.068190834
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.006992802,
+          0.0069983926250000005,
+          0.0070320915000000005,
+          0.0072611853750000005,
+          0.007404222125,
+          0.018337370250000002,
+          0.0069661373750000005
+        ],
+        "candidate": [
+          0.000819246925,
+          0.0008639962375,
+          0.0008880582,
+          0.0008224414375000001,
+          0.0008239181499999999,
+          0.000829104575,
+          0.000852385425
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.0070320915000000005,
+        "candidate": 0.000829104575
+      },
+      "speedup": 8.48154950779279
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 100,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 6,
+        "candidate": 800
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          0.050833697000000004,
+          0.058157968000000004,
+          0.055858994,
+          0.052832209000000005,
+          0.056335994,
+          0.054754743,
+          0.057685543000000006
+        ],
+        "candidate": [
+          0.079923532,
+          0.072182865,
+          0.07975694500000001,
+          0.08295255400000001,
+          0.075495661,
+          0.07979203,
+          0.07404677
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          0.008472282833333334,
+          0.009692994666666668,
+          0.009309832333333334,
+          0.008805368166666667,
+          0.009389332333333333,
+          0.0091257905,
+          0.009614257166666668
+        ],
+        "candidate": [
+          9.9904415e-05,
+          9.022858125e-05,
+          9.969618125000001e-05,
+          0.00010369069250000002,
+          9.436957625e-05,
+          9.97400375e-05,
+          9.25584625e-05
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 0.009309832333333334,
+        "candidate": 9.969618125000001e-05
+      },
+      "speedup": 93.38203546621133
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.1
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 4
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          1.1574457420000002,
+          1.16621186,
+          1.1893843000000002,
+          1.31276905,
+          1.137362279,
+          1.152476466,
+          1.162234275
+        ],
+        "candidate": [
+          0.050685163000000005,
+          0.053416210000000006,
+          0.056989336,
+          0.050760413000000004,
+          0.053442135,
+          0.054645657,
+          0.055688659
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          1.1574457420000002,
+          1.16621186,
+          1.1893843000000002,
+          1.31276905,
+          1.137362279,
+          1.152476466,
+          1.162234275
+        ],
+        "candidate": [
+          0.012671290750000001,
+          0.013354052500000001,
+          0.014247334,
+          0.012690103250000001,
+          0.01336053375,
+          0.01366141425,
+          0.01392216475
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 1.162234275,
+        "candidate": 0.01336053375
+      },
+      "speedup": 86.99010808606356
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.3
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          2.818873384,
+          2.156728164,
+          1.895464757,
+          1.8023327720000002,
+          1.787211144,
+          1.810188359,
+          1.8979931620000001
+        ],
+        "candidate": [
+          0.10741547300000001,
+          0.11880670500000001,
+          0.116376138,
+          0.097464877,
+          0.09480351100000001,
+          0.092845286,
+          0.094087899
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          2.818873384,
+          2.156728164,
+          1.895464757,
+          1.8023327720000002,
+          1.787211144,
+          1.810188359,
+          1.8979931620000001
+        ],
+        "candidate": [
+          0.0026853868250000003,
+          0.0029701676250000002,
+          0.00290940345,
+          0.002436621925,
+          0.0023700877750000003,
+          0.00232113215,
+          0.002352197475
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 1.895464757,
+        "candidate": 0.002436621925
+      },
+      "speedup": 777.9067969274716
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.5
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 40
+      },
+      "sample_order": [
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          2.3961132750000003,
+          2.383241265,
+          2.399004376,
+          2.348551543,
+          2.3832684690000003,
+          2.410124122,
+          2.576242487
+        ],
+        "candidate": [
+          0.088136564,
+          0.08622181000000001,
+          0.091790363,
+          0.086747479,
+          0.09042681400000001,
+          0.089566298,
+          0.095080414
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          2.3961132750000003,
+          2.383241265,
+          2.399004376,
+          2.348551543,
+          2.3832684690000003,
+          2.410124122,
+          2.576242487
+        ],
+        "candidate": [
+          0.0022034141,
+          0.0021555452500000003,
+          0.002294759075,
+          0.002168686975,
+          0.00226067035,
+          0.0022391574500000002,
+          0.00237701035
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 2.3961132750000003,
+        "candidate": 0.0022391574500000002
+      },
+      "speedup": 1070.095930502788
+    },
+    {
+      "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+      "suite": "primary",
+      "parameters": {
+        "n": 1000,
+        "density": 0.9
+      },
+      "correctness": "distance_allclose_rtol_1e-13_atol_0_shapes_dtypes_equal",
+      "batch_counts": {
+        "baseline": 1,
+        "candidate": 26
+      },
+      "sample_order": [
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "baseline"
+        ]
+      ],
+      "sample_elapsed_seconds": {
+        "baseline": [
+          3.2972944070000003,
+          4.434459275,
+          3.7010084400000003,
+          3.533605044,
+          3.4483082530000004,
+          3.3325825250000003,
+          3.4306848600000004
+        ],
+        "candidate": [
+          0.080665122,
+          0.12062628700000001,
+          0.10108392100000001,
+          0.08669543,
+          0.083920929,
+          0.104880942,
+          0.08118918500000001
+        ]
+      },
+      "samples_seconds_per_call": {
+        "baseline": [
+          3.2972944070000003,
+          4.434459275,
+          3.7010084400000003,
+          3.533605044,
+          3.4483082530000004,
+          3.3325825250000003,
+          3.4306848600000004
+        ],
+        "candidate": [
+          0.0031025046923076924,
+          0.004639472576923077,
+          0.0038878431153846157,
+          0.0033344396153846155,
+          0.0032277280384615387,
+          0.004033882384615385,
+          0.003122660961538462
+        ]
+      },
+      "median_seconds_per_call": {
+        "baseline": 3.4483082530000004,
+        "candidate": 0.0033344396153846155
+      },
+      "speedup": 1034.1492576713676
+    }
+  ],
+  "summary": {
+    "primary": {
+      "case_count": 12,
+      "geometric_mean_speedup": 19.69849306776151,
+      "minimum_speedup": 1.6323153143468028,
+      "maximum_speedup": 1070.095930502788,
+      "cases_at_least_10x": 5,
+      "cases_at_least_100x": 3
+    },
+    "all": {
+      "case_count": 12,
+      "geometric_mean_speedup": 19.69849306776151,
+      "minimum_speedup": 1.6323153143468028,
+      "maximum_speedup": 1070.095930502788,
+      "cases_at_least_10x": 5,
+      "cases_at_least_100x": 3
+    }
+  },
+  "completed_at_utc": "2026-11-30T22:08:08.581865+00:00"
+}
