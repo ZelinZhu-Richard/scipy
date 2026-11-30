@@ -671,7 +671,9 @@ def dijkstra(csgraph, directed=True, indices=None,
     # With unit weights, first discovery in a FIFO traversal is optimal.
     # Check exact unit weights only: scaling hop counts by an arbitrary
     # constant would change floating-point summation and limit comparisons.
-    cdef bint unit_weights = unweighted or _dijkstra_is_unit_weight(csgraph.data)
+    # A bounded query can visit far fewer edges than this scan would read.
+    cdef bint unit_weights = unweighted or (
+        limitf == INFINITY and _dijkstra_is_unit_weight(csgraph.data))
     csr_data = csgraph.data
     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
 
@@ -695,7 +697,7 @@ def dijkstra(csgraph, directed=True, indices=None,
                     csr_data, csr_indices, csr_indptr,
                     csrT_data, csrT_indices, csrT_indptr,
                     dist_matrix, predecessor_matrix, source_matrix,
-                    limitf)
+                    limitf, deduplicate_sources=True)
     else:
         _dijkstra_multi_separate(
             indices, csr_data, csr_indices, csr_indptr,
@@ -848,7 +850,8 @@ cdef int _dijkstra(
             double[:] dist_matrix,
             int[:] pred,
             int[:] sources,
-            DTYPE_t limit) except -1 nogil:
+            DTYPE_t limit,
+            bint deduplicate_sources=False) except -1 nogil:
     cdef:
         unsigned int Nind = source_indices.shape[0]
         unsigned int N = dist_matrix.shape[0]
@@ -873,6 +876,10 @@ cdef int _dijkstra(
 
     for i in range(Nind):
         j_source = source_indices[i]
+        # Only public min_only calls opt in: their distances start at inf.
+        # Johnson and Yen can preinitialize source distances to zero.
+        if deduplicate_sources and dist_matrix[j_source] == 0:
+            continue
         dist_matrix[j_source] = 0
         heap.push(dist_index_pair_t(-dist_matrix[j_source], j_source))
         if return_sources:
@@ -948,7 +955,7 @@ cdef int _dijkstra_multi_separate(
     else:
         for i in range(Nind):
             source_list[0] = source_indices[i]
-            _dijkstra(source_list,
+            _dijkstra(source_view,
                       csr_weights, csr_indices, csr_indptr,
                       csrT_weights, csrT_indices, csrT_indptr,
                       dist_matrix[i], pred[i], sources[i], limit)

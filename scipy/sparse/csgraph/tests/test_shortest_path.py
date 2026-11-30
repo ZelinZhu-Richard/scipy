@@ -718,19 +718,44 @@ def test_dijkstra_empty_graph(unweighted, min_only, directed):
 
 
 @pytest.mark.parametrize('unweighted', [True, False])
-def test_dijkstra_many_duplicate_sources(unweighted):
+@pytest.mark.parametrize('weight', [1., 2.5])
+def test_dijkstra_many_duplicate_sources(unweighted, weight):
     # The source list can be longer than the number of vertices.
     graph = scipy.sparse.csr_array([[0., 1., 0.],
                                     [0., 0., 1.],
                                     [0., 0., 0.]])
+    graph.data.fill(weight)
     indices = np.zeros(100, dtype=np.int32)
     distances, predecessors, sources = dijkstra(
         graph, indices=indices, min_only=True, unweighted=unweighted,
         return_predecessors=True
     )
-    assert_array_equal(distances, [0., 1., 2.])
+    step = 1. if unweighted else weight
+    assert_array_equal(distances, [0., step, 2 * step])
     assert_array_equal(predecessors, [-9999, 0, 1])
     assert_array_equal(sources, [0, 0, 0])
+
+
+@pytest.mark.parametrize('min_only', [True, False])
+def test_dijkstra_negative_weight_warning(min_only):
+    # Preserve the existing warning and queue behavior for negative weights.
+    # This DAG requires extracting a smaller label after a larger one, so it
+    # must not use a priority queue restricted to nondecreasing labels.
+    graph = scipy.sparse.csr_array([[0., 2., 1., 0.],
+                                    [0., 0., -2., 0.],
+                                    [0., 0., 0., 3.],
+                                    [0., 0., 0., 0.]])
+    indices = np.zeros(100 if min_only else 2, dtype=np.int32)
+    expected = bellman_ford(graph, indices=indices)
+    if min_only:
+        expected = expected.min(axis=0)
+    with pytest.warns(UserWarning, match='Graph has negative weights'):
+        result = dijkstra(graph, indices=indices, min_only=min_only,
+                          return_predecessors=True)
+    assert_array_equal(result[0], expected)
+    weights = graph.toarray()
+    weights[weights == 0] = np.inf
+    _check_dijkstra_paths(weights, indices, result, min_only)
 
 
 def test_dijkstra_nonfinite_weights():
@@ -748,3 +773,38 @@ def test_dijkstra_nonfinite_weights():
     assert_array_equal(distances, [0., np.inf, np.inf, 0., large, tiny,
                                    np.inf, 2 * tiny])
     assert_array_equal(predecessors, [-9999, -9999, -9999, 0, 0, 0, -9999, 5])
+
+
+@pytest.mark.parametrize('weight', [1., np.nextafter(1., 0.),
+                                   np.nextafter(1., 2.)])
+@pytest.mark.parametrize('directed', [True, False])
+@pytest.mark.parametrize('min_only', [True, False])
+@pytest.mark.parametrize('limit', [1., np.inf])
+def test_dijkstra_unit_weight_boundary(weight, directed, min_only, limit):
+    # A late non-unit edge must not be mistaken for a unit edge, even when it
+    # differs by a single representable value and changes the limit decision.
+    graph = scipy.sparse.csr_array(
+        ([1., 1., 1., weight], ([0, 1, 2, 4], [1, 2, 3, 5])), shape=(7, 7)
+    )
+    indices = np.array([0, 4, 4], dtype=np.int32)
+    expected = bellman_ford(graph, directed=directed, indices=indices)
+    expected[expected > limit] = np.inf
+    if min_only:
+        expected = expected.min(axis=0)
+    result = dijkstra(graph, directed=directed, indices=indices, limit=limit,
+                      min_only=min_only, return_predecessors=True)
+    assert_array_equal(result[0], expected)
+    weights = graph.toarray()
+    weights[weights == 0] = np.inf
+    if not directed:
+        weights = np.minimum(weights, weights.T)
+    _check_dijkstra_paths(weights, indices, result, min_only)
+
+
+@pytest.mark.parametrize('min_only', [True, False])
+def test_dijkstra_unit_weight_all_sources(min_only):
+    graph = scipy.sparse.csr_array(np.ones((6, 6)))
+    result = dijkstra(graph, min_only=min_only, return_predecessors=True)
+    expected = np.zeros(6) if min_only else np.ones((6, 6)) - np.eye(6)
+    assert_array_equal(result[0], expected)
+    _check_dijkstra_paths(np.ones((6, 6)), np.arange(6), result, min_only)

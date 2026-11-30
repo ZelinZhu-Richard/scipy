@@ -2,7 +2,7 @@
 import numpy as np
 import scipy.sparse
 
-from .common import Benchmark, safe_import, is_xslow
+from .common import Benchmark, safe_import, is_xslow, require_memory
 
 with safe_import():
     from scipy.sparse.csgraph import dijkstra, shortest_path
@@ -165,3 +165,48 @@ class DijkstraDuplicateSources(Benchmark):
     def time_min_only(self, repeats):
         dijkstra(self.graph, indices=self.indices, min_only=True,
                  return_predecessors=True)
+
+
+class DijkstraRepeatedSources(Benchmark):
+    """Stress repeated hub indices in aggregated multi-source queries."""
+
+    params = [['unit', 'random'], [10_000]]
+    param_names = ['weights', 'repeats']
+
+    def setup(self, weights, repeats):
+        if not is_xslow():
+            raise NotImplementedError("skipped")
+        self.graph = _sparse_graph(100_000, 'star', weights)
+        self.indices = np.tile(np.array([0, 99_999], dtype=np.int32), repeats)
+
+    def time_min_only(self, weights, repeats):
+        dijkstra(self.graph, indices=self.indices, min_only=True,
+                 return_predecessors=True)
+
+
+class DijkstraUnitFrontier(Benchmark):
+    """Unit-weight graphs whose vertices are discovered before most scans."""
+
+    params = [[512, 2048]]
+    param_names = ['degree']
+
+    def setup(self, degree):
+        if not is_xslow():
+            raise NotImplementedError("skipped")
+        n = 20_000
+        n_sources = 64
+        # Allow for CSR construction/canonicalization and the dense output.
+        require_memory(24 * n * degree + 8 * n_sources * n)
+        rng = np.random.default_rng(1234)
+        indices = rng.integers(n, size=n * degree, dtype=np.int32)
+        indptr = np.arange(n + 1, dtype=np.int32) * degree
+        data = np.ones(n * degree)
+        self.graph = scipy.sparse.csr_array(
+            (data, indices, indptr), shape=(n, n))
+        self.graph.sum_duplicates()
+        self.graph.data.fill(1)
+        self.indices = np.linspace(0, n - 1, n_sources, dtype=np.int32)
+
+    def time_multiple_sources(self, degree):
+        dijkstra(self.graph, indices=self.indices, directed=True,
+                 unweighted=False)
