@@ -1,0 +1,3394 @@
+{
+  "started_utc": "2026-12-01T02:12:53.979288+00:00",
+  "driver_sha256": "fe5d249ff663c6842e66f231b56356b4ecfade4a91658e1e17c3280bf83e6eb9",
+  "build_metadata": {
+    "reference": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+        "input_sha256": {
+          "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+        },
+        "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "probe": {
+      "module": "dijkstra_dense_probe",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "reference_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "input_sha256": {
+            "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+          },
+          "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+        }
+      },
+      "source_sha256": "3be0469276f821feb6cf018e44ae6e520c839ab2eb7c3d0d0bdcfa1c11ea6ffa",
+      "header_sha256": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663",
+      "binary_sha256": "e52412fb5856940bb8dc71fc7bf315bb8a47fdfde524ed0726373b5a50eb561a",
+      "driver_sha256": "bfef7a3227e9d458ead44a3184776bad2a046e5f450b528d5f5da1c5fdea1f34",
+      "private_probe_switches": [
+        "_dense_factor",
+        "_dense_active"
+      ]
+    }
+  },
+  "settings": {
+    "cpu": 2,
+    "repeats": 7,
+    "sample_seconds": 0.05,
+    "rotating_order": true,
+    "case_regex": null,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "measurements": [
+    {
+      "case": "primary_n10_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 10,
+      "components": 10,
+      "dense_elements_per_edge": 10.0,
+      "graph_sha256": "31e18a35c9a1fc5a8edb552eb69ff95972d39878bd081cea7d8e30a24ac2abb8",
+      "counts": {
+        "release": 3000,
+        "heap": 4000,
+        "dense": 3000,
+        "active": 4000
+      },
+      "samples": {
+        "release": [
+          2.2581632666666665e-05,
+          2.3255918666666668e-05,
+          2.4964777000000002e-05,
+          2.3244878333333335e-05,
+          2.4224390333333337e-05,
+          2.296620866666667e-05,
+          2.2208661e-05
+        ],
+        "heap": [
+          2.3182223000000003e-05,
+          2.3161875e-05,
+          2.5569970000000002e-05,
+          2.4098793749999998e-05,
+          2.4749762e-05,
+          2.3714094e-05,
+          2.34912985e-05
+        ],
+        "dense": [
+          1.7023530333333336e-05,
+          1.7073545666666668e-05,
+          1.7538372e-05,
+          1.708264266666667e-05,
+          1.7346313000000003e-05,
+          1.6646492333333335e-05,
+          1.6471028000000002e-05
+        ],
+        "active": [
+          1.7238452e-05,
+          1.74797605e-05,
+          1.6992737000000002e-05,
+          1.712270525e-05,
+          1.7087888000000003e-05,
+          1.828678375e-05,
+          1.782439975e-05
+        ]
+      },
+      "seconds": {
+        "release": 2.3244878333333335e-05,
+        "heap": 2.3714094e-05,
+        "dense": 1.7073545666666668e-05,
+        "active": 1.7238452e-05
+      },
+      "active_over_heap": 1.3756510155320212,
+      "active_over_dense": 0.9904338084804057,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n10_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 30,
+      "components": 10,
+      "dense_elements_per_edge": 3.3333333333333335,
+      "graph_sha256": "c618c67d8a97ccefd56a0eea06eeafd23ea94a441f06d1593182985260c83f4a",
+      "counts": {
+        "release": 3000,
+        "heap": 3000,
+        "dense": 4000,
+        "active": 3000
+      },
+      "samples": {
+        "release": [
+          2.2832523666666668e-05,
+          2.3102644000000002e-05,
+          2.2891709666666667e-05,
+          2.174445466666667e-05,
+          2.0132106000000003e-05,
+          2.0882476333333336e-05,
+          2.0452161666666667e-05
+        ],
+        "heap": [
+          2.1930955666666667e-05,
+          2.5027413333333336e-05,
+          2.1958907666666666e-05,
+          2.1432258e-05,
+          2.1278679666666666e-05,
+          2.0954348e-05,
+          2.1002847333333333e-05
+        ],
+        "dense": [
+          1.79320395e-05,
+          1.7767579e-05,
+          1.759501425e-05,
+          1.725541775e-05,
+          1.723268075e-05,
+          1.726412325e-05,
+          1.675686925e-05
+        ],
+        "active": [
+          1.8422123333333334e-05,
+          2.0656299e-05,
+          1.7989882666666666e-05,
+          1.7603941e-05,
+          1.7458472e-05,
+          1.8256994666666668e-05,
+          1.7135789333333333e-05
+        ]
+      },
+      "seconds": {
+        "release": 2.174445466666667e-05,
+        "heap": 2.1432258e-05,
+        "dense": 1.726412325e-05,
+        "active": 1.7989882666666666e-05
+      },
+      "active_over_heap": 1.1913506273007377,
+      "active_over_dense": 0.9596573568536153,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n10_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 50,
+      "components": 10,
+      "dense_elements_per_edge": 2.0,
+      "graph_sha256": "14734c310f406ac5d26a98d0aba654974ac13a7463e34224c4024185d0e6474a",
+      "counts": {
+        "release": 3000,
+        "heap": 3000,
+        "dense": 3000,
+        "active": 3000
+      },
+      "samples": {
+        "release": [
+          2.3510758666666667e-05,
+          2.3783539666666667e-05,
+          2.2917502e-05,
+          2.2855528333333335e-05,
+          2.1760325e-05,
+          2.2903564e-05,
+          2.4111076666666668e-05
+        ],
+        "heap": [
+          2.5806680333333337e-05,
+          2.4541488e-05,
+          2.2759487e-05,
+          3.0202736000000003e-05,
+          2.4627317333333333e-05,
+          2.290526666666667e-05,
+          2.333073066666667e-05
+        ],
+        "dense": [
+          1.958500166666667e-05,
+          1.7912736333333334e-05,
+          1.7296535000000002e-05,
+          1.7495033666666668e-05,
+          1.7507278666666667e-05,
+          1.7779742666666666e-05,
+          1.7319599333333333e-05
+        ],
+        "active": [
+          1.7648041e-05,
+          1.8720055666666667e-05,
+          1.8981736333333333e-05,
+          1.8259034666666665e-05,
+          1.7633135e-05,
+          1.8581550666666668e-05,
+          1.8652804333333336e-05
+        ]
+      },
+      "seconds": {
+        "release": 2.2917502e-05,
+        "heap": 2.4541488e-05,
+        "dense": 1.7507278666666667e-05,
+        "active": 1.8581550666666668e-05
+      },
+      "active_over_heap": 1.3207448850878105,
+      "active_over_dense": 0.942186095268834,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n10_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 90,
+      "components": 10,
+      "dense_elements_per_edge": 1.1111111111111112,
+      "graph_sha256": "aecdb7f385e0f54b610393520b36993df66a19c11ff43d9813f8e71e57b725b0",
+      "counts": {
+        "release": 3000,
+        "heap": 2000,
+        "dense": 3000,
+        "active": 3000
+      },
+      "samples": {
+        "release": [
+          2.7981977333333334e-05,
+          2.699034966666667e-05,
+          2.7197231333333336e-05,
+          2.5758517333333337e-05,
+          2.5947889333333336e-05,
+          2.4738918333333337e-05,
+          2.4653716666666668e-05
+        ],
+        "heap": [
+          2.7300979500000002e-05,
+          2.5999313500000004e-05,
+          2.56916805e-05,
+          2.5934611000000004e-05,
+          2.5446471000000002e-05,
+          2.5553171500000003e-05,
+          2.8337200000000004e-05
+        ],
+        "dense": [
+          1.8484053e-05,
+          1.841627766666667e-05,
+          1.8029825333333336e-05,
+          1.7484334e-05,
+          1.7387671333333333e-05,
+          1.716552e-05,
+          1.7108287333333334e-05
+        ],
+        "active": [
+          2.1985341666666666e-05,
+          1.7787133333333335e-05,
+          2.7136930333333336e-05,
+          1.8311126000000003e-05,
+          1.9477803333333336e-05,
+          1.7815803e-05,
+          1.7361665333333334e-05
+        ]
+      },
+      "seconds": {
+        "release": 2.5947889333333336e-05,
+        "heap": 2.5934611000000004e-05,
+        "dense": 1.7484334e-05,
+        "active": 1.8311126000000003e-05
+      },
+      "active_over_heap": 1.4163307597796007,
+      "active_over_dense": 0.9548475609855996,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n100_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 1000,
+      "components": 91,
+      "dense_elements_per_edge": 8.281,
+      "graph_sha256": "9f76eeca0a4021c480047e9411ea74372616bc1c16dcbfd9a08aff92380d8dfa",
+      "counts": {
+        "release": 40,
+        "heap": 40,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.001343239125,
+          0.001342117925,
+          0.00132840275,
+          0.001364187925,
+          0.001314998325,
+          0.0013301534,
+          0.0013528851500000001
+        ],
+        "heap": [
+          0.00133699795,
+          0.0013461287,
+          0.0013029742,
+          0.0013435914,
+          0.0013520927,
+          0.001327209975,
+          0.0013701889500000002
+        ],
+        "dense": [
+          0.0018829737333333335,
+          0.0018960270333333335,
+          0.0022096114,
+          0.0019170413666666668,
+          0.0018780546333333336,
+          0.0018650547000000001,
+          0.0019059416333333334
+        ],
+        "active": [
+          0.0010878817200000001,
+          0.00106227394,
+          0.00105402492,
+          0.0010474524,
+          0.00103474088,
+          0.00108750414,
+          0.0010736769
+        ]
+      },
+      "seconds": {
+        "release": 0.001342117925,
+        "heap": 0.0013435914,
+        "dense": 0.0018960270333333335,
+        "active": 0.00106227394
+      },
+      "active_over_heap": 1.2648257190607537,
+      "active_over_dense": 1.784875785744432,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n100_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 3000,
+      "components": 69,
+      "dense_elements_per_edge": 1.587,
+      "graph_sha256": "5cffb0fc3e14613e107fa1de55fea8188b4c4288ec25ccecca95f61236f64919",
+      "counts": {
+        "release": 40,
+        "heap": 60,
+        "dense": 70,
+        "active": 200
+      },
+      "samples": {
+        "release": [
+          0.001652448875,
+          0.0016119118000000002,
+          0.0016576767500000003,
+          0.001632452775,
+          0.001662488775,
+          0.0019609586000000003,
+          0.001633854125
+        ],
+        "heap": [
+          0.001634326666666667,
+          0.0016260563833333335,
+          0.00165611615,
+          0.0016468209833333336,
+          0.0016913604166666667,
+          0.0016542031000000002,
+          0.0017165819
+        ],
+        "dense": [
+          0.0008214211857142858,
+          0.0008410446142857144,
+          0.0008184303857142858,
+          0.0008574832285714286,
+          0.0008207062571428572,
+          0.0009587370285714285,
+          0.0008786492428571429
+        ],
+        "active": [
+          0.000445250145,
+          0.00044600062,
+          0.000455035035,
+          0.000458741915,
+          0.0004429278950000001,
+          0.000456801095,
+          0.000458973815
+        ]
+      },
+      "seconds": {
+        "release": 0.001652448875,
+        "heap": 0.0016542031000000002,
+        "dense": 0.0008410446142857144,
+        "active": 0.000455035035
+      },
+      "active_over_heap": 3.6353312882820115,
+      "active_over_dense": 1.8483073820584264,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n100_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 5000,
+      "components": 56,
+      "dense_elements_per_edge": 0.6272,
+      "graph_sha256": "e83a0670dcb625c562880eb5732452ee29f0ee87187693168fcd10d8b2a19cbc",
+      "counts": {
+        "release": 200,
+        "heap": 30,
+        "dense": 160,
+        "active": 400
+      },
+      "samples": {
+        "release": [
+          0.000435607975,
+          0.00044609026500000003,
+          0.0004889992,
+          0.00046745781,
+          0.000471929675,
+          0.000459507185,
+          0.00044275841
+        ],
+        "heap": [
+          0.0017613936000000002,
+          0.0017677178333333336,
+          0.0018112734,
+          0.0017985656,
+          0.0017717791,
+          0.0017996648000000001,
+          0.0017534111000000001
+        ],
+        "dense": [
+          0.00045727831875,
+          0.00043766302500000004,
+          0.00046233675625000005,
+          0.00049071650625,
+          0.0004545787125,
+          0.00045555017500000005,
+          0.000488968325
+        ],
+        "active": [
+          0.0002383833625,
+          0.00024119867750000003,
+          0.0002361996225,
+          0.00024211706250000002,
+          0.0002479605675,
+          0.00023917313250000003,
+          0.00024524352750000003
+        ]
+      },
+      "seconds": {
+        "release": 0.000459507185,
+        "heap": 0.0017717791,
+        "dense": 0.00045727831875,
+        "active": 0.00024119867750000003
+      },
+      "active_over_heap": 7.345724770816788,
+      "active_over_dense": 1.8958574876514402,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n100_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 9000,
+      "components": 15,
+      "dense_elements_per_edge": 0.025,
+      "graph_sha256": "53c2da7a381d720022237e0d62ed0ec7b3da2bff9bd94c85d7451d7e421f4c4e",
+      "counts": {
+        "release": 2000,
+        "heap": 80,
+        "dense": 2000,
+        "active": 2000
+      },
+      "samples": {
+        "release": [
+          4.9130468500000004e-05,
+          5.53060005e-05,
+          5.4455549500000006e-05,
+          5.5065496000000006e-05,
+          4.5785225000000005e-05,
+          4.8887618e-05,
+          4.57421095e-05
+        ],
+        "heap": [
+          0.000673643925,
+          0.0006691432875,
+          0.0006681018375000001,
+          0.0006408784625,
+          0.0006426129500000001,
+          0.0006739003250000001,
+          0.00065805745
+        ],
+        "dense": [
+          4.946400650000001e-05,
+          4.87586585e-05,
+          4.7374744000000006e-05,
+          4.6887409500000004e-05,
+          4.9465588000000003e-05,
+          4.99046795e-05,
+          4.77622675e-05
+        ],
+        "active": [
+          3.95796475e-05,
+          4.130553200000001e-05,
+          4.26042685e-05,
+          3.8954771e-05,
+          4.10144585e-05,
+          4.1400415000000005e-05,
+          4.046775e-05
+        ]
+      },
+      "seconds": {
+        "release": 4.9130468500000004e-05,
+        "heap": 0.0006681018375000001,
+        "dense": 4.87586585e-05,
+        "active": 4.10144585e-05
+      },
+      "active_over_heap": 16.289422363091788,
+      "active_over_dense": 1.188816341437252,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n1000_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 100000,
+      "components": 171,
+      "dense_elements_per_edge": 0.29241,
+      "graph_sha256": "9f6d6229fd0203f6fac897c7c664c0252250af747625870ddaaea8a16987066d",
+      "counts": {
+        "release": 5,
+        "heap": 1,
+        "dense": 6,
+        "active": 9
+      },
+      "samples": {
+        "release": [
+          0.009745163400000001,
+          0.009621629400000001,
+          0.009664313800000001,
+          0.0095884316,
+          0.009920682,
+          0.009610046200000001,
+          0.009436086
+        ],
+        "heap": [
+          0.089678716,
+          0.08839311100000001,
+          0.08834370600000001,
+          0.091033127,
+          0.09065775200000001,
+          0.090346093,
+          0.106845616
+        ],
+        "dense": [
+          0.009833738,
+          0.009829925500000001,
+          0.009432730666666668,
+          0.009902469833333333,
+          0.010940209666666667,
+          0.009888595500000001,
+          0.009926951666666668
+        ],
+        "active": [
+          0.005835491444444445,
+          0.005962068777777778,
+          0.006109968111111111,
+          0.006124615777777778,
+          0.006419868777777778,
+          0.006133005,
+          0.005906434888888889
+        ]
+      },
+      "seconds": {
+        "release": 0.009621629400000001,
+        "heap": 0.090346093,
+        "dense": 0.009888595500000001,
+        "active": 0.006109968111111111
+      },
+      "active_over_heap": 14.786671772591358,
+      "active_over_dense": 1.618436515571558,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n1000_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 300000,
+      "components": 5,
+      "dense_elements_per_edge": 8.333333333333333e-05,
+      "graph_sha256": "74e5937ee042edfa85b81ca26a693316163188c95e671bc56f903ff9c287c480",
+      "counts": {
+        "release": 50,
+        "heap": 7,
+        "dense": 50,
+        "active": 60
+      },
+      "samples": {
+        "release": [
+          0.00128183204,
+          0.00116192584,
+          0.0011681348000000002,
+          0.0012341123600000002,
+          0.00118456794,
+          0.0013494693000000002,
+          0.00129922122
+        ],
+        "heap": [
+          0.009699401714285714,
+          0.007645503857142857,
+          0.0076938467142857155,
+          0.007570161857142857,
+          0.007392857714285715,
+          0.00732824742857143,
+          0.007861227285714286
+        ],
+        "dense": [
+          0.0013627250600000002,
+          0.0014462002000000002,
+          0.00116432524,
+          0.0011720903400000001,
+          0.0012170034,
+          0.0012371215,
+          0.0012204109200000001
+        ],
+        "active": [
+          0.0008160591166666667,
+          0.0008221746666666667,
+          0.0008036016833333334,
+          0.0009307473500000001,
+          0.0008211699666666667,
+          0.00082278875,
+          0.0008685897166666667
+        ]
+      },
+      "seconds": {
+        "release": 0.0012341123600000002,
+        "heap": 0.007645503857142857,
+        "dense": 0.0012204109200000001,
+        "active": 0.0008221746666666667
+      },
+      "active_over_heap": 9.299123613404358,
+      "active_over_dense": 1.4843694040682354,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n1000_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 500000,
+      "components": 1,
+      "dense_elements_per_edge": 2e-06,
+      "graph_sha256": "9949f18fd7f8131a70bc4ac10cca3b727f9c338a8ef5a2c7852cb04e9693eed8",
+      "counts": {
+        "release": 70,
+        "heap": 70,
+        "dense": 70,
+        "active": 70
+      },
+      "samples": {
+        "release": [
+          0.0008455708571428573,
+          0.0007793429571428572,
+          0.0008083752571428572,
+          0.0011230967571428572,
+          0.0009438058285714286,
+          0.0009221536428571428,
+          0.0008807777571428572
+        ],
+        "heap": [
+          0.0008258966571428572,
+          0.0007717695428571429,
+          0.0007846470857142858,
+          0.0008156392,
+          0.0008684054000000001,
+          0.000902714642857143,
+          0.0008427966714285715
+        ],
+        "dense": [
+          0.0007960948857142858,
+          0.0007992477857142857,
+          0.0008106698571428572,
+          0.0008347350428571428,
+          0.0008409411714285714,
+          0.0012769918714285716,
+          0.0009737293285714285
+        ],
+        "active": [
+          0.0008049714000000001,
+          0.0007777316714285714,
+          0.0007771090285714285,
+          0.0008039178285714286,
+          0.0008371858000000001,
+          0.0008565801571428572,
+          0.0008175453571428572
+        ]
+      },
+      "seconds": {
+        "release": 0.0008807777571428572,
+        "heap": 0.0008258966571428572,
+        "dense": 0.0008347350428571428,
+        "active": 0.0008049714000000001
+      },
+      "active_over_heap": 1.0259950318021946,
+      "active_over_dense": 1.036974783026009,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "primary_n1000_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 900000,
+      "components": 1,
+      "dense_elements_per_edge": 1.111111111111111e-06,
+      "graph_sha256": "762e29c04ea9e19c20453e526ce68afdcc6c35fc68a34ffbe219d16c2d0a5677",
+      "counts": {
+        "release": 40,
+        "heap": 80,
+        "dense": 50,
+        "active": 40
+      },
+      "samples": {
+        "release": [
+          0.001231238225,
+          0.0011182948750000001,
+          0.0011998189000000002,
+          0.0011564661000000001,
+          0.0013761716,
+          0.001262230825,
+          0.0011714721
+        ],
+        "heap": [
+          0.0013182508875000001,
+          0.0011866903875000002,
+          0.0011725941625000001,
+          0.0011753250250000002,
+          0.001157647525,
+          0.001145186375,
+          0.00122536015
+        ],
+        "dense": [
+          0.00120563126,
+          0.0011440130600000001,
+          0.00122696238,
+          0.00123174378,
+          0.00119584592,
+          0.0013283336400000002,
+          0.0011480673400000002
+        ],
+        "active": [
+          0.0011549390750000001,
+          0.00115721,
+          0.001217517825,
+          0.0011549067750000002,
+          0.00111252695,
+          0.0011547806750000001,
+          0.0012031060250000001
+        ]
+      },
+      "seconds": {
+        "release": 0.0011998189000000002,
+        "heap": 0.0011753250250000002,
+        "dense": 0.00120563126,
+        "active": 0.0011549390750000001
+      },
+      "active_over_heap": 1.0176511042368188,
+      "active_over_dense": 1.0438916528995261,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n96_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 288,
+      "components": 96,
+      "dense_elements_per_edge": 32.0,
+      "graph_sha256": "a80893058de396d13a96d43cb1d3d2a912a4ac401d11674e280f2106514597a7",
+      "counts": {
+        "release": 70,
+        "heap": 60,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0008322580714285715,
+          0.0008362636714285714,
+          0.0008093464142857143,
+          0.0008097933714285714,
+          0.0008074278142857143,
+          0.0008231144285714287,
+          0.0008618744
+        ],
+        "heap": [
+          0.0008475660333333334,
+          0.0008885813166666667,
+          0.0007810763666666667,
+          0.0007991893166666668,
+          0.00077511055,
+          0.0007949562833333334,
+          0.0007819171500000001
+        ],
+        "dense": [
+          0.0022089053000000003,
+          0.0021481514333333337,
+          0.0021263636000000002,
+          0.0021276609333333333,
+          0.0020706523666666667,
+          0.0021519305000000004,
+          0.002162246366666667
+        ],
+        "active": [
+          0.00111506664,
+          0.00110114988,
+          0.00104764568,
+          0.0011213036400000002,
+          0.0010910829200000002,
+          0.0010583856600000002,
+          0.0011021590000000001
+        ]
+      },
+      "seconds": {
+        "release": 0.0008231144285714287,
+        "heap": 0.0007949562833333334,
+        "dense": 0.0021481514333333337,
+        "active": 0.00110114988
+      },
+      "active_over_heap": 0.7219328610682257,
+      "active_over_dense": 1.9508256526653154,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n96_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 358,
+      "components": 24,
+      "dense_elements_per_edge": 1.6089385474860336,
+      "graph_sha256": "ae766be758c4c303427a3f4eb4cc609edd6cd78911cd5f53c33b8f375a33c39a",
+      "counts": {
+        "release": 400,
+        "heap": 400,
+        "dense": 2000,
+        "active": 2000
+      },
+      "samples": {
+        "release": [
+          0.0001522079475,
+          0.000154496395,
+          0.00016160956000000002,
+          0.00015827393750000003,
+          0.0001562534175,
+          0.00015809022500000002,
+          0.00015412525000000002
+        ],
+        "heap": [
+          0.00015618876750000003,
+          0.00015826346750000001,
+          0.00016605678500000002,
+          0.000162918705,
+          0.00016171742250000002,
+          0.0001569158275,
+          0.0001578203175
+        ],
+        "dense": [
+          4.6251324e-05,
+          4.6378796e-05,
+          4.5314062e-05,
+          4.7332622500000006e-05,
+          4.72836835e-05,
+          4.70584345e-05,
+          4.627319200000001e-05
+        ],
+        "active": [
+          4.1736709e-05,
+          4.2515191e-05,
+          4.3399894e-05,
+          4.26535745e-05,
+          4.2571296e-05,
+          4.32254165e-05,
+          4.2594762000000004e-05
+        ]
+      },
+      "seconds": {
+        "release": 0.0001562534175,
+        "heap": 0.00015826346750000001,
+        "dense": 4.6378796e-05,
+        "active": 4.2594762000000004e-05
+      },
+      "active_over_heap": 3.7155617279889954,
+      "active_over_dense": 1.0888380125236994,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n96_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 576,
+      "components": 96,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "7edca721026fdf0ab6b4f1343579a6662a244a82c0d899cdb83bb304810bdb0e",
+      "counts": {
+        "release": 50,
+        "heap": 50,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0011433596200000002,
+          0.00105150666,
+          0.0010462663800000001,
+          0.00105487716,
+          0.00107319772,
+          0.00109624846,
+          0.00110435504
+        ],
+        "heap": [
+          0.00110614494,
+          0.00105386562,
+          0.0010726821600000002,
+          0.00104654378,
+          0.0011169282000000002,
+          0.0010672489800000002,
+          0.0011649577400000002
+        ],
+        "dense": [
+          0.0021447645333333336,
+          0.0021431885,
+          0.0021686278333333336,
+          0.0021470062333333335,
+          0.0022427494333333337,
+          0.0021186361666666667,
+          0.002288951066666667
+        ],
+        "active": [
+          0.00108204406,
+          0.0011043216000000001,
+          0.00112266984,
+          0.00110908018,
+          0.0011371142000000001,
+          0.00110108574,
+          0.00123415676
+        ]
+      },
+      "seconds": {
+        "release": 0.00107319772,
+        "heap": 0.0010726821600000002,
+        "dense": 0.0021470062333333335,
+        "active": 0.00110908018
+      },
+      "active_over_heap": 0.9671817956389772,
+      "active_over_dense": 1.9358440192604771,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n96_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 641,
+      "components": 24,
+      "dense_elements_per_edge": 0.8985959438377535,
+      "graph_sha256": "d256808261dc57ade18fe1e19aabc0236f3847b50105453276929036e7f3695f",
+      "counts": {
+        "release": 2000,
+        "heap": 300,
+        "dense": 2000,
+        "active": 2000
+      },
+      "samples": {
+        "release": [
+          4.93547325e-05,
+          4.7761779e-05,
+          5.3769081500000006e-05,
+          4.84912825e-05,
+          4.6561135500000004e-05,
+          4.6295203e-05,
+          4.806586500000001e-05
+        ],
+        "heap": [
+          0.00021919362666666668,
+          0.00020996119000000002,
+          0.00021417182666666669,
+          0.00021885748666666666,
+          0.00021359292333333335,
+          0.00021748656,
+          0.00021815326666666668
+        ],
+        "dense": [
+          4.8220079000000005e-05,
+          4.606890900000001e-05,
+          4.8560506500000005e-05,
+          4.6640670500000005e-05,
+          4.5770454500000004e-05,
+          5.10134145e-05,
+          4.73064565e-05
+        ],
+        "active": [
+          4.3907584e-05,
+          4.4522349500000004e-05,
+          4.7355046e-05,
+          4.576991900000001e-05,
+          4.4954978e-05,
+          5.057873e-05,
+          4.30524305e-05
+        ]
+      },
+      "seconds": {
+        "release": 4.806586500000001e-05,
+        "heap": 0.00021748656,
+        "dense": 4.73064565e-05,
+        "active": 4.4954978e-05
+      },
+      "active_over_heap": 4.837874906756712,
+      "active_over_dense": 1.0523074107610508,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n96_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 1152,
+      "components": 96,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "327d79bff402436a4851771539746840b95f6ac8a484eb80c1401b80c1ef569e",
+      "counts": {
+        "release": 40,
+        "heap": 40,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.00137219615,
+          0.001379319375,
+          0.001435694025,
+          0.00135682725,
+          0.0013338937,
+          0.0013346320750000002,
+          0.0013357515250000001
+        ],
+        "heap": [
+          0.0014276379000000001,
+          0.0014306995,
+          0.001431646675,
+          0.0013598067,
+          0.00139982075,
+          0.001377155125,
+          0.0013565876250000001
+        ],
+        "dense": [
+          0.0022361369,
+          0.0024307276333333334,
+          0.0022948132666666668,
+          0.0022978064333333335,
+          0.0022177705333333336,
+          0.0022543069000000005,
+          0.0021778384000000002
+        ],
+        "active": [
+          0.00119700362,
+          0.0011789239800000001,
+          0.00117119314,
+          0.0012512285,
+          0.0012423346800000002,
+          0.00115498052,
+          0.0011703650800000001
+        ]
+      },
+      "seconds": {
+        "release": 0.00135682725,
+        "heap": 0.00139982075,
+        "dense": 0.0022543069000000005,
+        "active": 0.0011789239800000001
+      },
+      "active_over_heap": 1.1873715131318305,
+      "active_over_dense": 1.9121732514084584,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n96_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 1219,
+      "components": 24,
+      "dense_elements_per_edge": 0.4725184577522559,
+      "graph_sha256": "2c31c224d56788db8e841b5279e966e440c3afdf9ea98aa602cb73f8be6e4f18",
+      "counts": {
+        "release": 2000,
+        "heap": 200,
+        "dense": 1000,
+        "active": 2000
+      },
+      "samples": {
+        "release": [
+          5.147678300000001e-05,
+          5.0144929500000006e-05,
+          4.8600523500000004e-05,
+          4.76812085e-05,
+          4.82721185e-05,
+          4.71533785e-05,
+          4.8301839000000006e-05
+        ],
+        "heap": [
+          0.000333492015,
+          0.00031772486500000004,
+          0.00030268977000000004,
+          0.00031002336500000004,
+          0.00032235624000000006,
+          0.00031592656000000005,
+          0.000312539205
+        ],
+        "dense": [
+          5.3028393e-05,
+          4.8174712000000004e-05,
+          4.9375521000000006e-05,
+          4.8469166e-05,
+          4.8971513e-05,
+          4.755558e-05,
+          4.7273454e-05
+        ],
+        "active": [
+          5.5417626500000005e-05,
+          4.4871481500000005e-05,
+          4.54056465e-05,
+          4.5174142e-05,
+          4.5906630500000005e-05,
+          4.43487995e-05,
+          4.3938576e-05
+        ]
+      },
+      "seconds": {
+        "release": 4.8301839000000006e-05,
+        "heap": 0.00031592656000000005,
+        "dense": 4.8469166e-05,
+        "active": 4.5174142e-05
+      },
+      "active_over_heap": 6.993526517891586,
+      "active_over_dense": 1.0729404888309777,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n96_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 2304,
+      "components": 96,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "2170e344486d57bee6fd3a56f1093d4692d7e0ebf85b1cf880dc131b0f2069ed",
+      "counts": {
+        "release": 30,
+        "heap": 30,
+        "dense": 40,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0017968828333333334,
+          0.0018608058000000002,
+          0.0017964348666666666,
+          0.0017902842333333336,
+          0.0017719933333333333,
+          0.001756701,
+          0.0017590535333333334
+        ],
+        "heap": [
+          0.0017792412666666666,
+          0.0018038239666666668,
+          0.0018278358000000001,
+          0.0018472991000000002,
+          0.0017625518000000003,
+          0.0017892997333333333,
+          0.0017630786
+        ],
+        "dense": [
+          0.002189809825,
+          0.00218848385,
+          0.002188374175,
+          0.0021778127750000003,
+          0.00222434185,
+          0.0022030993750000003,
+          0.002178922925
+        ],
+        "active": [
+          0.0012291013000000001,
+          0.00113015766,
+          0.00109504358,
+          0.0012386841400000002,
+          0.00112610156,
+          0.0012225588600000001,
+          0.00107589674
+        ]
+      },
+      "seconds": {
+        "release": 0.0017902842333333336,
+        "heap": 0.0017892997333333333,
+        "dense": 0.00218848385,
+        "active": 0.00113015766
+      },
+      "active_over_heap": 1.583230195805896,
+      "active_over_dense": 1.936441195293053,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n96_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 2363,
+      "components": 24,
+      "dense_elements_per_edge": 0.2437579348286077,
+      "graph_sha256": "ac00ef5bb0bb6a7091b0946eedd8a5c0c58f8f3821ea329c12c2cb37bc3fb93b",
+      "counts": {
+        "release": 1000,
+        "heap": 200,
+        "dense": 2000,
+        "active": 2000
+      },
+      "samples": {
+        "release": [
+          4.9165484000000005e-05,
+          5.050397e-05,
+          5.0495477e-05,
+          6.0475831e-05,
+          4.9946290000000006e-05,
+          4.9679459000000006e-05,
+          5.530450100000001e-05
+        ],
+        "heap": [
+          0.000470125415,
+          0.00047614623500000003,
+          0.00047974154500000004,
+          0.000478511545,
+          0.00046585438,
+          0.00046285326000000004,
+          0.00047247375
+        ],
+        "dense": [
+          5.0762029e-05,
+          5.20295485e-05,
+          5.05977965e-05,
+          4.99085285e-05,
+          5.7294353e-05,
+          4.9730571e-05,
+          5.027885150000001e-05
+        ],
+        "active": [
+          4.7280455000000006e-05,
+          4.7029822500000007e-05,
+          4.6458262e-05,
+          5.3215685000000005e-05,
+          4.7583842e-05,
+          4.5609077500000005e-05,
+          4.6826947e-05
+        ]
+      },
+      "seconds": {
+        "release": 5.0495477e-05,
+        "heap": 0.00047247375,
+        "dense": 5.05977965e-05,
+        "active": 4.7029822500000007e-05
+      },
+      "active_over_heap": 10.046258414009534,
+      "active_over_dense": 1.0758662017063745,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n96_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 4608,
+      "components": 96,
+      "dense_elements_per_edge": 2.0,
+      "graph_sha256": "ac16022a4a8a03b6a99dec149a385c694400d96a4f42b590ac0ac2c7f8c75227",
+      "counts": {
+        "release": 30,
+        "heap": 40,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0025088762666666668,
+          0.0027399591333333332,
+          0.002403083033333334,
+          0.002528680866666667,
+          0.0027647044,
+          0.0024616616,
+          0.002386632233333333
+        ],
+        "heap": [
+          0.0024924339,
+          0.0026950413500000004,
+          0.0024465999750000003,
+          0.0027399914,
+          0.0025850097000000003,
+          0.002537876725,
+          0.00240853715
+        ],
+        "dense": [
+          0.0021983101666666668,
+          0.002699332366666667,
+          0.0023219678,
+          0.0025771114666666667,
+          0.0025434601333333335,
+          0.0021667724,
+          0.002104796366666667
+        ],
+        "active": [
+          0.00120146988,
+          0.0015507626600000002,
+          0.00136774798,
+          0.00107592322,
+          0.001565059,
+          0.00106068386,
+          0.0010563133
+        ]
+      },
+      "seconds": {
+        "release": 0.0025088762666666668,
+        "heap": 0.002537876725,
+        "dense": 0.0023219678,
+        "active": 0.00120146988
+      },
+      "active_over_heap": 2.1123099024338416,
+      "active_over_dense": 1.9326059176781027,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n96_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 4645,
+      "components": 24,
+      "dense_elements_per_edge": 0.1240043057050592,
+      "graph_sha256": "f9ae27d9b8473f206d76ec52469b38831b60f1980a20702fd5a7728545e1a3e9",
+      "counts": {
+        "release": 1000,
+        "heap": 80,
+        "dense": 1000,
+        "active": 1000
+      },
+      "samples": {
+        "release": [
+          5.3894049000000003e-05,
+          5.8772006e-05,
+          5.8677954000000004e-05,
+          6.027143400000001e-05,
+          5.705373800000001e-05,
+          5.8985778e-05,
+          5.5424764e-05
+        ],
+        "heap": [
+          0.000671960525,
+          0.0006847615625,
+          0.0007604395500000001,
+          0.0007822902125000002,
+          0.0006646465125000001,
+          0.0006834901500000001,
+          0.0007000634875000001
+        ],
+        "dense": [
+          6.1172932e-05,
+          5.6097338000000006e-05,
+          5.8019813000000005e-05,
+          6.3273015e-05,
+          6.0882175e-05,
+          5.9993175000000005e-05,
+          5.8185072e-05
+        ],
+        "active": [
+          5.0327917e-05,
+          6.0976437e-05,
+          5.6119451e-05,
+          6.0895685000000006e-05,
+          5.3435067e-05,
+          5.355983600000001e-05,
+          5.1672132000000004e-05
+        ]
+      },
+      "seconds": {
+        "release": 5.8677954000000004e-05,
+        "heap": 0.0006847615625,
+        "dense": 5.9993175000000005e-05,
+        "active": 5.355983600000001e-05
+      },
+      "active_over_heap": 12.784982435345768,
+      "active_over_dense": 1.1201149869092204,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n384_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 4608,
+      "components": 384,
+      "dense_elements_per_edge": 32.0,
+      "graph_sha256": "b008ad2a097ebde16fc5ed8be48dc35ac5b5a1164b285d881622202c181ad9b9",
+      "counts": {
+        "release": 3,
+        "heap": 4,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.028260222333333335,
+          0.022703774666666666,
+          0.02284810866666667,
+          0.022466724333333337,
+          0.023995433666666666,
+          0.026365223000000004,
+          0.023526694
+        ],
+        "heap": [
+          0.023670773000000003,
+          0.0245899465,
+          0.022541671250000003,
+          0.02247781,
+          0.024268590000000003,
+          0.024225389750000003,
+          0.024494843500000002
+        ],
+        "dense": [
+          0.10257784900000001,
+          0.105359359,
+          0.099707576,
+          0.10637813800000001,
+          0.11603379700000001,
+          0.10647956600000001,
+          0.105847805
+        ],
+        "active": [
+          0.060485748000000006,
+          0.053899187,
+          0.054776307,
+          0.05862929100000001,
+          0.062655285,
+          0.059237918,
+          0.06692901300000001
+        ]
+      },
+      "seconds": {
+        "release": 0.023526694,
+        "heap": 0.024225389750000003,
+        "dense": 0.105847805,
+        "active": 0.059237918
+      },
+      "active_over_heap": 0.4089507289908468,
+      "active_over_dense": 1.7868252054368285,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n384_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 4886,
+      "components": 96,
+      "dense_elements_per_edge": 1.8862054850593533,
+      "graph_sha256": "b52939fb6c62470ca05c775f256f633e7e29f6cbf02bcd82f351ae588cb85b67",
+      "counts": {
+        "release": 14,
+        "heap": 8,
+        "dense": 30,
+        "active": 80
+      },
+      "samples": {
+        "release": [
+          0.007127722,
+          0.0074321211428571435,
+          0.008393988142857144,
+          0.007363774857142858,
+          0.007557185500000001,
+          0.007097294857142858,
+          0.006883335428571428
+        ],
+        "heap": [
+          0.007111676375000001,
+          0.00692594475,
+          0.007973263375000001,
+          0.007795997625,
+          0.0072803796250000006,
+          0.007632531375,
+          0.0073801298750000004
+        ],
+        "dense": [
+          0.0023094196000000003,
+          0.002364066266666667,
+          0.0024763971333333335,
+          0.002505704566666667,
+          0.0026071894333333334,
+          0.002394725066666667,
+          0.0023664524333333334
+        ],
+        "active": [
+          0.0012636451250000002,
+          0.0012435056750000001,
+          0.0014331427500000001,
+          0.001321764975,
+          0.001402453025,
+          0.0012524519875,
+          0.0012458427250000002
+        ]
+      },
+      "seconds": {
+        "release": 0.007363774857142858,
+        "heap": 0.0073801298750000004,
+        "dense": 0.002394725066666667,
+        "active": 0.0012636451250000002
+      },
+      "active_over_heap": 5.840350054767155,
+      "active_over_dense": 1.8950930283268148,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n384_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "components": 384,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "d3d5bbf36641d57e45637eff2f9ff0748de567a12df292b03539465097c30209",
+      "counts": {
+        "release": 2,
+        "heap": 2,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.031107099500000002,
+          0.031552836,
+          0.034666366000000004,
+          0.0325874645,
+          0.0329306815,
+          0.0316135525,
+          0.0316324305
+        ],
+        "heap": [
+          0.031031836000000004,
+          0.031480852000000004,
+          0.0324202175,
+          0.0315344185,
+          0.032051001,
+          0.030666440500000003,
+          0.032113593
+        ],
+        "dense": [
+          0.10670341800000001,
+          0.10674214600000001,
+          0.110977556,
+          0.11336341000000001,
+          0.11617463400000001,
+          0.11271834700000001,
+          0.11013687900000001
+        ],
+        "active": [
+          0.060341428,
+          0.07097028500000001,
+          0.064500813,
+          0.063433115,
+          0.064097686,
+          0.064076884,
+          0.06466759400000001
+        ]
+      },
+      "seconds": {
+        "release": 0.0316324305,
+        "heap": 0.0315344185,
+        "dense": 0.110977556,
+        "active": 0.064097686
+      },
+      "active_over_heap": 0.49197436706217446,
+      "active_over_dense": 1.7313816289717543,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n384_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9484,
+      "components": 96,
+      "dense_elements_per_edge": 0.9717418810628426,
+      "graph_sha256": "ad55d8aae7d402bfcad6d2043e8ddbada1101e1b3a7cd3617b2add1bce56e072",
+      "counts": {
+        "release": 30,
+        "heap": 6,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0022937970666666667,
+          0.0023368736333333334,
+          0.0023536071333333333,
+          0.0022423923000000003,
+          0.0023910054666666665,
+          0.0023255612666666665,
+          0.0024041733333333335
+        ],
+        "heap": [
+          0.009245139000000001,
+          0.009180628500000001,
+          0.008889840500000001,
+          0.008999191833333335,
+          0.0094669465,
+          0.009308017,
+          0.009141568000000001
+        ],
+        "dense": [
+          0.002532703266666667,
+          0.0024266396666666667,
+          0.0022814871666666666,
+          0.0023320961,
+          0.0023151459,
+          0.0023464393666666667,
+          0.0023244559000000003
+        ],
+        "active": [
+          0.00116289844,
+          0.00127851178,
+          0.0012377672000000001,
+          0.0012115827600000001,
+          0.00120288546,
+          0.00118044346,
+          0.0012202291800000001
+        ]
+      },
+      "seconds": {
+        "release": 0.0023368736333333334,
+        "heap": 0.009180628500000001,
+        "dense": 0.0023320961,
+        "active": 0.0012115827600000001
+      },
+      "active_over_heap": 7.577384561001842,
+      "active_over_dense": 1.9248343381842112,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.0625_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "components": 384,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "d3d5bbf36641d57e45637eff2f9ff0748de567a12df292b03539465097c30209",
+      "counts": {
+        "release": 500,
+        "heap": 500,
+        "dense": 80,
+        "active": 160
+      },
+      "samples": {
+        "release": [
+          0.00010544346600000001,
+          0.000104118852,
+          0.000101885266,
+          0.000105014058,
+          0.000100541704,
+          0.00010155755200000001,
+          0.00010153195400000001
+        ],
+        "heap": [
+          0.00011984992600000001,
+          0.00010962182,
+          0.000138752398,
+          0.0001054529,
+          0.00010473926600000001,
+          0.00010468911000000001,
+          0.000103837466
+        ],
+        "dense": [
+          0.0006109488875,
+          0.0006231357375,
+          0.0005975540750000001,
+          0.0006098645000000001,
+          0.000615999475,
+          0.000603132325,
+          0.0005995073625000001
+        ],
+        "active": [
+          0.0007493651187500001,
+          0.00062124206875,
+          0.0006118249500000001,
+          0.0006048410500000001,
+          0.0005976405,
+          0.00059176226875,
+          0.00059465218125
+        ]
+      },
+      "seconds": {
+        "release": 0.000101885266,
+        "heap": 0.0001054529,
+        "dense": 0.0006098645000000001,
+        "active": 0.0006048410500000001
+      },
+      "active_over_heap": 0.1743481200556741,
+      "active_over_dense": 1.0083054051969522,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.0625_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "components": 384,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "d3d5bbf36641d57e45637eff2f9ff0748de567a12df292b03539465097c30209",
+      "counts": {
+        "release": 80,
+        "heap": 90,
+        "dense": 20,
+        "active": 20
+      },
+      "samples": {
+        "release": [
+          0.0006436580125,
+          0.0006180041375,
+          0.0006014577125,
+          0.00059938485,
+          0.000573693025,
+          0.0005879649,
+          0.000592181875
+        ],
+        "heap": [
+          0.0007394720111111112,
+          0.0005789794333333334,
+          0.0005645331222222222,
+          0.0005775851222222223,
+          0.0005654236888888889,
+          0.0005564856666666668,
+          0.0005550489555555555
+        ],
+        "dense": [
+          0.0035033773500000006,
+          0.0031323302000000005,
+          0.0032542077500000003,
+          0.0031979905500000004,
+          0.00312871625,
+          0.0031197823000000003,
+          0.00312765515
+        ],
+        "active": [
+          0.00403516605,
+          0.0036625543500000005,
+          0.0037116373,
+          0.0038562726500000004,
+          0.00366004605,
+          0.0036229687500000003,
+          0.0036575869000000003
+        ]
+      },
+      "seconds": {
+        "release": 0.00059938485,
+        "heap": 0.0005654236888888889,
+        "dense": 0.0031323302000000005,
+        "active": 0.0036625543500000005
+      },
+      "active_over_heap": 0.15437960364708003,
+      "active_over_dense": 0.8552310493358276,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n384_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "components": 384,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "dc0b66196379fadbc4ca5915051095637b38dc4a9f9d7e2fe8aed60e7816b708",
+      "counts": {
+        "release": 2,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.0398977425,
+          0.040356904500000006,
+          0.039694321000000005,
+          0.0398023785,
+          0.039651516500000004,
+          0.042165699,
+          0.040000778
+        ],
+        "heap": [
+          0.041324046,
+          0.040135696000000005,
+          0.039834702,
+          0.03949417,
+          0.039768042,
+          0.039851337,
+          0.040234896
+        ],
+        "dense": [
+          0.10552999900000001,
+          0.099980259,
+          0.099490772,
+          0.09895878100000001,
+          0.10036180400000001,
+          0.101494681,
+          0.099687417
+        ],
+        "active": [
+          0.057016012000000005,
+          0.05939097,
+          0.067209637,
+          0.055838379,
+          0.054772564,
+          0.05828881,
+          0.056698824
+        ]
+      },
+      "seconds": {
+        "release": 0.0398977425,
+        "heap": 0.039851337,
+        "dense": 0.099980259,
+        "active": 0.057016012000000005
+      },
+      "active_over_heap": 0.6989499195418999,
+      "active_over_dense": 1.7535470386809935,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n384_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18687,
+      "components": 96,
+      "dense_elements_per_edge": 0.4931770749719056,
+      "graph_sha256": "39bd5afb8e823537b1387abf8fd80f6f21245e8a0849dfe0d73bb10823e7f3e8",
+      "counts": {
+        "release": 30,
+        "heap": 5,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0021537772,
+          0.002324579166666667,
+          0.0021824437333333334,
+          0.0022086168000000003,
+          0.002291046966666667,
+          0.002287038266666667,
+          0.0022132494666666667
+        ],
+        "heap": [
+          0.011411226600000001,
+          0.0113777822,
+          0.012503666200000003,
+          0.0118820798,
+          0.0126149598,
+          0.0126199112,
+          0.011730275200000001
+        ],
+        "dense": [
+          0.0022286433000000003,
+          0.0021768052666666666,
+          0.0022161298,
+          0.0024920481,
+          0.002334800566666667,
+          0.0023532340000000005,
+          0.0022020966333333334
+        ],
+        "active": [
+          0.00103629816,
+          0.0013682666000000001,
+          0.0010673990000000001,
+          0.0011099831600000002,
+          0.0010787687400000002,
+          0.00112711496,
+          0.0011149841
+        ]
+      },
+      "seconds": {
+        "release": 0.0022132494666666667,
+        "heap": 0.0118820798,
+        "dense": 0.0022286433000000003,
+        "active": 0.0011099831600000002
+      },
+      "active_over_heap": 10.70473879982107,
+      "active_over_dense": 2.0078172176954467,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.125_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "components": 384,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "dc0b66196379fadbc4ca5915051095637b38dc4a9f9d7e2fe8aed60e7816b708",
+      "counts": {
+        "release": 400,
+        "heap": 400,
+        "dense": 160,
+        "active": 120
+      },
+      "samples": {
+        "release": [
+          0.00016029850750000002,
+          0.00014813105500000002,
+          0.000145991185,
+          0.0001460769625,
+          0.0001471740875,
+          0.00015379426250000002,
+          0.000153859535
+        ],
+        "heap": [
+          0.00016334750000000003,
+          0.000143429825,
+          0.0001487720975,
+          0.0001435457725,
+          0.0001475838825,
+          0.00014681868,
+          0.00014871235750000002
+        ],
+        "dense": [
+          0.0006599341312500001,
+          0.000609019625,
+          0.000619102875,
+          0.0006050115875000001,
+          0.0006031295,
+          0.00060516419375,
+          0.0006491157062500001
+        ],
+        "active": [
+          0.0006096698583333334,
+          0.00060908155,
+          0.0005971777916666667,
+          0.000598991775,
+          0.0005977781083333334,
+          0.0006196545583333334,
+          0.000622283775
+        ]
+      },
+      "seconds": {
+        "release": 0.00014813105500000002,
+        "heap": 0.0001475838825,
+        "dense": 0.000609019625,
+        "active": 0.00060908155
+      },
+      "active_over_heap": 0.24230561983038235,
+      "active_over_dense": 0.9998983305273326,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.125_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "components": 384,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "dc0b66196379fadbc4ca5915051095637b38dc4a9f9d7e2fe8aed60e7816b708",
+      "counts": {
+        "release": 30,
+        "heap": 40,
+        "dense": 9,
+        "active": 8
+      },
+      "samples": {
+        "release": [
+          0.0016472022,
+          0.0018170223333333335,
+          0.0017330515,
+          0.0016991995333333334,
+          0.0017475139666666667,
+          0.0016844416333333333,
+          0.0016605833666666666
+        ],
+        "heap": [
+          0.0015690096500000001,
+          0.00161181065,
+          0.0016232438500000002,
+          0.001663090625,
+          0.0015454091250000001,
+          0.001616970175,
+          0.0016402865250000002
+        ],
+        "dense": [
+          0.005813343333333334,
+          0.005884849888888889,
+          0.005923728555555556,
+          0.005865597666666667,
+          0.006215372333333333,
+          0.005867181111111112,
+          0.005722413
+        ],
+        "active": [
+          0.006515217750000001,
+          0.006928446375,
+          0.006927366000000001,
+          0.006785763875000001,
+          0.00651672625,
+          0.006793110000000001,
+          0.006657768625
+        ]
+      },
+      "seconds": {
+        "release": 0.0016991995333333334,
+        "heap": 0.001616970175,
+        "dense": 0.005867181111111112,
+        "active": 0.006785763875000001
+      },
+      "active_over_heap": 0.23828860019094017,
+      "active_over_dense": 0.8646308977426821,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n384_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "components": 384,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "e4c7302e008d47961970a07aa3c0ec996460c3e441160e1dccec2f02a02cadda",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.06386768400000001,
+          0.06592495300000001,
+          0.103775929,
+          0.064695712,
+          0.06543119,
+          0.063664468,
+          0.06347575300000001
+        ],
+        "heap": [
+          0.067742326,
+          0.065439252,
+          0.06603481900000001,
+          0.066175461,
+          0.06384898700000001,
+          0.065418711,
+          0.065134472
+        ],
+        "dense": [
+          0.10562787900000001,
+          0.10365360500000001,
+          0.106663989,
+          0.104172476,
+          0.10480753300000001,
+          0.105026112,
+          0.10225017900000001
+        ],
+        "active": [
+          0.060810220000000005,
+          0.063355353,
+          0.057425961000000005,
+          0.063109703,
+          0.061603083,
+          0.060545129,
+          0.06086144600000001
+        ]
+      },
+      "seconds": {
+        "release": 0.064695712,
+        "heap": 0.065439252,
+        "dense": 0.10480753300000001,
+        "active": 0.06086144600000001
+      },
+      "active_over_heap": 1.075216845817301,
+      "active_over_dense": 1.7220677438390142,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n384_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 37081,
+      "components": 96,
+      "dense_elements_per_edge": 0.24853698659690948,
+      "graph_sha256": "d1ec1dc39b0789f27e3b13a8506d74f8209204253fb234fd424fac2dcef6c3d6",
+      "counts": {
+        "release": 30,
+        "heap": 3,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0022679148333333335,
+          0.0022372439333333337,
+          0.0022613900000000003,
+          0.0022635422333333335,
+          0.0022685298000000003,
+          0.0023907963,
+          0.0026887577666666667
+        ],
+        "heap": [
+          0.01817084366666667,
+          0.017125556,
+          0.017024567666666667,
+          0.017253245,
+          0.017178152000000002,
+          0.016846492666666667,
+          0.017486620333333334
+        ],
+        "dense": [
+          0.0022811958333333335,
+          0.002249017366666667,
+          0.0022183074333333333,
+          0.002329039566666667,
+          0.0023211801,
+          0.0022699756000000002,
+          0.0023710946
+        ],
+        "active": [
+          0.00107625194,
+          0.00108019388,
+          0.00107633386,
+          0.00114469524,
+          0.00107319838,
+          0.00118876624,
+          0.00107903856
+        ]
+      },
+      "seconds": {
+        "release": 0.0022679148333333335,
+        "heap": 0.017178152000000002,
+        "dense": 0.0022811958333333335,
+        "active": 0.00107903856
+      },
+      "active_over_heap": 15.91986851702501,
+      "active_over_dense": 2.114100383338788,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.25_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "components": 384,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "e4c7302e008d47961970a07aa3c0ec996460c3e441160e1dccec2f02a02cadda",
+      "counts": {
+        "release": 300,
+        "heap": 400,
+        "dense": 140,
+        "active": 140
+      },
+      "samples": {
+        "release": [
+          0.0002398677466666667,
+          0.00024825231333333337,
+          0.00024190411333333334,
+          0.00024131983666666668,
+          0.0002501499,
+          0.00026313062333333334,
+          0.00024996886333333336
+        ],
+        "heap": [
+          0.00022992000500000003,
+          0.00023772343250000002,
+          0.00023116786,
+          0.000244177155,
+          0.0002499166275,
+          0.00025007546500000003,
+          0.00023460153000000002
+        ],
+        "dense": [
+          0.0006885307142857143,
+          0.0006624120142857143,
+          0.0007164845357142858,
+          0.0007089068,
+          0.0007238443285714286,
+          0.0006665177000000001,
+          0.0006953435428571429
+        ],
+        "active": [
+          0.0006673314928571429,
+          0.0006628991785714286,
+          0.0006534075214285715,
+          0.0006558148571428572,
+          0.0006836645214285715,
+          0.00065700415,
+          0.0006673407928571429
+        ]
+      },
+      "seconds": {
+        "release": 0.00024825231333333337,
+        "heap": 0.00023772343250000002,
+        "dense": 0.0006953435428571429,
+        "active": 0.0006628991785714286
+      },
+      "active_over_heap": 0.3586117469813472,
+      "active_over_dense": 1.048943135448792,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "limited_n384_d0.25_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "components": 384,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "e4c7302e008d47961970a07aa3c0ec996460c3e441160e1dccec2f02a02cadda",
+      "counts": {
+        "release": 10,
+        "heap": 18,
+        "dense": 5,
+        "active": 4
+      },
+      "samples": {
+        "release": [
+          0.0054872494,
+          0.0056846799000000005,
+          0.0055351427000000005,
+          0.005570092300000001,
+          0.005499472900000001,
+          0.0060195944,
+          0.005709769700000001
+        ],
+        "heap": [
+          0.005146086555555556,
+          0.005255364500000001,
+          0.005750640555555556,
+          0.005262850777777778,
+          0.005204097277777778,
+          0.005047621055555556,
+          0.005359883055555556
+        ],
+        "dense": [
+          0.012018245200000001,
+          0.011506516400000001,
+          0.0111786124,
+          0.0121238462,
+          0.011736262400000001,
+          0.0119770028,
+          0.0128419218
+        ],
+        "active": [
+          0.0128933815,
+          0.013400235000000002,
+          0.012822221750000001,
+          0.01306731075,
+          0.01282815325,
+          0.01271990775,
+          0.01323427725
+        ]
+      },
+      "seconds": {
+        "release": 0.005570092300000001,
+        "heap": 0.005255364500000001,
+        "dense": 0.0119770028,
+        "active": 0.0128933815
+      },
+      "active_over_heap": 0.4076017218601653,
+      "active_over_dense": 0.9289264263219079,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n384_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "components": 384,
+      "dense_elements_per_edge": 2.0,
+      "graph_sha256": "0f9a7e2a57576f66118fa961202d97c29f647214f1956930fc036f2fc4774dcd",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.104406548,
+          0.10295245600000001,
+          0.103238357,
+          0.103106001,
+          0.10298776300000001,
+          0.10487539600000001,
+          0.10507671900000001
+        ],
+        "heap": [
+          0.10665700800000001,
+          0.102680799,
+          0.103783051,
+          0.103600695,
+          0.10326293800000001,
+          0.103400905,
+          0.105144792
+        ],
+        "dense": [
+          0.105169147,
+          0.09899476700000001,
+          0.10024714100000001,
+          0.099401111,
+          0.099870787,
+          0.09998567000000001,
+          0.102180297
+        ],
+        "active": [
+          0.057748282000000005,
+          0.056983715000000004,
+          0.056582721,
+          0.060307122000000005,
+          0.056093525000000005,
+          0.05911774,
+          0.057967247000000006
+        ]
+      },
+      "seconds": {
+        "release": 0.103238357,
+        "heap": 0.103600695,
+        "dense": 0.09998567000000001,
+        "active": 0.057748282000000005
+      },
+      "active_over_heap": 1.7940047982726135,
+      "active_over_dense": 1.731405100501518,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "grouped_n384_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73859,
+      "components": 96,
+      "dense_elements_per_edge": 0.12477829377597856,
+      "graph_sha256": "9f4b11cbf92fc0dcdbbb2395b642b2573a9789d3815c9063e4a456d0e727ea74",
+      "counts": {
+        "release": 30,
+        "heap": 2,
+        "dense": 30,
+        "active": 50
+      },
+      "samples": {
+        "release": [
+          0.0024399069333333333,
+          0.0023187214000000003,
+          0.0023137626000000002,
+          0.002299692066666667,
+          0.0023236461333333335,
+          0.0023218521333333336,
+          0.0022964699
+        ],
+        "heap": [
+          0.0263680485,
+          0.026107671500000002,
+          0.025934115,
+          0.026162584500000002,
+          0.025970780500000002,
+          0.0262204265,
+          0.025876383000000003
+        ],
+        "dense": [
+          0.00229985,
+          0.0023039952333333336,
+          0.0022999678333333333,
+          0.002312976766666667,
+          0.0022959875,
+          0.0022958038999999998,
+          0.0024410356333333335
+        ],
+        "active": [
+          0.0011542885200000001,
+          0.0011417472400000002,
+          0.00113270502,
+          0.00120216744,
+          0.0011491087200000002,
+          0.0011422886600000002,
+          0.0011361944800000001
+        ]
+      },
+      "seconds": {
+        "release": 0.0023187214000000003,
+        "heap": 0.026107671500000002,
+        "dense": 0.0022999678333333333,
+        "active": 0.0011422886600000002
+      },
+      "active_over_heap": 22.85558144296031,
+      "active_over_dense": 2.0134734011395445,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n1024_d0.0625",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 65536,
+      "components": 1024,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "e8c27698155a84fd4f65fe9c9923e566718fe50fb2f28f364e9fad01933c843b",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.37534528,
+          0.36900835400000004,
+          0.374119219,
+          0.370742283,
+          0.37315173300000004,
+          0.381451666,
+          0.364830598
+        ],
+        "heap": [
+          0.39263912,
+          0.395850175,
+          0.37690205000000004,
+          0.37381536200000004,
+          0.379248802,
+          0.37396527700000004,
+          0.374051169
+        ],
+        "dense": [
+          1.877685459,
+          1.927334423,
+          1.850873245,
+          1.86085615,
+          1.8740341530000002,
+          1.990433018,
+          1.878640373
+        ],
+        "active": [
+          1.151751116,
+          1.118833137,
+          1.0614137750000001,
+          1.075900364,
+          1.077345633,
+          1.103871046,
+          1.106671564
+        ]
+      },
+      "seconds": {
+        "release": 0.37315173300000004,
+        "heap": 0.37690205000000004,
+        "dense": 1.877685459,
+        "active": 1.103871046
+      },
+      "active_over_heap": 0.3414366663259687,
+      "active_over_dense": 1.7010007335585102,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n1024_d0.125",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 131072,
+      "components": 1024,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "98b20c49981120ab5e860ccbace6d43a06746f0f48fd7c1da73ab15e28693b8f",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.5857134900000001,
+          0.612159977,
+          0.578382582,
+          0.5822960540000001,
+          0.615655582,
+          0.6214034930000001,
+          0.586450322
+        ],
+        "heap": [
+          0.583184589,
+          0.611830292,
+          0.574696355,
+          0.585051471,
+          0.5773109240000001,
+          0.568255083,
+          0.609219605
+        ],
+        "dense": [
+          1.8907379830000002,
+          1.9540712240000002,
+          1.8960533620000002,
+          1.8672960730000001,
+          1.870318179,
+          1.8520372550000002,
+          2.013366738
+        ],
+        "active": [
+          1.114504844,
+          1.082717477,
+          1.175640453,
+          1.078626412,
+          1.112495904,
+          1.08796558,
+          1.139709743
+        ]
+      },
+      "seconds": {
+        "release": 0.586450322,
+        "heap": 0.583184589,
+        "dense": 1.8907379830000002,
+        "active": 1.112495904
+      },
+      "active_over_heap": 0.5242127965623503,
+      "active_over_dense": 1.699546017384708,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "positive_n1024_d0.25",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 262144,
+      "components": 1024,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "ecfc6a222171a44d20ea6751b183d35ddb3ecfbdbd405a49959669addd57dbb5",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.944266119,
+          1.031423953,
+          1.054672818,
+          1.019674801,
+          1.069576047,
+          1.0119798930000001,
+          0.9541897560000001
+        ],
+        "heap": [
+          0.9505802740000001,
+          0.963553545,
+          1.098545629,
+          1.004919122,
+          1.120552054,
+          1.038956242,
+          0.9977146530000001
+        ],
+        "dense": [
+          1.957435789,
+          1.865222552,
+          1.952434647,
+          2.0624247870000003,
+          2.077245482,
+          1.9881820220000002,
+          1.9810096080000001
+        ],
+        "active": [
+          1.100850227,
+          1.0917802030000001,
+          1.221657277,
+          1.1611934030000002,
+          1.1327296260000002,
+          1.168801491,
+          1.1328816720000001
+        ]
+      },
+      "seconds": {
+        "release": 1.019674801,
+        "heap": 1.004919122,
+        "dense": 1.9810096080000001,
+        "active": 1.1328816720000001
+      },
+      "active_over_heap": 0.887046853027383,
+      "active_over_dense": 1.7486465329628882,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "disconnected_n384_blocks4",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36480,
+      "components": 384,
+      "dense_elements_per_edge": 4.042105263157895,
+      "graph_sha256": "27fe4552725d2acb3c6a87d328b9fcab839998e046888cdc3efa55cd58659531",
+      "counts": {
+        "release": 4,
+        "heap": 4,
+        "dense": 2,
+        "active": 3
+      },
+      "samples": {
+        "release": [
+          0.01410383225,
+          0.013839391500000001,
+          0.01404167375,
+          0.0150467475,
+          0.016624229,
+          0.014668871000000002,
+          0.01425073125
+        ],
+        "heap": [
+          0.0137208355,
+          0.013805568,
+          0.0148657375,
+          0.0160129055,
+          0.01386880325,
+          0.01427930175,
+          0.015047854500000001
+        ],
+        "dense": [
+          0.036473446,
+          0.026698256,
+          0.028980609,
+          0.0281130575,
+          0.029013348,
+          0.0283183215,
+          0.029722671500000002
+        ],
+        "active": [
+          0.024593535333333333,
+          0.024408043,
+          0.024491809333333336,
+          0.024678667333333335,
+          0.025859666333333337,
+          0.026002661666666666,
+          0.02416148833333333
+        ]
+      },
+      "seconds": {
+        "release": 0.01425073125,
+        "heap": 0.01427930175,
+        "dense": 0.028980609,
+        "active": 0.024593535333333333
+      },
+      "active_over_heap": 0.5806120005303291,
+      "active_over_dense": 1.1783832054727228,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "disconnected_n384_blocks8",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18048,
+      "components": 384,
+      "dense_elements_per_edge": 8.170212765957446,
+      "graph_sha256": "8457aa3fd618bd84f512f2e3605dade6ab1348f4bf919881d77cd31abba4c8d4",
+      "counts": {
+        "release": 16,
+        "heap": 16,
+        "dense": 4,
+        "active": 4
+      },
+      "samples": {
+        "release": [
+          0.004556608125,
+          0.00472176875,
+          0.004746603625,
+          0.004653796375000001,
+          0.0048130074375,
+          0.004731147875,
+          0.0043863535000000006
+        ],
+        "heap": [
+          0.0044998244375,
+          0.00502142325,
+          0.0046183873750000005,
+          0.0046345868125,
+          0.0045650670625,
+          0.004574541375,
+          0.0045952559375
+        ],
+        "dense": [
+          0.01478292775,
+          0.014765166000000001,
+          0.0150607615,
+          0.01405072725,
+          0.014319284250000001,
+          0.01483070725,
+          0.01416679225
+        ],
+        "active": [
+          0.013115128,
+          0.013935388750000001,
+          0.01344731325,
+          0.0135686715,
+          0.01360748225,
+          0.0130087655,
+          0.01512564125
+        ]
+      },
+      "seconds": {
+        "release": 0.00472176875,
+        "heap": 0.0045952559375,
+        "dense": 0.014765166000000001,
+        "active": 0.0135686715
+      },
+      "active_over_heap": 0.33866660693347905,
+      "active_over_dense": 1.088180666766087,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "disconnected_n384_blocks16",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 8832,
+      "components": 384,
+      "dense_elements_per_edge": 16.695652173913043,
+      "graph_sha256": "0857bd5d4f69fa08809b7e0c58a46a9d40388c06ee33248fdd5e1be5894d899f",
+      "counts": {
+        "release": 40,
+        "heap": 40,
+        "dense": 8,
+        "active": 9
+      },
+      "samples": {
+        "release": [
+          0.0013601933750000002,
+          0.0013593283250000001,
+          0.0014020482,
+          0.00137298515,
+          0.00136974,
+          0.001402649075,
+          0.0013668439
+        ],
+        "heap": [
+          0.0013584149500000002,
+          0.0013566856,
+          0.00136954095,
+          0.001371475875,
+          0.001379275875,
+          0.0013779831750000001,
+          0.0013853407500000001
+        ],
+        "dense": [
+          0.00673916125,
+          0.006596453875000001,
+          0.006594087750000001,
+          0.006659435,
+          0.007099445125,
+          0.006588013625000001,
+          0.00713364675
+        ],
+        "active": [
+          0.006152156000000001,
+          0.006237190666666666,
+          0.006206007111111111,
+          0.006306136777777778,
+          0.006435709777777778,
+          0.006298088,
+          0.006165155555555556
+        ]
+      },
+      "seconds": {
+        "release": 0.00136974,
+        "heap": 0.001371475875,
+        "dense": 0.006659435,
+        "active": 0.006237190666666666
+      },
+      "active_over_heap": 0.21988679652356308,
+      "active_over_dense": 1.0676978396042833,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "duplicates_n384_copies4",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "components": 384,
+      "dense_elements_per_edge": 16.0,
+      "graph_sha256": "449d8ab8776756a56961700c52732f4033d98d17aa774c913ab5b31cddf75d9b",
+      "counts": {
+        "release": 2,
+        "heap": 2,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.0254564405,
+          0.026659111500000002,
+          0.027119976,
+          0.0267955525,
+          0.0276791885,
+          0.026709368,
+          0.029257876500000002
+        ],
+        "heap": [
+          0.0254113275,
+          0.0326465535,
+          0.027405321000000003,
+          0.026875918500000002,
+          0.027276842000000003,
+          0.026636458000000002,
+          0.027843281
+        ],
+        "dense": [
+          0.098740013,
+          0.10857604400000001,
+          0.105183169,
+          0.10209736000000001,
+          0.102387828,
+          0.10138619900000001,
+          0.10139906800000001
+        ],
+        "active": [
+          0.055207690000000004,
+          0.06287057800000001,
+          0.058392938000000005,
+          0.059641379,
+          0.059247686,
+          0.058642043000000005,
+          0.063191312
+        ]
+      },
+      "seconds": {
+        "release": 0.0267955525,
+        "heap": 0.027276842000000003,
+        "dense": 0.10209736000000001,
+        "active": 0.059247686
+      },
+      "active_over_heap": 0.4603866216817312,
+      "active_over_dense": 1.723229494566252,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "duplicates_n384_copies8",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "components": 384,
+      "dense_elements_per_edge": 8.0,
+      "graph_sha256": "510851c901039d36a487a3300cad91aa5bfa3f7fd96aedc076db8a81db37c728",
+      "counts": {
+        "release": 2,
+        "heap": 2,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.0382359655,
+          0.037398915000000005,
+          0.036523926500000005,
+          0.0386771905,
+          0.038187487500000006,
+          0.038123311,
+          0.0373628305
+        ],
+        "heap": [
+          0.036435613500000005,
+          0.037459742000000004,
+          0.0380280325,
+          0.0368608645,
+          0.038181608500000006,
+          0.037084476500000005,
+          0.0377182205
+        ],
+        "dense": [
+          0.102704816,
+          0.10602244400000001,
+          0.102488561,
+          0.10624849,
+          0.13998962,
+          0.10097545100000001,
+          0.10699960600000001
+        ],
+        "active": [
+          0.061091913000000005,
+          0.060196625000000004,
+          0.05972827000000001,
+          0.06535064900000001,
+          0.076640676,
+          0.05729861000000001,
+          0.060112028000000005
+        ]
+      },
+      "seconds": {
+        "release": 0.038123311,
+        "heap": 0.037459742000000004,
+        "dense": 0.10602244400000001,
+        "active": 0.060196625000000004
+      },
+      "active_over_heap": 0.6222897380044148,
+      "active_over_dense": 1.761268908348267,
+      "correctness": "exact distances against pinned upstream, every mode"
+    },
+    {
+      "case": "duplicates_n384_copies16",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "components": 384,
+      "dense_elements_per_edge": 4.0,
+      "graph_sha256": "f6c917e308b7db78ea26e59b3f2518701b73163aba0791261f3e619ad6758f85",
+      "counts": {
+        "release": 1,
+        "heap": 1,
+        "dense": 1,
+        "active": 1
+      },
+      "samples": {
+        "release": [
+          0.058476885000000006,
+          0.060476258000000005,
+          0.061607291,
+          0.06573665100000001,
+          0.059930845,
+          0.05560965700000001,
+          0.054846347000000004
+        ],
+        "heap": [
+          0.05780207800000001,
+          0.058021409,
+          0.062405233000000004,
+          0.062132532000000004,
+          0.057987899,
+          0.059198874000000005,
+          0.057946397000000004
+        ],
+        "dense": [
+          0.104421342,
+          0.10416132,
+          0.110409924,
+          0.112955939,
+          0.107473281,
+          0.113380798,
+          0.097596132
+        ],
+        "active": [
+          0.058972872,
+          0.059387807,
+          0.07478960200000001,
+          0.062151891,
+          0.06485871900000001,
+          0.053291224000000005,
+          0.052779774
+        ]
+      },
+      "seconds": {
+        "release": 0.059930845,
+        "heap": 0.058021409,
+        "dense": 0.107473281,
+        "active": 0.059387807
+      },
+      "active_over_heap": 0.9769919438176932,
+      "active_over_dense": 1.8096859680304411,
+      "correctness": "exact distances against pinned upstream, every mode"
+    }
+  ],
+  "run_complete": true,
+  "limitations": [
+    "One host. Forced algorithms are diagnostic controls, not a proposed dispatch or the primary aggregate."
+  ],
+  "completed_utc": "2026-12-01T02:16:47.122573+00:00"
+}

@@ -1,0 +1,266 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-01T02:17:06.892329+00:00",
+  "cpu_affinity": [
+    6
+  ],
+  "seed": 20261201,
+  "driver_sha256": "631facfebb1b7d75e8a030c176617abd2210cb526d8c1c0ce61ab9c0f6d182d5",
+  "fuzz_runner_sha256": "6a51c544290c1683a9b3740d3bcd43775fde368676f8ab5d0abaad102ac42838",
+  "build_metadata": {
+    "reference": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+        "input_sha256": {
+          "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+        },
+        "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "probe": {
+      "module": "dijkstra_dense_probe",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "reference_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "input_sha256": {
+            "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+          },
+          "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+        }
+      },
+      "source_sha256": "3be0469276f821feb6cf018e44ae6e520c839ab2eb7c3d0d0bdcfa1c11ea6ffa",
+      "header_sha256": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663",
+      "binary_sha256": "e52412fb5856940bb8dc71fc7bf315bb8a47fdfde524ed0726373b5a50eb561a",
+      "driver_sha256": "bfef7a3227e9d458ead44a3184776bad2a046e5f450b528d5f5da1c5fdea1f34",
+      "private_probe_switches": [
+        "_dense_factor",
+        "_dense_active"
+      ]
+    }
+  },
+  "settings": {
+    "iterations": 50,
+    "zero_iterations": 50,
+    "forest_iterations": 25
+  },
+  "runs": [
+    {
+      "mode": "release",
+      "cases_passed": 730,
+      "zero_cases_passed": 200,
+      "forest_cases_passed": 100,
+      "targeted_cases_passed": 30
+    },
+    {
+      "mode": "dense",
+      "cases_passed": 730,
+      "zero_cases_passed": 200,
+      "forest_cases_passed": 100,
+      "targeted_cases_passed": 30
+    },
+    {
+      "mode": "active",
+      "cases_passed": 730,
+      "zero_cases_passed": 200,
+      "forest_cases_passed": 100,
+      "targeted_cases_passed": 30
+    }
+  ],
+  "limitations": [
+    "Private forced probe modes; installed SciPy support. No performance measurements or production dispatch claim."
+  ],
+  "elapsed_seconds": 3.5817882660001032,
+  "cases_passed": 2190
+}

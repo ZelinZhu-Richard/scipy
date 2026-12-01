@@ -104,3 +104,17 @@ above. Leak detection remains enabled by default in the reusable runner.
 This verifies the portable indexing algorithm on the host GNU compiler. It
 does not verify MSVC compilation, a 32-bit target, or sanitizer instrumentation
 of the entire Cython extension.
+
+## Restored-runtime robustness and dense crossover
+
+[robust.md](robust.md) records the earlier binary-fallback correction, its
+fresh 14-case controls, 1,615-test/6,000-case gate, and new native/portable
+sanitizer results. Historical release results remain unchanged; residual
+wide-key and cycle regressions are reported explicitly.
+
+[dense-crossover.md](dense-crossover.md) records all 47 isolated dense-scan
+controls and the active-vertex correctness argument. Broad dense dispatch is
+rejected by larger positive, disconnected, and finite-limit controls. A
+narrower policy still requires separate validation and matched measurements
+against the current robust queue. These experiments do not replace the fixed
+24-case primary benchmark.

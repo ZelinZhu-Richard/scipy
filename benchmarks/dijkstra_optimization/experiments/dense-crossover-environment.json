@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-01T02:21:19.202011+00:00",
+  "recorded_after_measurement": true,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "measurement_sha256": "4ce3aa07081a9b95eafe987ef5c83edbef6f0b1a1d97d9f495d2510d998f9ec0",
+  "note": "Same restored workspace host as the just-completed paired run. Hardware metadata is recorded separately; raw samples were not altered."
+}
