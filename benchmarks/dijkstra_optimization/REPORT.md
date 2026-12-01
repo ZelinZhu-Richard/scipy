@@ -60,6 +60,14 @@ csgraph tests, 58 optional skips, and 6,000 differential cases.
 [accepted component policy](experiments/component-policy.md),
 [normalization evidence](experiments/index-normalization.md))
 
+The final source additionally defers a redundant infinity fill on component
+shortcut routes. It passes the same 1,624-test/6,000-case gate and a separate
+Cython 3.2.0 compilation and csgraph runtime gate. Its complete 88-case
+measurement is in progress; no new overall speedup is assumed here.
+([Initialization proof](experiments/output-initialization.md),
+[delivery gate](results/delivery-validation.json),
+[minimum-Cython gate](results/delivery-cython32-validation.json))
+
 ## Benchmark contract
 
 The primary benchmark was fixed before optimization. It is the complete
@@ -743,6 +751,27 @@ normalization boundary cases, with six new public strided/read-only error
 regressions in the integrated suite.
 ([Proof, rejected variant, and all timings](experiments/index-normalization.md),
 [integrated validation](results/active-index-validation.json))
+
+### 9. Fill distance storage only when a route needs infinity
+
+Independent-row output is allocated with `np.empty`. A one-component shortcut
+fills every element with zero. The dense solver writes every column of each
+representative row from an initialized component-distance vector, then copies
+only a smaller-index representative that is already complete. Induction over
+row indices therefore excludes any uninitialized output read on those routes.
+
+All remaining independent-row routes perform the common infinity fill before
+their first distance read. This includes rejected component guards, directed
+and explicit-source calls, predecessors, finite limits, and NaN limits.
+`min_only` retains its existing initialization. An exception returns no partial
+result, and empty outputs contain no elements to initialize. No arithmetic,
+comparison, shape, or predecessor behavior changes.
+
+This removes one complete N-by-N output write where the component result
+overwrites it anyway. Output storage and the final N-squared writes remain
+necessary. Focused controls use outputs up to 128 MiB and include unreachable
+components, finite bridges, reused allocator memory, and other query modes.
+([Proof, 1,361 checks, and all 16 timings](experiments/output-initialization.md))
 
 ## Correctness and validation evidence
 

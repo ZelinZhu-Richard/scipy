@@ -663,7 +663,7 @@ def dijkstra(csgraph, directed=True, indices=None,
     if min_only:
         dist_matrix = np.full(N, np.inf, dtype=DTYPE)
     else:
-        dist_matrix = np.full((len(indices), N), np.inf, dtype=DTYPE)
+        dist_matrix = np.empty((len(indices), N), dtype=DTYPE)
 
     #------------------------------
     # initialize predecessors for output
@@ -718,6 +718,11 @@ def dijkstra(csgraph, directed=True, indices=None,
                 csr_data, csr_indices, csr_indptr, zero_representatives,
                 n_components, dist_matrix, limitf)
             return dist_matrix.reshape(return_shape)
+
+    # The component shortcuts above write every output element. Other paths
+    # require infinity for vertices they do not reach.
+    if not min_only:
+        dist_matrix.fill(np.inf)
 
     if directed:
         # for null transposed CSR

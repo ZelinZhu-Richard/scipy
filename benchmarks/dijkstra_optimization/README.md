@@ -53,6 +53,16 @@ large-source regression. The combined source passes 1,624 csgraph tests,
 [accepted policy](experiments/component-policy.md),
 [normalization evidence](experiments/index-normalization.md))
 
+The final source also defers the independent-row infinity fill until the
+component shortcuts have been excluded. Those shortcuts overwrite every
+element, so this removes one complete output write. The frozen combined
+source passes the full gate above and a separate Cython 3.2.0 compilation
+and csgraph runtime gate. Its complete 88-case upstream measurement is in
+progress; the displayed 8.731x result still refers to the earlier checkpoint.
+([Initialization proof and controls](experiments/output-initialization.md),
+[delivery validation](results/delivery-validation.json),
+[minimum Cython](results/delivery-cython32-validation.json))
+
 Read [REPORT.md](REPORT.md) for all 24 primary results, mathematical arguments,
 exact provenance, slower controls, and support/platform limitations. Earlier
 `release-*` files preserve stage 9 on Intel; `final-*` files preserve stage 5
@@ -195,6 +205,7 @@ not precise attribution of each stage's incremental contribution.
 | Robust | Earlier binary selection and native binary reuse, on AMD | 76 | 8.731x | [robust-all.json](results/robust-all.json) |
 | Active components | Shrinking scans and bounded unlimited-query dispatch | 54 focused cases | Full primary pending | [component-policy.md](experiments/component-policy.md) |
 | Source normalization | Full-loop integer reduction; scalar attempt rejected | 15 focused cases | Full primary pending | [index-normalization.md](experiments/index-normalization.md) |
+| Output initialization | Remove a complete write before component shortcuts | 16 focused cases | Full primary pending | [output-initialization.md](experiments/output-initialization.md) |
 
 The stage-5 validation record contains 1,495 passing csgraph tests, 58 skips
 for optional `pydata/sparse`, and 5,200 differential cases. Its timing and
