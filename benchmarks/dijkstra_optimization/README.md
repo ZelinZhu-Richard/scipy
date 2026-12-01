@@ -36,10 +36,16 @@ forced portable modes.
 [sanitizers](experiments/robust-sanitizers.json),
 [benchmark verification](results/robust-benchmark-verification.json))
 
-A separate completed 47-case dense-crossover study rejects a broad density
-threshold and motivates a narrower policy probe. That pending policy is not
-part of this checkpoint and supplies no replacement primary statistic.
-([Dense crossover](experiments/dense-crossover.md))
+The branch now also includes a separately validated active-component scan
+and a narrower dense policy: at most two adjacency elements per stored edge
+for unlimited calls, retaining the previous bound for finite limits. It
+passes 54 paired controls, 1,618 csgraph tests with 58 skips, and 6,000
+differential cases. The 8.731x aggregate above belongs to the preceding
+robust checkpoint; this next change still requires its complete matched run.
+The additional ASV coverage brings the next complete suite to 88 cases,
+including the unchanged 24 primary cases.
+([Dense crossover](experiments/dense-crossover.md),
+[accepted policy](experiments/component-policy.md))
 
 Read [REPORT.md](REPORT.md) for all 24 primary results, mathematical arguments,
 exact provenance, slower controls, and support/platform limitations. Earlier
@@ -71,7 +77,9 @@ the 10x target both per case and in aggregate. Report new workloads separately;
 their inclusion does not redefine the primary benchmark. The added suite grew
 from 39 to 46 cases by stage 5, then to 48 with the discovered wide-key
 adversary's single- and multiple-source cases. Four forest/control cases now
-bring the additional suite to 52. Earlier stage totals remain unchanged.
+bring the robust additional suite to 52. Ten component-policy controls and
+two source-normalization controls now bring it to 64. Earlier stage totals
+remain unchanged.
 
 Both implementations use the same machine, build settings, Cython version,
 input objects, public entry points, and return options. Timed calls include
@@ -134,7 +142,7 @@ before timing, then records completion separately from incremental checkpoints.
 
 The benchmark driver supports `--suite primary`, `--suite sparse`,
 `--case-regex`, and `--list`. The primary suite always contains 24 cases. The
-additional suite currently contains 52, making 76 in `--suite all`. Large
+additional suite currently contains 64, making 88 in `--suite all`. Large
 stress graphs need about 1 GB of available memory before extra headroom and
 can take several minutes. Regular ASV runs gate them with `SCIPY_XSLOW=1`;
 the paired driver enables that gate itself.
@@ -179,6 +187,7 @@ not precise attribution of each stage's incremental contribution.
 | 8 | Occupancy mask and explicit method-D dispatch | Focused small cases | Full primary not rerun | [streamlined-tiny.json](results/streamlined-tiny.json) |
 | 9 | Combined candidate with independent-row forest traversal | 76 | 8.337x | [release-all.json](results/release-all.json) |
 | Robust | Earlier binary selection and native binary reuse, on AMD | 76 | 8.731x | [robust-all.json](results/robust-all.json) |
+| Active components | Shrinking scans and bounded unlimited-query dispatch | 54 focused cases | Full primary pending | [component-policy.md](experiments/component-policy.md) |
 
 The stage-5 validation record contains 1,495 passing csgraph tests, 58 skips
 for optional `pydata/sparse`, and 5,200 differential cases. Its timing and
@@ -231,7 +240,8 @@ argument, work bound, and focused regression controls.
 | Matched robust differential checks | [robust-fuzz.json](results/robust-fuzz.json) |
 | Robust queue proof and focused controls | [robust.md](experiments/robust.md) |
 | Matched robust header sanitizers | [robust-sanitizers.json](experiments/robust-sanitizers.json) |
-| Separate pending dense-selection investigation | [dense-crossover.md](experiments/dense-crossover.md) |
+| Dense-selection crossover with adverse controls | [dense-crossover.md](experiments/dense-crossover.md) |
+| Accepted active-component policy and validation | [component-policy.md](experiments/component-policy.md) |
 | Historical stage-9 paired medians and raw samples | [release-all.json](results/release-all.json) |
 | Matched stage-9 test/build manifest | [release-validation.json](results/release-validation.json) |
 | Matched stage-9 exact-distance differential checks | [release-fuzz.json](results/release-fuzz.json) |

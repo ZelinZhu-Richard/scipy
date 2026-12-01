@@ -10,7 +10,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
+import subprocess
 import sys
 import sysconfig
 
@@ -34,6 +36,8 @@ def active_kernel(original):
                             'double[:, ::1] adjacency')
     kernel = kernel.replace('double[:] dist', 'double[::1] dist')
     kernel = kernel.replace('int[:] component', 'int[::1] component')
+    kernel = kernel.replace('i, j, row, step, u, v, source, count = 0',
+                            'i, j, row, u, v, source, count = 0')
     kernel = kernel.replace('double weight, best, candidate',
                             'double weight, best, candidate\n'
                             '        Py_ssize_t remaining, position, k')
@@ -44,7 +48,7 @@ def active_kernel(original):
     old_start = kernel.index('            # Ordinary Dijkstra with linear')
     old_end = kernel.index('            # Keep each path', old_start)
     new_loop = '''            # Settled vertices cannot improve under nonnegative addition.
-            # Removing them halves the scan domain and removes visited tests.
+            # Removing them shrinks the scan domain and removes visited tests.
             remaining = n_components
             while remaining:
                 best = INFINITY
@@ -124,6 +128,9 @@ def main():
     assert configuration['numpy'] == np.__version__
     assert configuration['support_scipy'] == scipy.__version__
     assert configuration['cython'] == Cython.__version__
+    compiler = subprocess.check_output(
+        [*shlex.split(os.environ['CXX']), '--version'], text=True).splitlines()[0]
+    assert configuration['compiler'] == compiler
     for key, expected in configuration['environment'].items():
         assert os.environ.get(key) == expected, key
     for key, expected in configuration['python_build_flags'].items():

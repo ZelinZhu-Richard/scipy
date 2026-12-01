@@ -995,7 +995,7 @@ def test_dijkstra_broad_binary64_keys_and_heap_reuse():
 def test_dijkstra_zero_quotient_multigraph(sparse_format, limit):
     # Four interleaved zero components have minimum members 0, 2, 3, and 4;
     # vertex 12 is isolated. Representatives cannot serve as compact labels.
-    # The 25 stored edges meet the C*C <= nnz scratch-space guard exactly.
+    # The 25 stored edges meet the finite-limit C*C <= nnz bound exactly.
     rows = np.array([0, 8, 5, 9, 3, 10, 7, 7,
                      8, 8, 2, 1, 5, 9, 9, 3, 5, 6, 11, 10,
                      0, 2, 3, 4, 12])
@@ -1286,3 +1286,31 @@ def test_dijkstra_narrow_frontier_heap_reuse():
     )
     assert_array_equal(distances, expected)
     assert_array_equal(predecessors, expected_predecessors)
+
+
+@pytest.mark.parametrize('limit', [np.inf, np.finfo(float).max, 1e16])
+def test_dijkstra_dense_component_boundary(limit):
+    expected = np.array([[0., 1e16, 1e16, 1e16],
+                         [1e16, 0., 1., 2.],
+                         [1e16, 1., 0., 1.],
+                         [1e16 + 2., 2., 1., 0.]])
+    expected = np.where(expected <= limit, expected, np.inf)
+    for extra_self_loop in (False, True):
+        # With four singleton components, E=7 misses the unlimited dense
+        # threshold. An inert NaN self-loop makes E=8, exactly C*C == 2*E.
+        # Neither graph meets the tighter C*C <= E bound for finite limits.
+        data = [1e16, 2e16, 1e16 + 8., 1., 1e16 + 4., 1.]
+        indices = [1, 3, 1, 2, 0, 3]
+        if extra_self_loop:
+            data.append(np.nan)
+            indices.append(2)
+        data.append(np.inf)
+        indices.append(3)
+        indptr = [0, 3, 5, 6 + extra_self_loop, 7 + extra_self_loop]
+        # Raw CSR preserves the asymmetric and duplicate alternatives.
+        graph = scipy.sparse.csr_array((data, indices, indptr), shape=(4, 4))
+        assert graph.nnz == 7 + extra_self_loop
+        actual = dijkstra(graph, directed=False, limit=limit)
+        # In particular, reversing the 1e16 + 1 + 1 path changes its rounded
+        # sum. At limit=1e16, only the reverse direction is beyond the cutoff.
+        assert_array_equal(actual, expected)

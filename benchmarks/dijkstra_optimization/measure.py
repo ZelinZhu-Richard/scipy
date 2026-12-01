@@ -32,7 +32,8 @@ PRIMARY = ('Dijkstra', 'DijkstraDensity')
 SPARSE = ('DijkstraSparse', 'DijkstraLimited', 'DijkstraDuplicateSources',
           'DijkstraRepeatedSources', 'DijkstraUnitFrontier',
           'DijkstraZeroWeightConnectivity', 'DijkstraWideKeys',
-          'DijkstraForests')
+          'DijkstraForests', 'DijkstraComponentPolicy',
+          'DijkstraIndexNormalization')
 
 
 def command_output(command):

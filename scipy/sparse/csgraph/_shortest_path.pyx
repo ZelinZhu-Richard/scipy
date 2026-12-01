@@ -702,9 +702,13 @@ def dijkstra(csgraph, directed=True, indices=None,
         if n_components == 1:
             dist_matrix.fill(0)
             return dist_matrix.reshape(return_shape)
-        if n_components * n_components <= csgraph.nnz:
-            # A dense quotient fits in O(nnz) scratch and removes parallel
-            # edges between zero-cost components before repeated searches.
+        # Active-vertex scans visit only unsettled components. Keep the
+        # tighter storage bound for finite limits, whose searches may be small.
+        dense_factor = 2 if limitf == INFINITY else 1
+        if n_components * n_components <= dense_factor * csgraph.nnz:
+            # The quotient uses at most 16*nnz bytes for adjacency, and never
+            # more than the already allocated distance output. Coalesce all
+            # parallel component edges before the repeated dense searches.
             _dijkstra_dense_components(
                 csr_data, csr_indices, csr_indptr, zero_representatives,
                 n_components, dist_matrix, limitf)
@@ -965,16 +969,17 @@ cdef tuple _dijkstra_zero_components(
 cdef void _dijkstra_dense_components(
         const double[:] weights, const int[:] indices, const int[:] indptr,
         const int[:] representatives, Py_ssize_t n_components,
-        double[:, :] dist_matrix, DTYPE_t limit):
+        double[:, ::1] dist_matrix, DTYPE_t limit):
     """Compute distance rows on the quotient by zero-cost components."""
     cdef:
         Py_ssize_t n = representatives.shape[0]
-        Py_ssize_t i, j, row, step, u, v, source, count = 0
+        Py_ssize_t i, j, row, u, v, source, count = 0
         double weight, best, candidate
-        int[:] component = np.empty(n, dtype=ITYPE)
-        double[:, :] adjacency = np.full((n_components, n_components), np.inf)
-        double[:] dist = np.empty(n_components, dtype=DTYPE)
-        unsigned char[:] visited = np.empty(n_components, dtype=np.uint8)
+        Py_ssize_t remaining, position, k
+        int[::1] component = np.empty(n, dtype=ITYPE)
+        double[:, ::1] adjacency = np.full((n_components, n_components), np.inf)
+        double[::1] dist = np.empty(n_components, dtype=DTYPE)
+        int[::1] active = np.empty(n_components, dtype=ITYPE)
 
     with nogil:
         # Representatives are minimum vertex indices. Their component IDs
@@ -1003,21 +1008,26 @@ cdef void _dijkstra_dense_components(
             source = component[row]
             for j in range(n_components):
                 dist[j] = INFINITY
-                visited[j] = 0
+                active[j] = j
             dist[source] = 0
-            # Ordinary Dijkstra with linear minimum selection. C*C <= nnz
-            # bounds both adjacency storage and each source's edge scans.
-            for step in range(n_components):
+            # Settled vertices cannot improve under nonnegative addition.
+            # Removing them shrinks the scan domain and removes visited tests.
+            remaining = n_components
+            while remaining:
                 best = INFINITY
-                u = -1
-                for j in range(n_components):
-                    if not visited[j] and dist[j] < best:
+                position = -1
+                for k in range(remaining):
+                    j = active[k]
+                    if dist[j] < best:
                         best = dist[j]
-                        u = j
-                if u == -1:
+                        position = k
+                if position == -1:
                     break
-                visited[u] = 1
-                for j in range(n_components):
+                u = active[position]
+                remaining -= 1
+                active[position] = active[remaining]
+                for k in range(remaining):
+                    j = active[k]
                     candidate = best + adjacency[u, j]
                     if candidate <= limit and candidate < dist[j]:
                         dist[j] = candidate

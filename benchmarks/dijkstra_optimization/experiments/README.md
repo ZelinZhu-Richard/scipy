@@ -115,6 +115,7 @@ wide-key and cycle regressions are reported explicitly.
 [dense-crossover.md](dense-crossover.md) records all 47 isolated dense-scan
 controls and the active-vertex correctness argument. Broad dense dispatch is
 rejected by larger positive, disconnected, and finite-limit controls. A
-narrower policy still requires separate validation and matched measurements
-against the current robust queue. These experiments do not replace the fixed
-24-case primary benchmark.
+narrower [active-component policy](component-policy.md) subsequently passed
+54 paired controls against the robust queue, 1,618 csgraph tests, and 6,000
+differential cases. A complete combined run is still pending. These
+experiments do not replace the fixed 24-case primary benchmark.

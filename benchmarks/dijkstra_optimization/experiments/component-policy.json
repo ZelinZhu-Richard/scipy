@@ -1,0 +1,2734 @@
+{
+  "started_utc": "2026-12-01T02:26:49.900366+00:00",
+  "driver_sha256": "752be6099618ad1dfef99cd49a13b2ad9e9b483c93dfaa3a3974c978ae01193e",
+  "case_generator_sha256": "fe5d249ff663c6842e66f231b56356b4ecfade4a91658e1e17c3280bf83e6eb9",
+  "build_metadata": {
+    "reference": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "092917a9b54dae22efdef9b0a751337871751aefd04c5b2ff39448e4ed1c2923",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+        "input_sha256": {
+          "_shortest_path.pyx": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+        },
+        "binary_sha256": "703ef445c7b36f691ba228593fa8475f3c54c656bc1241a1060801fed4f7acf1",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "policy": {
+      "module": "dijkstra_component_policy",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "reference_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "092917a9b54dae22efdef9b0a751337871751aefd04c5b2ff39448e4ed1c2923",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+          "input_sha256": {
+            "_shortest_path.pyx": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+          },
+          "binary_sha256": "703ef445c7b36f691ba228593fa8475f3c54c656bc1241a1060801fed4f7acf1",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+        }
+      },
+      "source_sha256": "092fb7577f86fcaf9a868382cbfa082279ead01c96867682a21c5bef9797e037",
+      "header_sha256": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+      "binary_sha256": "08dbaa068f2ef7107116a48a1923d26b7ea71a485e7e20b273e6c9bb61415872",
+      "driver_sha256": "dc9194c4c372343494a7b7fb01a01eb914181ab7c519f233485330bf6e8bbc02",
+      "generator_sha256": "406e5658ee9118ffa7a923668d3f9033f90a2765d9924eb6043c28fb180d5055",
+      "policy": {
+        "unlimited_dense_elements_per_edge": 2,
+        "finite_dense_elements_per_edge": 1,
+        "algorithm": "active unsettled component indices"
+      }
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "settings": {
+    "cpu": 2,
+    "repeats": 7,
+    "sample_seconds": 0.05,
+    "alternating_order": true,
+    "case_regex": null,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "measurements": [
+    {
+      "case": "primary_n10_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 10,
+      "input_array_sha256": {
+        "data": "f5ef37d71ca77e64915e504d163ec42b31055122d52e67948b778e26ab1887b3",
+        "indices": "679c93646ec53290d61254060a3a51f319f0d8257f54caa70bdc6b9e273a2d77",
+        "indptr": "07cfa439e66a5be05ac655873de93c6aea2d0f7c422ba5520ccc11b0953eb3c2"
+      },
+      "counts": {
+        "robust": 3000,
+        "policy": 2000
+      },
+      "samples": {
+        "robust": [
+          2.2646018333333335e-05,
+          2.4611589333333336e-05,
+          2.6349500333333336e-05,
+          2.7134676333333334e-05,
+          2.6215929333333337e-05,
+          2.4075618333333336e-05,
+          2.2527960666666665e-05
+        ],
+        "policy": [
+          2.465957e-05,
+          2.4442833e-05,
+          2.6250826500000002e-05,
+          2.4031714500000002e-05,
+          2.2501339e-05,
+          2.4653185000000002e-05,
+          2.3479918e-05
+        ]
+      },
+      "seconds": {
+        "robust": 2.4611589333333336e-05,
+        "policy": 2.4442833e-05
+      },
+      "speedup_over_robust": 1.006904123320457,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n10_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 30,
+      "input_array_sha256": {
+        "data": "1f960bf9720c39496fb957892ca98321bb4a4ce8f1e63602072c65f91f899d37",
+        "indices": "88f02cd7f161d3ac2f4c9294c6b99a2c91a3f61bdd6f7084553e14c366c27221",
+        "indptr": "6fe469f47acd32fe7cf6fe6549e51d3d6c110ab505af3bd52436817ce5bb558c"
+      },
+      "counts": {
+        "robust": 3000,
+        "policy": 3000
+      },
+      "samples": {
+        "robust": [
+          2.1743285666666668e-05,
+          3.4244292666666664e-05,
+          2.9530644000000005e-05,
+          2.2962525e-05,
+          2.2287741999999998e-05,
+          2.1896669666666668e-05,
+          2.2471759333333335e-05
+        ],
+        "policy": [
+          2.1319707333333334e-05,
+          2.4147009333333336e-05,
+          2.337722e-05,
+          2.3244626999999998e-05,
+          2.1220244333333334e-05,
+          2.2638223333333336e-05,
+          2.2511669333333335e-05
+        ]
+      },
+      "seconds": {
+        "robust": 2.2471759333333335e-05,
+        "policy": 2.2638223333333336e-05
+      },
+      "speedup_over_robust": 0.9926467727811973,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n10_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 50,
+      "input_array_sha256": {
+        "data": "31935e47abc7aa62756338ba81a4918ad7975b665c509d26fd84151f5e5a1272",
+        "indices": "2ad6f9b2a8751de77ae459b18669a03dadf97869012ef36a45f52ac864ad3a9d",
+        "indptr": "0b0f223f59df67d76a1f42c43d56bc6cea89b09fd129d24675c5eb95a009ba8d"
+      },
+      "counts": {
+        "robust": 3000,
+        "policy": 3000
+      },
+      "samples": {
+        "robust": [
+          2.3253617e-05,
+          2.4456736e-05,
+          2.277999366666667e-05,
+          2.3237963333333332e-05,
+          2.1812860333333336e-05,
+          2.2410897333333338e-05,
+          2.259911466666667e-05
+        ],
+        "policy": [
+          1.7726605e-05,
+          1.7741627333333333e-05,
+          1.7683523333333334e-05,
+          1.747860466666667e-05,
+          1.774378766666667e-05,
+          1.8047398333333334e-05,
+          1.7148397333333335e-05
+        ]
+      },
+      "seconds": {
+        "robust": 2.277999366666667e-05,
+        "policy": 1.7726605e-05
+      },
+      "speedup_over_robust": 1.2850736882029394,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n10_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 10,
+      "stored_edges": 90,
+      "input_array_sha256": {
+        "data": "46c8ac7dfef801eee84454e5738b162e7e3a6f61a3e36661cef652e146ceebbc",
+        "indices": "4cbb1aaf5f78789c65dd2f395829e18049ef872a04f00230416c894e71f6b124",
+        "indptr": "3e7b3773b2d67ea3ec9b180cfd6d3a756721ab1c926df263f2f048e16343f527"
+      },
+      "counts": {
+        "robust": 4000,
+        "policy": 3000
+      },
+      "samples": {
+        "robust": [
+          2.6454723750000003e-05,
+          2.58401895e-05,
+          2.7229416000000004e-05,
+          2.5562004250000004e-05,
+          2.524770825e-05,
+          2.61713095e-05,
+          2.50758945e-05
+        ],
+        "policy": [
+          1.7415433e-05,
+          1.8570162333333333e-05,
+          1.8581556333333335e-05,
+          1.7675588333333334e-05,
+          1.7599253e-05,
+          1.769632266666667e-05,
+          1.8126851e-05
+        ]
+      },
+      "seconds": {
+        "robust": 2.58401895e-05,
+        "policy": 1.769632266666667e-05
+      },
+      "speedup_over_robust": 1.4602010817011926,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n100_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 1000,
+      "input_array_sha256": {
+        "data": "f2a2a9d34619bb867b83ad4ce173a6171af065110379776536ba3aa6343e31f3",
+        "indices": "963067e0656d3d8887e4aa5843778be8b8998c2af37f6ba35aab61be70c38524",
+        "indptr": "19e20173b4b8bad87ff69f1caf0ea7688e918f7ada7ced27e9f63777b381dd93"
+      },
+      "counts": {
+        "robust": 40,
+        "policy": 40
+      },
+      "samples": {
+        "robust": [
+          0.00137127735,
+          0.0013169175250000002,
+          0.0013779382,
+          0.0014831589500000002,
+          0.0015210164500000002,
+          0.00171395235,
+          0.0014201582750000001
+        ],
+        "policy": [
+          0.0013706409500000001,
+          0.001337570375,
+          0.0014728259,
+          0.0014445816,
+          0.0014737608,
+          0.00137329145,
+          0.00137830125
+        ]
+      },
+      "seconds": {
+        "robust": 0.0014201582750000001,
+        "policy": 0.00137830125
+      },
+      "speedup_over_robust": 1.0303685605741126,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n100_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 3000,
+      "input_array_sha256": {
+        "data": "c9f4467a2bb3ce0a9bcfdaa09259ad6c54b938abdc924b1a887faab466bc55df",
+        "indices": "3f953515c34c6e1fd7ed1cf24f5913cca19a4aea181306b260d38eda2e709b89",
+        "indptr": "ce0ef105610686f60a594f68b9270925c3a111df436b433181fd2d9df1dcc442"
+      },
+      "counts": {
+        "robust": 30,
+        "policy": 100
+      },
+      "samples": {
+        "robust": [
+          0.0017943453,
+          0.002317752766666667,
+          0.0021502867666666667,
+          0.0018207410333333333,
+          0.0017651192666666667,
+          0.0017521450666666666,
+          0.0017798428
+        ],
+        "policy": [
+          0.0004979466000000001,
+          0.00049950555,
+          0.00047356347,
+          0.00048233868000000006,
+          0.0005023981000000001,
+          0.0004957518800000001,
+          0.00048626590000000003
+        ]
+      },
+      "seconds": {
+        "robust": 0.0017943453,
+        "policy": 0.0004957518800000001
+      },
+      "speedup_over_robust": 3.6194422500223293,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n100_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 5000,
+      "input_array_sha256": {
+        "data": "4dfbcec6305368f19657129ea8ccda357b4b2e74abe03457649e085f789df295",
+        "indices": "d63042b3201093ee096eed5bf68b83ac5460c3e2d172dbffb79f65d270f67a4a",
+        "indptr": "f6172ecde98829a9c2bbb691e86135425c96c1329ba80aa56ea26851aebf17fb"
+      },
+      "counts": {
+        "robust": 200,
+        "policy": 200
+      },
+      "samples": {
+        "robust": [
+          0.000470169605,
+          0.0005623675900000001,
+          0.00049712571,
+          0.00048227834000000004,
+          0.00050742202,
+          0.00048270869500000003,
+          0.00045596700500000003
+        ],
+        "policy": [
+          0.000280585915,
+          0.00027594012,
+          0.00028666662500000003,
+          0.00029297208,
+          0.00027467992500000005,
+          0.00028263996,
+          0.000242687725
+        ]
+      },
+      "seconds": {
+        "robust": 0.00048270869500000003,
+        "policy": 0.000280585915
+      },
+      "speedup_over_robust": 1.720359680207041,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n100_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 100,
+      "stored_edges": 9000,
+      "input_array_sha256": {
+        "data": "8b5408837b53897a48a732ae1267e50bd6bd1bbfc577d27aef8793ab386f3b18",
+        "indices": "87925372956cf4815c8febf59b9ae89c9f8f44300bf1d2f326239424a277277b",
+        "indptr": "1e05971354a02b3332e27b4ed4bc9f3be1854459c1999d1245e2f1445cd3de87"
+      },
+      "counts": {
+        "robust": 2000,
+        "policy": 2000
+      },
+      "samples": {
+        "robust": [
+          4.6084082000000006e-05,
+          4.6978534000000004e-05,
+          4.8448128e-05,
+          4.77509975e-05,
+          4.77588e-05,
+          4.9097826500000005e-05,
+          4.807245700000001e-05
+        ],
+        "policy": [
+          4.3274680500000004e-05,
+          4.5592041e-05,
+          4.3285046e-05,
+          4.45402615e-05,
+          4.3649940500000004e-05,
+          4.5396386500000004e-05,
+          4.1671835500000004e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.77588e-05,
+        "policy": 4.3649940500000004e-05
+      },
+      "speedup_over_robust": 1.0941320756210422,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n1000_d0.1",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 100000,
+      "input_array_sha256": {
+        "data": "5e793d082ca857d6465233d2f9fecae51808cf54f725a7b4082b5d56fb8d0529",
+        "indices": "f128848dce6d4e8e18bc3fee020ee459a03949f64defb76284b10696a979402d",
+        "indptr": "570738f97592055779e4d8dfe9256fb84057e1a600d53702b32b1417a762099f"
+      },
+      "counts": {
+        "robust": 5,
+        "policy": 16
+      },
+      "samples": {
+        "robust": [
+          0.0098562626,
+          0.0095827164,
+          0.0098043526,
+          0.0102344342,
+          0.010182512000000001,
+          0.010246113800000001,
+          0.010335498600000001
+        ],
+        "policy": [
+          0.0062976236875,
+          0.0059157910625,
+          0.005929358312500001,
+          0.0060766133125000005,
+          0.006068067875,
+          0.0062799614375,
+          0.0062180970000000006
+        ]
+      },
+      "seconds": {
+        "robust": 0.010182512000000001,
+        "policy": 0.0060766133125000005
+      },
+      "speedup_over_robust": 1.6756886568796294,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n1000_d0.3",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 300000,
+      "input_array_sha256": {
+        "data": "4126c0f5ec622f537a881c7f8e7d7858642e2cd8c5b9b82092c47e87ff9b9ad5",
+        "indices": "92cdbd76e437c57f9994cd0ac2fd50c8286f7bdd9ae9a546d7890b2dbbb9aac9",
+        "indptr": "31edc9537ae8b38cf47d66bb7af1a55f3867d80436134e598ebf1ff3c121c795"
+      },
+      "counts": {
+        "robust": 50,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0013138390800000001,
+          0.0015539371400000001,
+          0.00128762138,
+          0.001318027,
+          0.0013525343600000002,
+          0.0013041112200000001,
+          0.00122380588
+        ],
+        "policy": [
+          0.00108083972,
+          0.00109103384,
+          0.00102561672,
+          0.00102633662,
+          0.00109089166,
+          0.00134009142,
+          0.0009060999
+        ]
+      },
+      "seconds": {
+        "robust": 0.0013138390800000001,
+        "policy": 0.00108083972
+      },
+      "speedup_over_robust": 1.2155725365089285,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n1000_d0.5",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 500000,
+      "input_array_sha256": {
+        "data": "8987fd3ad489a96be514460c11d3417f0a68403dcaab5d7038f9e46d538ee559",
+        "indices": "b2e61b52617252a29f93f65bbd58dedb8686d991ec1b45dc5a7b1a6297228390",
+        "indptr": "02ff0076b15ddffa2356e26ad13a0ecdc66af2d3ba3d82eeabb0a1f73f737e75"
+      },
+      "counts": {
+        "robust": 120,
+        "policy": 120
+      },
+      "samples": {
+        "robust": [
+          0.0007696667916666667,
+          0.0008008012,
+          0.0007976892500000001,
+          0.0008037671583333334,
+          0.0007995506416666667,
+          0.0009489546083333334,
+          0.0008086481833333334
+        ],
+        "policy": [
+          0.0008920850666666667,
+          0.0008242369083333334,
+          0.0007781212000000001,
+          0.0008625003833333335,
+          0.0008427614000000001,
+          0.0008209868500000001,
+          0.0007589352083333334
+        ]
+      },
+      "seconds": {
+        "robust": 0.0008008012,
+        "policy": 0.0008242369083333334
+      },
+      "speedup_over_robust": 0.9715667812295351,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "primary_n1000_d0.9",
+      "suite": "existing_primary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1000,
+      "stored_edges": 900000,
+      "input_array_sha256": {
+        "data": "1f3af38574149f0b6807b7cb47dd7cf5c707ccb7103f33df4689a535beb7e95c",
+        "indices": "0a6899b810fe3180b8a477d36adf06f17532a300e1d735548b210e265ffe6393",
+        "indptr": "3068cfb5cf9f92b884ca197340d9cbd884ca646b141a9760b96074d6e47fde6f"
+      },
+      "counts": {
+        "robust": 40,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0016291127000000003,
+          0.0016870227,
+          0.0013162452000000002,
+          0.001340665975,
+          0.0013169885750000001,
+          0.00124001785,
+          0.001308108175
+        ],
+        "policy": [
+          0.0012689837,
+          0.00125062466,
+          0.00120374764,
+          0.0012808898400000002,
+          0.00126349764,
+          0.0011994439600000002,
+          0.00129206246
+        ]
+      },
+      "seconds": {
+        "robust": 0.0013169885750000001,
+        "policy": 0.00126349764
+      },
+      "speedup_over_robust": 1.0423356034127615,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n96_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 288,
+      "input_array_sha256": {
+        "data": "6b5b1a5e8962a90eddbed55ac4a4938c2bc563b5623a9d1c6ad2b415eec669ce",
+        "indices": "887dd28d1975a28496fa471cc14dad33a7114fdfddf049888a63915112b87023",
+        "indptr": "b05fde86e94f736c10f24a342f8bd3e942b73dbe13780797fac0f3c5fb2f2e85"
+      },
+      "counts": {
+        "robust": 70,
+        "policy": 70
+      },
+      "samples": {
+        "robust": [
+          0.0008662535714285714,
+          0.0009138951857142857,
+          0.0008503227857142858,
+          0.0009134821285714286,
+          0.000856177242857143,
+          0.0008708044285714287,
+          0.0008460487000000001
+        ],
+        "policy": [
+          0.0008994541571428572,
+          0.0008610528142857143,
+          0.0008766825714285715,
+          0.0008817773857142857,
+          0.0008370674571428571,
+          0.0008650296000000001,
+          0.0008673523714285714
+        ]
+      },
+      "seconds": {
+        "robust": 0.0008662535714285714,
+        "policy": 0.0008673523714285714
+      },
+      "speedup_over_robust": 0.9987331561702077,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n96_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 358,
+      "input_array_sha256": {
+        "data": "8fe840907998ba22cde24f4d9d9ebd2df56c95e415bf5a9fcbc7104862b9be7c",
+        "indices": "3f0dc61a66bc9b54cfa0d54b03b643d2073fb2a973426c79a24f2dc068e3ece9",
+        "indptr": "92203f05ad42f6018570ea3f569c3245b54809646b456208d971613cdc97053b"
+      },
+      "counts": {
+        "robust": 600,
+        "policy": 2000
+      },
+      "samples": {
+        "robust": [
+          0.00017202833,
+          0.00016120192166666668,
+          0.00015869160833333336,
+          0.00016105616833333333,
+          0.00016099779666666668,
+          0.00017186859000000002,
+          0.00016191476333333335
+        ],
+        "policy": [
+          4.73778465e-05,
+          4.3006547000000004e-05,
+          4.19069455e-05,
+          4.27429745e-05,
+          4.2650015e-05,
+          5.71458855e-05,
+          4.3848715e-05
+        ]
+      },
+      "seconds": {
+        "robust": 0.00016120192166666668,
+        "policy": 4.3006547000000004e-05
+      },
+      "speedup_over_robust": 3.748311197052548,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n96_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 576,
+      "input_array_sha256": {
+        "data": "31fda4598e0e059ff4b181358fe7387dd152be7c0e09ee6b6ba881661937bfac",
+        "indices": "ee51c4ba5abfb7e3d85d20041a9d64c99c2e52843dda0a86d1b45f30a1bd1054",
+        "indptr": "861f396cb25d0508e5f50bcd0fefc6378c09afbc416dc26565477911f8f0df72"
+      },
+      "counts": {
+        "robust": 50,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0010909543200000001,
+          0.0011081035600000002,
+          0.00111444112,
+          0.00107816066,
+          0.0010619336,
+          0.0011134604400000001,
+          0.00107013798
+        ],
+        "policy": [
+          0.00112987496,
+          0.00107856708,
+          0.00112668996,
+          0.0010375835400000001,
+          0.0011343643200000001,
+          0.00112331748,
+          0.0010736068
+        ]
+      },
+      "seconds": {
+        "robust": 0.0010909543200000001,
+        "policy": 0.00112331748
+      },
+      "speedup_over_robust": 0.9711896586884771,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n96_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 641,
+      "input_array_sha256": {
+        "data": "ce9fc083fc998143e9078e93cb8c886c0873b44588fcce71cc6de8e58a58d5af",
+        "indices": "e61fdd84284a7f6c1955a267c46b5de82fefa0db967afb83e2b1682839c7cb25",
+        "indptr": "cf25b0295ff11129006e6d3efce19a64e25a95ecba6463e7cd9c67dcf5744ffc"
+      },
+      "counts": {
+        "robust": 1000,
+        "policy": 2000
+      },
+      "samples": {
+        "robust": [
+          4.8520437e-05,
+          4.572065e-05,
+          4.5096700000000005e-05,
+          4.8241437e-05,
+          5.9251583e-05,
+          4.7188021e-05,
+          4.9435035e-05
+        ],
+        "policy": [
+          4.4926654500000004e-05,
+          4.3440164500000004e-05,
+          4.421653e-05,
+          4.468549600000001e-05,
+          4.56134185e-05,
+          4.42892135e-05,
+          4.49090975e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.8241437e-05,
+        "policy": 4.468549600000001e-05
+      },
+      "speedup_over_robust": 1.0795770735094894,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n96_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 1152,
+      "input_array_sha256": {
+        "data": "38e825386e8aed1e2bc3e523f47ff3a4fdcd03739ee7c3fbf03a9240804d5adc",
+        "indices": "3228619fb9bc9ad7531c3921a0b17c0f1760b9c0d42cd27f9c1857b240f6dc08",
+        "indptr": "6eefae9e6ae16cbd9f9e1ffd0c0123bf968720ca4ba7637f7cfb69667b656d72"
+      },
+      "counts": {
+        "robust": 40,
+        "policy": 40
+      },
+      "samples": {
+        "robust": [
+          0.0014131757000000003,
+          0.00140399225,
+          0.0013178178,
+          0.0013531275000000001,
+          0.0013388843000000001,
+          0.0014144100750000002,
+          0.0013601698500000001
+        ],
+        "policy": [
+          0.0014372885,
+          0.0013911680500000002,
+          0.00137851975,
+          0.001360114775,
+          0.001390656775,
+          0.0013651801500000002,
+          0.0013749866500000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.0013601698500000001,
+        "policy": 0.00137851975
+      },
+      "speedup_over_robust": 0.9866886927082474,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n96_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 1219,
+      "input_array_sha256": {
+        "data": "bfbbb2af75ad72b547d25d95fe6187992db4b1a3849c7f3a1e7a5a4d6cc4e347",
+        "indices": "ae3eff28e8fb48a83706112f8a4f8525bc83a60359ec082afeaaedeea4e8e15b",
+        "indptr": "c6f66c7c03264a68a593465664dfc97431c082c95345cce02a73622bc312a774"
+      },
+      "counts": {
+        "robust": 2000,
+        "policy": 2000
+      },
+      "samples": {
+        "robust": [
+          4.7348207e-05,
+          4.795795000000001e-05,
+          5.8241660500000004e-05,
+          5.1010208000000004e-05,
+          5.04260725e-05,
+          4.7197589500000005e-05,
+          4.7460140000000006e-05
+        ],
+        "policy": [
+          4.4373275e-05,
+          4.498688e-05,
+          4.899787100000001e-05,
+          4.577616850000001e-05,
+          4.6472194e-05,
+          4.3042300500000004e-05,
+          4.5556027e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.795795000000001e-05,
+        "policy": 4.5556027e-05
+      },
+      "speedup_over_robust": 1.0527245933891471,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n96_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 2304,
+      "input_array_sha256": {
+        "data": "c34d40f5f61250df5533ce4cdac2f990dab5f4f3d14638afb989c4b25f9cce7c",
+        "indices": "f8f7ed05f820ec7b18569140c5d898a06fb46db728ee3562f6d6a88b06b64402",
+        "indptr": "56ab67b41ee58c983bc286022064c16035b60cca921369ddb3368cd3282e0964"
+      },
+      "counts": {
+        "robust": 30,
+        "policy": 30
+      },
+      "samples": {
+        "robust": [
+          0.0018015176666666666,
+          0.0017753302000000002,
+          0.0018364536333333333,
+          0.0018378670666666667,
+          0.0018204031333333335,
+          0.0018448626,
+          0.0017942116666666667
+        ],
+        "policy": [
+          0.0018762736000000001,
+          0.0018132219666666667,
+          0.0018440323333333334,
+          0.0019322309000000001,
+          0.0019180435,
+          0.00182123,
+          0.0019869807
+        ]
+      },
+      "seconds": {
+        "robust": 0.0018204031333333335,
+        "policy": 0.0018762736000000001
+      },
+      "speedup_over_robust": 0.9702226441459995,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n96_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 2363,
+      "input_array_sha256": {
+        "data": "f154e5f1af36133924cbf42983575436fed9cf32ab299d106cada2cecefc513e",
+        "indices": "97bc6f55e86d65bd368c35419ce643545736c355007f8b4a8d2f40c564e5b14c",
+        "indptr": "9c6e0016951702b19cc05a3a7c31c8c685b5fe5691a9b201bdc9120bb961d114"
+      },
+      "counts": {
+        "robust": 1000,
+        "policy": 1800
+      },
+      "samples": {
+        "robust": [
+          5.2325629000000005e-05,
+          5.507498e-05,
+          5.2839764000000003e-05,
+          5.5772962000000006e-05,
+          5.2843179000000005e-05,
+          5.3369682e-05,
+          5.2368633e-05
+        ],
+        "policy": [
+          4.8654589444444445e-05,
+          4.8964740000000005e-05,
+          4.921609055555556e-05,
+          4.9953507222222226e-05,
+          5.005531555555556e-05,
+          4.9596375e-05,
+          4.952952944444444e-05
+        ]
+      },
+      "seconds": {
+        "robust": 5.2843179000000005e-05,
+        "policy": 4.952952944444444e-05
+      },
+      "speedup_over_robust": 1.066902504278228,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n96_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 4608,
+      "input_array_sha256": {
+        "data": "efcb29f29e565b613cbb4ebd88b76e56ce375ffe116b313ae31f6a3a399415eb",
+        "indices": "6a711b0e83a22f7622accaf7832e78f1d97af61d1cd50cd469f6ece6ebc8895f",
+        "indptr": "d787befeb606091a1531aba06ed10c6a812ab066c89c99639d7a0be2f99c4a21"
+      },
+      "counts": {
+        "robust": 20,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0026644991000000003,
+          0.00249997125,
+          0.0025379525,
+          0.0025456655500000003,
+          0.0025524418,
+          0.00244192685,
+          0.0024348561500000003
+        ],
+        "policy": [
+          0.00114944884,
+          0.00109065648,
+          0.0011513513,
+          0.0011358926,
+          0.00113359956,
+          0.00111159982,
+          0.0011206731
+        ]
+      },
+      "seconds": {
+        "robust": 0.0025379525,
+        "policy": 0.00113359956
+      },
+      "speedup_over_robust": 2.238843935331097,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n96_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 96,
+      "stored_edges": 4645,
+      "input_array_sha256": {
+        "data": "3016524e90a5a211e5fee0132d7b2c005c4da0f01b6d63ba87b3812fe490349e",
+        "indices": "025029b846768ad00c15377893fa4da888768480a36604d9a037d7c86d911602",
+        "indptr": "745fbc58ce037444257f6a988fc944315eedb2c5e7b7bab9ccaac10720e2c0dc"
+      },
+      "counts": {
+        "robust": 900,
+        "policy": 1000
+      },
+      "samples": {
+        "robust": [
+          5.742702555555556e-05,
+          6.016005444444445e-05,
+          5.85589188888889e-05,
+          6.0761226666666674e-05,
+          5.5077620000000004e-05,
+          5.8496113333333336e-05,
+          5.923551555555556e-05
+        ],
+        "policy": [
+          5.2667084000000006e-05,
+          5.2859974e-05,
+          5.4241725e-05,
+          5.2183465000000004e-05,
+          5.2766994e-05,
+          5.1600797e-05,
+          5.1360305000000004e-05
+        ]
+      },
+      "seconds": {
+        "robust": 5.85589188888889e-05,
+        "policy": 5.2667084000000006e-05
+      },
+      "speedup_over_robust": 1.111869396241662,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n384_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 4608,
+      "input_array_sha256": {
+        "data": "f844893cd8dacde84744ebb076d2d790aa4f9f8016cbc642529be536c63f46b5",
+        "indices": "52c59aae7bedde8b16c9b2ff1fd2000ff85ad80eb77b8da626487db2b76d5d69",
+        "indptr": "df2491e2413d198739ccfaf9cbab864404f94c04f7e983a7ce8523e671dd73c6"
+      },
+      "counts": {
+        "robust": 3,
+        "policy": 3
+      },
+      "samples": {
+        "robust": [
+          0.022394883666666667,
+          0.023472724,
+          0.023436920333333333,
+          0.023353367666666666,
+          0.023649677333333338,
+          0.023792145333333334,
+          0.02344231166666667
+        ],
+        "policy": [
+          0.023773854333333334,
+          0.023250335666666667,
+          0.023488975,
+          0.023300932,
+          0.02354492966666667,
+          0.024245688,
+          0.02320236
+        ]
+      },
+      "seconds": {
+        "robust": 0.02344231166666667,
+        "policy": 0.023488975
+      },
+      "speedup_over_robust": 0.9980133942271501,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n384_d0.03125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 4886,
+      "input_array_sha256": {
+        "data": "63ee712d88fba60c5e44648677caf8459f45b8c264ebab3c83991f8bf0a6f200",
+        "indices": "e6c131d273a1e38fd37d4a7c50407bfabc6dda70345bc2cf9b65c40caeb5c656",
+        "indptr": "940a51aef3f23866e77909a278c30e7f7da75e73c1a87c8146563d12564b78cc"
+      },
+      "counts": {
+        "robust": 8,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.006628130375,
+          0.006711974125000001,
+          0.006902168125,
+          0.006639262125000001,
+          0.006848839000000001,
+          0.007029472375000001,
+          0.006957368875000001
+        ],
+        "policy": [
+          0.0011663747200000001,
+          0.001168158,
+          0.0011751950200000001,
+          0.00119554508,
+          0.0011803001,
+          0.00125954388,
+          0.00118750214
+        ]
+      },
+      "seconds": {
+        "robust": 0.006848839000000001,
+        "policy": 0.0011803001
+      },
+      "speedup_over_robust": 5.802625112037185,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n384_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "input_array_sha256": {
+        "data": "9097d15bd8352991389b19b52637377dba669fa5133f47974bcf2d4739890895",
+        "indices": "c504a18ac0da6a4c920dd0c186700aec816e8cb0d906f4a802a3cc7097857d69",
+        "indptr": "90ceefbcd8cd2557ca94115aa54af93b6871a4d33caa4d51be51fd4e29f0e3b3"
+      },
+      "counts": {
+        "robust": 2,
+        "policy": 2
+      },
+      "samples": {
+        "robust": [
+          0.0307529435,
+          0.0316455135,
+          0.030743274,
+          0.029998748000000002,
+          0.032532489500000004,
+          0.030262245500000003,
+          0.030857336000000003
+        ],
+        "policy": [
+          0.030243802,
+          0.030801662,
+          0.0309580885,
+          0.0313313405,
+          0.032252443,
+          0.030769935,
+          0.031686916
+        ]
+      },
+      "seconds": {
+        "robust": 0.0307529435,
+        "policy": 0.0309580885
+      },
+      "speedup_over_robust": 0.9933734603801523,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n384_d0.0625",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9484,
+      "input_array_sha256": {
+        "data": "1ba1ff632a84dc8a05d1279f2469c4130ac155e8601c42b6ace2daafaa658540",
+        "indices": "ac4f0a48ea43d973b860aaa3957de4aa8c6b3f5c5ceec22aa8696832b511cfe5",
+        "indptr": "ca67e9d10de55ae4d59fdb5337e2e944d207ad2f41877060e7571197a290d51d"
+      },
+      "counts": {
+        "robust": 30,
+        "policy": 40
+      },
+      "samples": {
+        "robust": [
+          0.002729191366666667,
+          0.0023564219000000003,
+          0.0023973769,
+          0.0022719659666666668,
+          0.0023075015333333332,
+          0.0026062432,
+          0.0023072014
+        ],
+        "policy": [
+          0.00122639035,
+          0.0012731470250000002,
+          0.0012044868750000002,
+          0.001078998575,
+          0.001265206575,
+          0.001253030475,
+          0.00134269005
+        ]
+      },
+      "seconds": {
+        "robust": 0.0023564219000000003,
+        "policy": 0.001253030475
+      },
+      "speedup_over_robust": 1.8805782836207556,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.0625_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "input_array_sha256": {
+        "data": "9097d15bd8352991389b19b52637377dba669fa5133f47974bcf2d4739890895",
+        "indices": "c504a18ac0da6a4c920dd0c186700aec816e8cb0d906f4a802a3cc7097857d69",
+        "indptr": "90ceefbcd8cd2557ca94115aa54af93b6871a4d33caa4d51be51fd4e29f0e3b3"
+      },
+      "counts": {
+        "robust": 500,
+        "policy": 500
+      },
+      "samples": {
+        "robust": [
+          0.000111295268,
+          0.00013546619800000002,
+          0.000134457858,
+          0.00011090235800000001,
+          0.00012548668400000002,
+          0.000107887954,
+          0.00014642789
+        ],
+        "policy": [
+          0.00011438123600000001,
+          0.00011457621000000001,
+          0.00011242354800000001,
+          0.00010205897400000002,
+          0.000114435398,
+          0.0001092198,
+          0.000122158252
+        ]
+      },
+      "seconds": {
+        "robust": 0.00012548668400000002,
+        "policy": 0.00011438123600000001
+      },
+      "speedup_over_robust": 1.0970915194516695,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.0625_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "input_array_sha256": {
+        "data": "9097d15bd8352991389b19b52637377dba669fa5133f47974bcf2d4739890895",
+        "indices": "c504a18ac0da6a4c920dd0c186700aec816e8cb0d906f4a802a3cc7097857d69",
+        "indptr": "90ceefbcd8cd2557ca94115aa54af93b6871a4d33caa4d51be51fd4e29f0e3b3"
+      },
+      "counts": {
+        "robust": 120,
+        "policy": 80
+      },
+      "samples": {
+        "robust": [
+          0.0006352645916666667,
+          0.0006825223583333334,
+          0.0006660360250000001,
+          0.0006923313,
+          0.0006460723583333333,
+          0.0006505070500000001,
+          0.000641928875
+        ],
+        "policy": [
+          0.000595086775,
+          0.0006543313875,
+          0.0006065297625000001,
+          0.0006775188125,
+          0.0006386932,
+          0.0007128270000000001,
+          0.0007077499250000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.0006505070500000001,
+        "policy": 0.0006543313875
+      },
+      "speedup_over_robust": 0.9941553506784817,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n384_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "input_array_sha256": {
+        "data": "6bbe9d88f2cb3ba6fb21d146167133cb8ec6004d54c76c9a07c2fd64a13a6b10",
+        "indices": "c7272e6dc0094c30254ed717e3f4151762618e98b202cfb0d07a31dc3eef568d",
+        "indptr": "93a758de6f10bffacb47e4d3b28f208ab349e05d9b13a2d265bb15724399aadf"
+      },
+      "counts": {
+        "robust": 2,
+        "policy": 2
+      },
+      "samples": {
+        "robust": [
+          0.054361782000000004,
+          0.0459410975,
+          0.0428545535,
+          0.044510698,
+          0.044427888000000006,
+          0.042694787500000005,
+          0.0459105915
+        ],
+        "policy": [
+          0.043930038500000004,
+          0.043372278,
+          0.042816351,
+          0.042450364000000004,
+          0.0452665165,
+          0.0448556775,
+          0.042970162500000006
+        ]
+      },
+      "seconds": {
+        "robust": 0.044510698,
+        "policy": 0.043372278
+      },
+      "speedup_over_robust": 1.0262476414081825,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n384_d0.125",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18687,
+      "input_array_sha256": {
+        "data": "3df32031e23f2920ce9c2f5cb4310526cb731915d65b61034011e2047e1c01a1",
+        "indices": "032940b2df5101ac4276d35c280365c3f83b2dd6eac14c4af27488621efca74e",
+        "indptr": "bc0cf4a5b25c93458a63ad2ef8f8c06d071925c9cd18efe817d3757c6836f9a8"
+      },
+      "counts": {
+        "robust": 40,
+        "policy": 80
+      },
+      "samples": {
+        "robust": [
+          0.002446053575,
+          0.002266187875,
+          0.002665657625,
+          0.002373969,
+          0.002317356975,
+          0.0021840381500000004,
+          0.0025810171250000005
+        ],
+        "policy": [
+          0.0011517470875000001,
+          0.001116843725,
+          0.001170057375,
+          0.0013684631000000001,
+          0.0011408940625000001,
+          0.0010855199125,
+          0.001221119275
+        ]
+      },
+      "seconds": {
+        "robust": 0.002373969,
+        "policy": 0.0011517470875000001
+      },
+      "speedup_over_robust": 2.0611894970387756,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.125_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "input_array_sha256": {
+        "data": "6bbe9d88f2cb3ba6fb21d146167133cb8ec6004d54c76c9a07c2fd64a13a6b10",
+        "indices": "c7272e6dc0094c30254ed717e3f4151762618e98b202cfb0d07a31dc3eef568d",
+        "indptr": "93a758de6f10bffacb47e4d3b28f208ab349e05d9b13a2d265bb15724399aadf"
+      },
+      "counts": {
+        "robust": 400,
+        "policy": 600
+      },
+      "samples": {
+        "robust": [
+          0.00016563700250000002,
+          0.00015572875250000003,
+          0.0001625105675,
+          0.0001561769775,
+          0.00016818351500000003,
+          0.0001649655425,
+          0.0001690418075
+        ],
+        "policy": [
+          0.00015587207666666668,
+          0.00014986769833333333,
+          0.0001563567066666667,
+          0.00015325118,
+          0.00016364211666666667,
+          0.00023209082333333335,
+          0.00015302217
+        ]
+      },
+      "seconds": {
+        "robust": 0.0001649655425,
+        "policy": 0.00015587207666666668
+      },
+      "speedup_over_robust": 1.05833928711157,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.125_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "input_array_sha256": {
+        "data": "6bbe9d88f2cb3ba6fb21d146167133cb8ec6004d54c76c9a07c2fd64a13a6b10",
+        "indices": "c7272e6dc0094c30254ed717e3f4151762618e98b202cfb0d07a31dc3eef568d",
+        "indptr": "93a758de6f10bffacb47e4d3b28f208ab349e05d9b13a2d265bb15724399aadf"
+      },
+      "counts": {
+        "robust": 60,
+        "policy": 40
+      },
+      "samples": {
+        "robust": [
+          0.0015893712833333336,
+          0.0016238540666666666,
+          0.0016452619833333335,
+          0.0016758759333333334,
+          0.0016608032166666668,
+          0.001688067116666667,
+          0.0016458874166666666
+        ],
+        "policy": [
+          0.001459175,
+          0.00187515535,
+          0.0017849582500000002,
+          0.00163425575,
+          0.00160359305,
+          0.00156094255,
+          0.0015569778250000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.0016458874166666666,
+        "policy": 0.00160359305
+      },
+      "speedup_over_robust": 1.026374750543267,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n384_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "input_array_sha256": {
+        "data": "d5b6ef12e31d2d6a46e29ad536b65fd7ab9cb017774a54e47f5474f4f5316a4c",
+        "indices": "4f83ee5688e9a274833c45e35d079238a059be972b97f192863ac4e89ae1fb41",
+        "indptr": "ab43bfc7834442e6ca136df798f9d9887bd838199e463060d94210f5ea028638"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.071302476,
+          0.065521808,
+          0.06427250600000001,
+          0.066805031,
+          0.065376208,
+          0.069095301,
+          0.065090087
+        ],
+        "policy": [
+          0.06781564300000001,
+          0.066511348,
+          0.06687217200000001,
+          0.06596861100000001,
+          0.063822037,
+          0.067200666,
+          0.06746711700000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.065521808,
+        "policy": 0.06687217200000001
+      },
+      "speedup_over_robust": 0.9798067871939317,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n384_d0.25",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 37081,
+      "input_array_sha256": {
+        "data": "9ba0622f2e78c2678b5f34136eac887e9e2ce7d05bf674ecb7b2629a8395ec39",
+        "indices": "228ec86cb219c913c162d94848a8f0a5b4002506ef7b4302fd1793f7d304dc39",
+        "indptr": "986d334ae018040b2021db4952ca2bf75304f60e8b4e11b7f171098d4769bef9"
+      },
+      "counts": {
+        "robust": 30,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0023406801666666665,
+          0.0023647264333333333,
+          0.002360359466666667,
+          0.002260359166666667,
+          0.0022591367,
+          0.0023289258,
+          0.0027097528
+        ],
+        "policy": [
+          0.00120242446,
+          0.0011805002200000001,
+          0.0011496882000000001,
+          0.0011537188800000001,
+          0.0010859484000000001,
+          0.0011284564200000002,
+          0.00124889924
+        ]
+      },
+      "seconds": {
+        "robust": 0.0023406801666666665,
+        "policy": 0.0011537188800000001
+      },
+      "speedup_over_robust": 2.028813263996049,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.25_limit0",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "input_array_sha256": {
+        "data": "d5b6ef12e31d2d6a46e29ad536b65fd7ab9cb017774a54e47f5474f4f5316a4c",
+        "indices": "4f83ee5688e9a274833c45e35d079238a059be972b97f192863ac4e89ae1fb41",
+        "indptr": "ab43bfc7834442e6ca136df798f9d9887bd838199e463060d94210f5ea028638"
+      },
+      "counts": {
+        "robust": 300,
+        "policy": 300
+      },
+      "samples": {
+        "robust": [
+          0.00025592467333333336,
+          0.0002456745366666667,
+          0.00024743508333333335,
+          0.00025478449,
+          0.0002527571366666667,
+          0.00025214254333333336,
+          0.00026593442
+        ],
+        "policy": [
+          0.00023835170000000003,
+          0.00024915955,
+          0.00025223034,
+          0.00025615569,
+          0.00026271534000000006,
+          0.000244812,
+          0.0002437706666666667
+        ]
+      },
+      "seconds": {
+        "robust": 0.0002527571366666667,
+        "policy": 0.00024915955
+      },
+      "speedup_over_robust": 1.0144388873180525,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "limited_n384_d0.25_limit0.5",
+      "suite": "independent_limited_control",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "input_array_sha256": {
+        "data": "d5b6ef12e31d2d6a46e29ad536b65fd7ab9cb017774a54e47f5474f4f5316a4c",
+        "indices": "4f83ee5688e9a274833c45e35d079238a059be972b97f192863ac4e89ae1fb41",
+        "indptr": "ab43bfc7834442e6ca136df798f9d9887bd838199e463060d94210f5ea028638"
+      },
+      "counts": {
+        "robust": 10,
+        "policy": 20
+      },
+      "samples": {
+        "robust": [
+          0.0050810788,
+          0.005270782600000001,
+          0.0050749896000000004,
+          0.0055150605,
+          0.0060913846,
+          0.0061064463,
+          0.0059463201
+        ],
+        "policy": [
+          0.00469176585,
+          0.00473586575,
+          0.00526246405,
+          0.004751865900000001,
+          0.00499277075,
+          0.00490976275,
+          0.00486312545
+        ]
+      },
+      "seconds": {
+        "robust": 0.0055150605,
+        "policy": 0.00486312545
+      },
+      "speedup_over_robust": 1.134056802914677,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n384_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "966d801608635aed12dcb66eb2cf0858a2d77deeaa03a6cf2eed33b2d97358b2",
+        "indices": "cf9f87b20a34f3ef5f1ba3874c23af65c3bb5ff8bcbc9008a8a3f52330e33e8e",
+        "indptr": "2de1020ddd4b88d2c6b11d1ec70041a79c1c6432ff96a2e653de8cb6ec7806e1"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.110671077,
+          0.110298476,
+          0.10650231700000001,
+          0.104369082,
+          0.10304808700000001,
+          0.10575432400000001,
+          0.11062026300000001
+        ],
+        "policy": [
+          0.061987453000000005,
+          0.06336472800000001,
+          0.060390628,
+          0.06331196,
+          0.060743001000000005,
+          0.056942836000000004,
+          0.060612294000000004
+        ]
+      },
+      "seconds": {
+        "robust": 0.10650231700000001,
+        "policy": 0.060743001000000005
+      },
+      "speedup_over_robust": 1.7533265602073234,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "grouped_n384_d0.5",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73859,
+      "input_array_sha256": {
+        "data": "89c55829a0c696a076113bfcaa36b47e1f5f200e58047dfcc21a5958281ae779",
+        "indices": "af84956bd22c8b1688a2a71b9bfe128e1492ae54f490509a9fa3823f96ef562e",
+        "indptr": "66e605ba33e18470a95167707cc254f984c25c5f1b956729a81988859ca55027"
+      },
+      "counts": {
+        "robust": 30,
+        "policy": 50
+      },
+      "samples": {
+        "robust": [
+          0.0023772336333333336,
+          0.0024804097,
+          0.0024019733666666666,
+          0.0025833331,
+          0.0025253641000000005,
+          0.0024842658333333336,
+          0.0025410524000000004
+        ],
+        "policy": [
+          0.0012220931,
+          0.00123052442,
+          0.00127674182,
+          0.0013056503599999999,
+          0.0013387009600000002,
+          0.0013010871,
+          0.00130492346
+        ]
+      },
+      "seconds": {
+        "robust": 0.0024842658333333336,
+        "policy": 0.0013010871
+      },
+      "speedup_over_robust": 1.90937703811938,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n1024_d0.0625",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 65536,
+      "input_array_sha256": {
+        "data": "736e22930717deefb2291effdce9d3c906a92762871c114d324e1d5f112d33cd",
+        "indices": "d5904d92c280a5812c6983d3346d1772fdb3dd29defb07fa0c61a9144701bfae",
+        "indptr": "2529e34e94f5453b49a8c12c30215e3fa1e3975d56995fc4c51c8057ebb9f39b"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.37712282,
+          0.380026293,
+          0.364978984,
+          0.373067998,
+          0.364931135,
+          0.37034292,
+          0.373571767
+        ],
+        "policy": [
+          0.38580274600000003,
+          0.381945205,
+          0.365675827,
+          0.37491333600000004,
+          0.372526471,
+          0.373559617,
+          0.402351622
+        ]
+      },
+      "seconds": {
+        "robust": 0.373067998,
+        "policy": 0.37491333600000004
+      },
+      "speedup_over_robust": 0.9950779611638034,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n1024_d0.125",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 131072,
+      "input_array_sha256": {
+        "data": "fd3d0c7185788d081cc36bdf04f676e9b35962b130376e08b2411ec68cf9203c",
+        "indices": "dea4530686ca221877b4b037b62802956e61b439f8320e29de7ff075304b1b63",
+        "indptr": "9613e418c9f00aa55226d7f2acf6713cc32ea3d2c70e841ea80d7cf78fa53687"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.6687539720000001,
+          0.6209427070000001,
+          0.712523372,
+          0.6827113170000001,
+          0.615081632,
+          0.5899442260000001,
+          0.606328025
+        ],
+        "policy": [
+          0.654920303,
+          0.5996524520000001,
+          0.6316896230000001,
+          0.6462779550000001,
+          0.5913924660000001,
+          0.5823471330000001,
+          0.5877252740000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.6209427070000001,
+        "policy": 0.5996524520000001
+      },
+      "speedup_over_robust": 1.0355043240947175,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "positive_n1024_d0.25",
+      "suite": "independent_large_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 262144,
+      "input_array_sha256": {
+        "data": "69e19927b1352b6f607a25e5b7e89cecc1b30786102b9b1e05a3e22b7328e024",
+        "indices": "85b544cd956741652f64d6628f4069c8df6ea3c61827d8af82c1c1aba1bc29ae",
+        "indptr": "11e994fe3ee55b02c4500b9209163564f5c2b8f64ffb3552f7ff673eb2d78acc"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          1.285681523,
+          1.301889721,
+          1.346866782,
+          1.1409328680000002,
+          1.086055604,
+          0.9758984300000001,
+          0.9932795550000001
+        ],
+        "policy": [
+          1.187967669,
+          1.30699114,
+          1.294353598,
+          1.0676444360000001,
+          0.980359826,
+          1.071708243,
+          1.0057072360000001
+        ]
+      },
+      "seconds": {
+        "robust": 1.1409328680000002,
+        "policy": 1.071708243
+      },
+      "speedup_over_robust": 1.0645927895508407,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "disconnected_n384_blocks4",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36480,
+      "input_array_sha256": {
+        "data": "eff0277d6a6aac7b3129df30201b56c8ebb5b7b92f61170e31b219ec7479b648",
+        "indices": "c90ffe2d56ff1d08102a2d6c4f66de078b55a395e57be38b4c0fd1284bb142f4",
+        "indptr": "4af78f613684ce54dfd605f9571bccb108efb457970b61fcf498402b1abdaa85"
+      },
+      "counts": {
+        "robust": 4,
+        "policy": 4
+      },
+      "samples": {
+        "robust": [
+          0.01412372525,
+          0.014846689500000001,
+          0.01408847975,
+          0.01381120725,
+          0.014658158000000001,
+          0.018225446750000002,
+          0.013686303750000002
+        ],
+        "policy": [
+          0.01426202875,
+          0.01824775025,
+          0.014534636750000001,
+          0.01441184675,
+          0.014742437,
+          0.01543897175,
+          0.014150197750000001
+        ]
+      },
+      "seconds": {
+        "robust": 0.01412372525,
+        "policy": 0.014534636750000001
+      },
+      "speedup_over_robust": 0.9717288084272212,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "disconnected_n384_blocks8",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18048,
+      "input_array_sha256": {
+        "data": "2e8c9532c1048ca462e9ca6baa7ae18416f59628aa5f4362ea6cce23cbbfd076",
+        "indices": "4606b77632781cccc6d7b396550d63f551d7b6d7608c9eaf546519b0fcacfdaf",
+        "indptr": "e7e58d08556e8c9a84e75e7340a4e73b7017b746be8de4fc39750ceadd4cd555"
+      },
+      "counts": {
+        "robust": 20,
+        "policy": 10
+      },
+      "samples": {
+        "robust": [
+          0.0043480612,
+          0.0043837275,
+          0.0043967796,
+          0.00436791065,
+          0.0043422545,
+          0.005054819150000001,
+          0.0052930968
+        ],
+        "policy": [
+          0.004479611,
+          0.0044738772,
+          0.004695376,
+          0.0044594254,
+          0.0045336422,
+          0.004895434200000001,
+          0.0045647782
+        ]
+      },
+      "seconds": {
+        "robust": 0.0043837275,
+        "policy": 0.0045336422
+      },
+      "speedup_over_robust": 0.9669328338261894,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "disconnected_n384_blocks16",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 8832,
+      "input_array_sha256": {
+        "data": "d3a286344814dc5cdea43175236bb93024d189263afc8beb5688c4b8300f86bd",
+        "indices": "77d4ec4496dee70fc30a3011e2f12e67aaf61eaa2550fce30c356850b8b80311",
+        "indptr": "0be78934096e1ec210adde4df59bea8bae74a2529f2377ec226d6cc60db69610"
+      },
+      "counts": {
+        "robust": 40,
+        "policy": 40
+      },
+      "samples": {
+        "robust": [
+          0.0014226583000000001,
+          0.0017295726000000002,
+          0.00135421945,
+          0.001570495225,
+          0.001531862525,
+          0.00206819895,
+          0.0016087461000000001
+        ],
+        "policy": [
+          0.001450491725,
+          0.002038333575,
+          0.0014336641000000001,
+          0.001439859425,
+          0.0015653722750000002,
+          0.0016871281750000001,
+          0.0014529692
+        ]
+      },
+      "seconds": {
+        "robust": 0.001570495225,
+        "policy": 0.0014529692
+      },
+      "speedup_over_robust": 1.080886797187442,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "duplicates_n384_copies4",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 9216,
+      "input_array_sha256": {
+        "data": "cff8e6a903b5aae34b82c949d41592ed98c9cb4bc1cfe1746337efdc61866f76",
+        "indices": "bb48f31df1b41a8971edebe1295be5177e582e8f9289059f25c3046eb552e324",
+        "indptr": "9922b0e5296ea493995a83aa63cee5a1a4c80ab9d8987b493351fac0a5903432"
+      },
+      "counts": {
+        "robust": 2,
+        "policy": 2
+      },
+      "samples": {
+        "robust": [
+          0.026867151500000002,
+          0.027050002500000003,
+          0.026529317500000003,
+          0.026889310000000003,
+          0.026312491,
+          0.026751497500000002,
+          0.0277093305
+        ],
+        "policy": [
+          0.026703690000000002,
+          0.028021531000000002,
+          0.028114270500000003,
+          0.032619511500000004,
+          0.025929734500000003,
+          0.027204755,
+          0.028128256
+        ]
+      },
+      "seconds": {
+        "robust": 0.026867151500000002,
+        "policy": 0.028021531000000002
+      },
+      "speedup_over_robust": 0.9588038390907335,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "duplicates_n384_copies8",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 18432,
+      "input_array_sha256": {
+        "data": "b4e5336e5054e255aa9f5c69406bae8311a8a299707569533f0d148afc20e730",
+        "indices": "3092c3ae775e79cbbe65d96205a6ee7b64a37a264b4a3604f63402b63cd8a0f3",
+        "indptr": "6ae3309fe9aab416e094a12d43a869a7a5b1e6af66dd6f4a43ac318545d7cbf5"
+      },
+      "counts": {
+        "robust": 2,
+        "policy": 2
+      },
+      "samples": {
+        "robust": [
+          0.039752682000000004,
+          0.046804464500000004,
+          0.037138664,
+          0.050770028,
+          0.0401666705,
+          0.039336404500000005,
+          0.038352327000000005
+        ],
+        "policy": [
+          0.037789905500000005,
+          0.041394624500000005,
+          0.037558737,
+          0.038702129,
+          0.038010497500000004,
+          0.039490116000000006,
+          0.045483126500000005
+        ]
+      },
+      "seconds": {
+        "robust": 0.039752682000000004,
+        "policy": 0.038702129
+      },
+      "speedup_over_robust": 1.0271445790488685,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "duplicates_n384_copies16",
+      "suite": "independent_control",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 36864,
+      "input_array_sha256": {
+        "data": "a90757da857438bb2cb76b81a835f5928a7cb85e3745527f3a190ca00fa0e03f",
+        "indices": "b4a139f26c3cea31440bc9d7d2c9154b0a7db35d680b22306191e6d4f9ed4c5d",
+        "indptr": "be1849fd53f3be3f61d6d74f5daf2c3132776f2a413e1acbf6cd35f3b6dea541"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.056983812,
+          0.059897777000000006,
+          0.059523704000000004,
+          0.062115958000000006,
+          0.059263392000000005,
+          0.060681638,
+          0.060859767
+        ],
+        "policy": [
+          0.07651941100000001,
+          0.062506136,
+          0.07580642,
+          0.08164824100000001,
+          0.059525406,
+          0.06083584,
+          0.060578482
+        ]
+      },
+      "seconds": {
+        "robust": 0.059897777000000006,
+        "policy": 0.062506136
+      },
+      "speedup_over_robust": 0.9582703528498386,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_positive_n384",
+      "suite": "policy_boundary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "1c9e2ad066dadd4730df571c4486edf83a0ceae3b331734ae760c83e80e81070",
+        "indices": "9a29c696872488c341ab5a9f9d01722fd8c6889a520a628a86e24b611f21dae5",
+        "indptr": "071383c48201aeacb8ddde00ce5c3f5767cfeb8fcefc96bf073899ad024f7115"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.11041308000000001,
+          0.185347022,
+          0.125696061,
+          0.11208733200000001,
+          0.10810837000000001,
+          0.107686925,
+          0.11644199200000001
+        ],
+        "policy": [
+          0.061087510000000005,
+          0.06164609,
+          0.058445420000000005,
+          0.062792527,
+          0.06217085000000001,
+          0.06022484,
+          0.062912117
+        ]
+      },
+      "seconds": {
+        "robust": 0.11208733200000001,
+        "policy": 0.06164609
+      },
+      "speedup_over_robust": 1.818239112975373,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_limited_n384_limit0",
+      "suite": "policy_boundary",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.0
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "1c9e2ad066dadd4730df571c4486edf83a0ceae3b331734ae760c83e80e81070",
+        "indices": "9a29c696872488c341ab5a9f9d01722fd8c6889a520a628a86e24b611f21dae5",
+        "indptr": "071383c48201aeacb8ddde00ce5c3f5767cfeb8fcefc96bf073899ad024f7115"
+      },
+      "counts": {
+        "robust": 200,
+        "policy": 200
+      },
+      "samples": {
+        "robust": [
+          0.00041730666,
+          0.00042936077,
+          0.00043085727000000004,
+          0.000429073885,
+          0.0004300239650000001,
+          0.0004112607,
+          0.00040285163500000003
+        ],
+        "policy": [
+          0.00040051321,
+          0.000394872915,
+          0.00041468420500000006,
+          0.0003911148,
+          0.00045479889000000004,
+          0.000853167065,
+          0.00040302765000000003
+        ]
+      },
+      "seconds": {
+        "robust": 0.000429073885,
+        "policy": 0.00040302765000000003
+      },
+      "speedup_over_robust": 1.064626422033327,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_limited_n384_limit0.5",
+      "suite": "policy_boundary",
+      "entrypoint": "dijkstra",
+      "kwargs": {
+        "directed": false,
+        "limit": 0.5
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "1c9e2ad066dadd4730df571c4486edf83a0ceae3b331734ae760c83e80e81070",
+        "indices": "9a29c696872488c341ab5a9f9d01722fd8c6889a520a628a86e24b611f21dae5",
+        "indptr": "071383c48201aeacb8ddde00ce5c3f5767cfeb8fcefc96bf073899ad024f7115"
+      },
+      "counts": {
+        "robust": 3,
+        "policy": 4
+      },
+      "samples": {
+        "robust": [
+          0.017352378666666668,
+          0.01944185966666667,
+          0.017679197666666667,
+          0.017291123333333335,
+          0.017361476,
+          0.01749390166666667,
+          0.017397156333333334
+        ],
+        "policy": [
+          0.016551182,
+          0.018260308750000002,
+          0.01601261525,
+          0.0160733745,
+          0.01599426525,
+          0.016014924,
+          0.015853964
+        ]
+      },
+      "seconds": {
+        "robust": 0.017397156333333334,
+        "policy": 0.016014924
+      },
+      "speedup_over_robust": 1.0863090160985673,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_nonfinite_n384",
+      "suite": "policy_boundary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "0bc2b2e437507250e416ebe073108f5de998f3fdf3f53a6a8c6d5c9815b1e637",
+        "indices": "9a29c696872488c341ab5a9f9d01722fd8c6889a520a628a86e24b611f21dae5",
+        "indptr": "071383c48201aeacb8ddde00ce5c3f5767cfeb8fcefc96bf073899ad024f7115"
+      },
+      "counts": {
+        "robust": 60,
+        "policy": 80
+      },
+      "samples": {
+        "robust": [
+          0.0008605199000000001,
+          0.0008838472166666668,
+          0.0008389579333333335,
+          0.0009549580000000001,
+          0.0008618662666666667,
+          0.0026098187166666664,
+          0.0008847001666666668
+        ],
+        "policy": [
+          0.0006846701,
+          0.00070911705,
+          0.0006727190875000001,
+          0.0006756271125,
+          0.0006793192875,
+          0.0008819817,
+          0.000775730775
+        ]
+      },
+      "seconds": {
+        "robust": 0.0008838472166666668,
+        "policy": 0.0006846701
+      },
+      "speedup_over_robust": 1.2909096171523582,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_positive_n1024",
+      "suite": "policy_boundary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 1024,
+      "stored_edges": 524288,
+      "input_array_sha256": {
+        "data": "4d954453364a54e3795047c7cc53f0fed34cd01512011f280c5f316bc063546f",
+        "indices": "7c969cc776305f1486b309a6fabff61bb4bad7f0b606a020867cc204f1fbc4c4",
+        "indptr": "d557811d98a5a68654df3b291e44af04d0349414d3aa95d03522ef2232492c1b"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          1.9559231990000001,
+          1.8821892080000002,
+          1.764042823,
+          1.772376186,
+          1.8031617590000002,
+          1.8076520340000002,
+          1.80386361
+        ],
+        "policy": [
+          1.2023181090000001,
+          1.147526416,
+          1.101611201,
+          1.1109442820000002,
+          1.13753341,
+          1.1541567590000001,
+          1.1399287690000002
+        ]
+      },
+      "seconds": {
+        "robust": 1.80386361,
+        "policy": 1.1399287690000002
+      },
+      "speedup_over_robust": 1.5824353758370666,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_disconnected_n384",
+      "suite": "policy_boundary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "5ff852e0c786e33141323701e9fe5da01f7e7921850dad0db68b07ef31e82e39",
+        "indices": "e616388ac5fa3e7bece4d4b99a34b841be1568a6d3ce875dd8edf00e9d0074b0",
+        "indptr": "67c6c51a510f915665e75f36536090ce13eed300e948cd289f0214fe6c1ae292"
+      },
+      "counts": {
+        "robust": 2,
+        "policy": 2
+      },
+      "samples": {
+        "robust": [
+          0.0519990585,
+          0.052067742,
+          0.0521591625,
+          0.0528285275,
+          0.052831352000000005,
+          0.052960902000000004,
+          0.053291375
+        ],
+        "policy": [
+          0.042998841,
+          0.0430325565,
+          0.046478943,
+          0.044298774000000006,
+          0.043790418500000004,
+          0.045065439000000006,
+          0.0451696455
+        ]
+      },
+      "seconds": {
+        "robust": 0.0528285275,
+        "policy": 0.044298774000000006
+      },
+      "speedup_over_robust": 1.1925505545593653,
+      "correctness": "exact distances and dtype against pinned upstream"
+    },
+    {
+      "case": "boundary_duplicates_n384",
+      "suite": "policy_boundary",
+      "entrypoint": "shortest_path",
+      "kwargs": {
+        "method": "D",
+        "directed": false
+      },
+      "vertices": 384,
+      "stored_edges": 73728,
+      "input_array_sha256": {
+        "data": "49de20475cde03ebe269ad0b4997e29064adf21588882f0840b5854e006a2c64",
+        "indices": "7e4601bbb6dfb66548f4b997692bca1bde271acfb179ba1b32efd34ccbd4854e",
+        "indptr": "51558eb77b583643ffcf83bc6783872988577ba55383cf77e708e4ce01fab639"
+      },
+      "counts": {
+        "robust": 1,
+        "policy": 1
+      },
+      "samples": {
+        "robust": [
+          0.11360080600000001,
+          0.101555898,
+          0.10579361100000001,
+          0.09956266600000001,
+          0.103975463,
+          0.103572755,
+          0.10112829400000001
+        ],
+        "policy": [
+          0.062800518,
+          0.063494124,
+          0.064636945,
+          0.059705547000000005,
+          0.061227470000000006,
+          0.062634098,
+          0.059996636000000006
+        ]
+      },
+      "seconds": {
+        "robust": 0.103572755,
+        "policy": 0.062634098
+      },
+      "speedup_over_robust": 1.653616134138309,
+      "correctness": "exact distances and dtype against pinned upstream"
+    }
+  ],
+  "run_complete": true,
+  "limitations": [
+    "One host; subset and independent controls do not replace a complete primary or additional-suite measurement."
+  ],
+  "completed_utc": "2026-12-01T02:29:09.754141+00:00"
+}

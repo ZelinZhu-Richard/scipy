@@ -48,11 +48,14 @@ built and measured on the AMD host. The aggregate change from 8.337x to
 8.731x cannot be attributed solely to the code change. The preserved
 `release-*` records remain historical evidence on their own hardware.
 
-A separate completed dense-scan crossover experiment motivates a narrower
-policy investigation. Its proposed policy is not part of this measured
-checkpoint, and its diagnostics do not supply a new primary aggregate.
-Any accepted subsequent change requires its own complete matched run.
-([Separate dense crossover](experiments/dense-crossover.md))
+The branch now includes a separately validated active-component scan and
+bounded policy, supported by 54 paired controls, 1,618 passing csgraph tests
+with 58 optional skips, and 6,000 differential cases. Its complete matched
+88-case run is still pending, so the 8.731x primary aggregate above continues
+to describe the preceding robust checkpoint. The original 24-case primary
+contract is unchanged.
+([Separate crossover](experiments/dense-crossover.md),
+[accepted component policy](experiments/component-policy.md))
 
 ## Benchmark contract
 
@@ -76,9 +79,10 @@ New random, grid, star, bounded-query, duplicate-source, broad-frontier,
 zero-component, wide-key, and forest cases are reported separately. The
 original added suite had 39 cases; stage 5 included 46. Two subsequent wide-key
 adversarial cases and four forest/control cases bring the release suite
-to 76 cases: the same original 24 and 52 additional cases. Earlier stage totals
-retain their original meaning. An aggregate over the expanded suite is not a
-replacement for the primary benchmark.
+to 76 cases: the same original 24 and 52 additional cases. Ten component-policy
+and two source-normalization controls now bring the next complete suite to
+88 cases. Earlier stage totals retain their original meaning. An aggregate
+over the expanded suite is not a replacement for the primary benchmark.
 
 For each case, speedup is the baseline median divided by the candidate median.
 The primary aggregate is the geometric mean of those 24 ratios, assigning
@@ -535,8 +539,10 @@ return before allocating a transpose.
 
 #### A dense component graph only when its size is bounded
 
-When `C*C <= E`, the implementation allocates a dense `C`-by-`C` adjacency
-array. Between two distinct components, it stores the minimum original
+The measured robust checkpoint uses `C*C <= E`. The accepted active-scan
+revision retains that bound for finite limits and uses `C*C <= 2*E` for
+unlimited calls. A selected call allocates a dense `C`-by-`C` adjacency array.
+Between two distinct components, it stores the minimum original
 crossing-edge weight in either direction. Parallel arcs are alternatives, not
 weights to sum. Internal positive arcs can be omitted because every pair of
 vertices within that component is already connected at zero cost. NaNs and
@@ -558,13 +564,19 @@ columns, then identical rows are copied for nonrepresentative sources.
 Expanding a component distance to its destination vertices appends only
 zero-cost steps; it does not reverse a positive-edge sequence.
 
-The dense scratch is `O(C**2 + N)`, with `C**2 <= E` limiting adjacency storage
-to the input's edge scale. Searching all components takes `O(C**3)` work, and
+The dense scratch is `O(C**2 + N)`. Adjacency uses at most `8*E` bytes for finite
+limits and `16*E` bytes for the accepted unlimited policy, and at most the size
+of one existing `N*N` output. Searching all components takes `O(C**3)` work, and
 expansion takes `O(N**2)`. If the size test fails, the sparse implementation
 still computes representative rows and reuses them without allocating this
 dense adjacency. These guards avoid an unconditional dense graph expansion.
-([Component validation](results/components-validation.json),
-[component fuzzing](results/components-fuzz.json))
+The active prefix contains every unsettled component once. Swapping its minimum
+out shrinks subsequent scans; no later nonnegative extension can improve that
+settled label. Every useful relaxation remains, including finite cutoffs and
+floating-point addition order. The dedicated policy note records the exact
+boundary regression, independent adverse controls, and memory tradeoff.
+([Active policy and proof](experiments/component-policy.md),
+[current component validation](results/component-policy-validation.json))
 
 ### 5. Transpose the validated CSR arrays directly
 
@@ -845,16 +857,18 @@ Disconnected and duplicate-heavy controls also expose unfavorable crossovers.
 These observations rule out adopting factors 4, 8, or 16 solely to improve
 selected primary cases.
 
-The proposed next experiment narrows selection to `C*C <= 2*E` for unlimited
-calls while retaining `C*C <= E` for finite limits, and evaluates an active
-set that skips settled components. That policy still needs comparison with
-the robust queue and complete matched validation before integration. The
-current report's source, 24-case table, and 76-case aggregate do not include
-it. The separate record includes the correctness argument, 2,190 exact
-comparisons, all 47 timings, hashes, environment, and reproduction commands.
+The accepted policy narrows selection to `C*C <= 2*E` for unlimited calls while
+retaining `C*C <= E` for finite limits, and uses an active set that skips settled
+components. It passes a separate 54-case paired comparison against the robust
+queue, then the 1,618-test and 6,000-case integrated gate. The current report's
+24-case table and 76-case aggregate still describe the preceding robust
+checkpoint; a complete matched 88-case run is pending. The original crossover
+record preserves its 2,190 exact comparisons, all 47 timings, hashes,
+environment, and reproduction commands.
 ([Dense crossover and controls](experiments/dense-crossover.md),
 [raw observations](experiments/dense-crossover.json),
-[correctness record](experiments/dense-crossover-correctness.json))
+[correctness record](experiments/dense-crossover-correctness.json),
+[accepted policy](experiments/component-policy.md))
 
 ## Build, platform, and submission limitations
 

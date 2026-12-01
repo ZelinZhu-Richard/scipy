@@ -298,3 +298,66 @@ class DijkstraForests(Benchmark):
 
     def time_multiple_sources(self, kind):
         dijkstra(self.graph, directed=False, indices=self.indices)
+
+
+class DijkstraComponentPolicy(Benchmark):
+    """Exercise dense-component selection and its sparse/limited controls."""
+
+    params = [
+        ['positive', 'sparser', 'disconnected', 'duplicates', 'nonfinite'],
+        [0.5, np.inf],
+    ]
+    param_names = ['kind', 'limit']
+
+    def setup(self, kind, limit):
+        n = 384
+        # Include CSR preparation, the dense output, and dense graph scratch.
+        require_memory(48 * n * n)
+        rng = np.random.default_rng(92821)
+        if kind == 'disconnected':
+            # Positive self-loops make nnz exactly n*n/2 while keeping two
+            # disconnected components with no zero-cost contractions.
+            blocks = [scipy.sparse.csr_array(
+                rng.uniform(0.25, 1.25, size=(n // 2, n // 2)))
+                for _ in range(2)]
+            self.graph = scipy.sparse.block_diag(blocks, format='csr')
+        else:
+            density = {'sparser': 0.25, 'duplicates': 0.015625}.get(kind, 0.5)
+            self.graph = scipy.sparse.random_array(
+                (n, n), density=density, format='csr', rng=rng,
+                data_sampler=lambda size: rng.uniform(0.25, 1.25, size=size))
+            if kind == 'duplicates':
+                # Preserve all 32 copies in raw CSR: their stored density is
+                # one half, although the underlying simple graph is sparse.
+                graph = self.graph
+                self.graph = scipy.sparse.csr_array(
+                    (np.repeat(graph.data, 32), np.repeat(graph.indices, 32),
+                     graph.indptr * 32), shape=(n, n))
+            elif kind == 'nonfinite':
+                self.graph.data[::2] = np.inf
+                self.graph.data[1::2] = np.nan
+
+    def time_all_pairs(self, kind, limit):
+        dijkstra(self.graph, directed=False, limit=limit)
+
+
+class DijkstraIndexNormalization(Benchmark):
+    """Normalize and seed long nonnegative or mixed-sign source arrays."""
+
+    params = [['nonnegative', 'mixed']]
+    param_names = ['kind']
+
+    def setup(self, kind):
+        if not is_xslow():
+            raise NotImplementedError("skipped")
+        count = 1_000_000
+        # Include source copies, masks, and the original duplicate-seed heap.
+        require_memory(64 * count)
+        n = 10
+        self.graph = scipy.sparse.csr_array((n, n), dtype=np.float64)
+        self.indices = np.arange(count, dtype=np.int32) % n
+        if kind == 'mixed':
+            self.indices[::2] -= n
+
+    def time_min_only(self, kind):
+        dijkstra(self.graph, indices=self.indices, min_only=True)
