@@ -1,0 +1,2144 @@
+diff --git a/benchmarks/benchmarks/sparse_csgraph_dijkstra.py b/benchmarks/benchmarks/sparse_csgraph_dijkstra.py
+index 5d41700882024492eab2a6e289161726b8d469f6..900f0dbf7cdc96fbc4bc603644a1ea409ecd56b4 100755
+--- a/benchmarks/benchmarks/sparse_csgraph_dijkstra.py
++++ b/benchmarks/benchmarks/sparse_csgraph_dijkstra.py
+@@ -2,7 +2,7 @@
+ import numpy as np
+ import scipy.sparse
+ 
+-from .common import Benchmark, safe_import, is_xslow
++from .common import Benchmark, safe_import, is_xslow, require_memory
+ 
+ with safe_import():
+     from scipy.sparse.csgraph import dijkstra, shortest_path
+@@ -70,3 +70,294 @@ class DijkstraDensity(Benchmark):
+ 
+     def time_test_shortest_path(self, n, density):
+         shortest_path(self.graph, method="D", directed=False)
++
++
++def _sparse_graph(n, kind, weights):
++    """Construct sparse graphs without allocating a dense connectivity array."""
++    rng = np.random.default_rng(1234)
++    vertices = np.arange(n, dtype=np.int32)
++    if kind == 'random':
++        # A cycle guarantees reachability; seven extra edges per vertex give
++        # a broad queue frontier without increasing density with graph size.
++        rows = np.repeat(vertices, 8)
++        cols = rng.integers(n, size=8 * n, dtype=np.int32)
++        cols[::8] = (vertices + 1) % n
++    elif kind == 'grid':
++        width = int(np.sqrt(n))
++        horizontal = vertices[(vertices % width != width - 1)
++                              & (vertices + 1 < n)]
++        vertical = vertices[vertices + width < n]
++        starts = np.concatenate((horizontal, vertical))
++        ends = np.concatenate((horizontal + 1, vertical + width))
++        rows = np.concatenate((starts, ends))
++        cols = np.concatenate((ends, starts))
++    elif kind == 'star':
++        leaves = vertices[1:]
++        rows = np.concatenate((np.zeros(n - 1, dtype=np.int32), leaves))
++        cols = np.concatenate((leaves, np.zeros(n - 1, dtype=np.int32)))
++    else:
++        raise ValueError(f"Unknown graph kind: {kind}")
++
++    data = rng.uniform(0.25, 1.0, size=rows.size)
++    graph = scipy.sparse.csr_array((data, (rows, cols)), shape=(n, n))
++    if weights == 'unit':
++        # Fill after CSR construction so coalesced duplicate edges also have
++        # weight one. 'unweighted' deliberately retains nonuniform data.
++        graph.data.fill(1)
++    return graph
++
++
++class DijkstraSparse(Benchmark):
++    """Large sparse workloads, including implicit and explicit unit weights."""
++
++    params = [
++        ['random', 'grid', 'star'],
++        ['random', 'unit', 'unweighted'],
++    ]
++    param_names = ['kind', 'weights']
++
++    def setup(self, kind, weights):
++        n = 100_000
++        self.graph = _sparse_graph(n, kind, weights)
++        self.indices = np.linspace(0, n - 1, 16, dtype=np.int32)
++        self.unweighted = weights == 'unweighted'
++
++    def time_single_source(self, kind, weights):
++        dijkstra(self.graph, indices=0, unweighted=self.unweighted)
++
++    def time_multiple_sources(self, kind, weights):
++        dijkstra(self.graph, indices=self.indices, unweighted=self.unweighted)
++
++    def time_min_only(self, kind, weights):
++        dijkstra(self.graph, indices=self.indices, unweighted=self.unweighted,
++                 min_only=True)
++
++
++class DijkstraLimited(Benchmark):
++    """Include transpose preparation, bounded search, and path reconstruction."""
++
++    params = [
++        ['random', 'unit', 'unweighted'],
++        [0, 4, np.inf],
++    ]
++    param_names = ['weights', 'limit']
++
++    def setup(self, weights, limit):
++        self.graph = _sparse_graph(100_000, 'grid', weights)
++        self.unweighted = weights == 'unweighted'
++
++    def time_dijkstra(self, weights, limit):
++        dijkstra(self.graph, indices=50_000, directed=False,
++                 unweighted=self.unweighted, limit=limit,
++                 return_predecessors=True)
++
++
++class DijkstraDuplicateSources(Benchmark):
++    """Repeated source indices must not cause repeated adjacency scans."""
++
++    params = [[1, 16, 256]]
++    param_names = ['repeats']
++
++    def setup(self, repeats):
++        self.graph = _sparse_graph(100_000, 'star', 'random')
++        self.indices = np.tile(np.array([0, 99_999], dtype=np.int32), repeats)
++
++    def time_min_only(self, repeats):
++        dijkstra(self.graph, indices=self.indices, min_only=True,
++                 return_predecessors=True)
++
++
++class DijkstraRepeatedSources(Benchmark):
++    """Stress repeated hub indices in aggregated multi-source queries."""
++
++    params = [['unit', 'random'], [10_000]]
++    param_names = ['weights', 'repeats']
++
++    def setup(self, weights, repeats):
++        if not is_xslow():
++            raise NotImplementedError("skipped")
++        self.graph = _sparse_graph(100_000, 'star', weights)
++        self.indices = np.tile(np.array([0, 99_999], dtype=np.int32), repeats)
++
++    def time_min_only(self, weights, repeats):
++        dijkstra(self.graph, indices=self.indices, min_only=True,
++                 return_predecessors=True)
++
++
++class DijkstraUnitFrontier(Benchmark):
++    """Unit-weight graphs whose vertices are discovered before most scans."""
++
++    params = [[512, 2048]]
++    param_names = ['degree']
++
++    def setup(self, degree):
++        if not is_xslow():
++            raise NotImplementedError("skipped")
++        n = 20_000
++        n_sources = 64
++        # Allow for CSR construction/canonicalization and the dense output.
++        require_memory(24 * n * degree + 8 * n_sources * n)
++        rng = np.random.default_rng(1234)
++        indices = rng.integers(n, size=n * degree, dtype=np.int32)
++        indptr = np.arange(n + 1, dtype=np.int32) * degree
++        data = np.ones(n * degree)
++        self.graph = scipy.sparse.csr_array(
++            (data, indices, indptr), shape=(n, n))
++        self.graph.sum_duplicates()
++        self.graph.data.fill(1)
++        self.indices = np.linspace(0, n - 1, n_sources, dtype=np.int32)
++
++    def time_multiple_sources(self, degree):
++        dijkstra(self.graph, indices=self.indices, directed=True,
++                 unweighted=False)
++
++
++class DijkstraZeroWeightConnectivity(Benchmark):
++    """All-pairs queries with connected or disconnected zero-weight edges."""
++
++    params = [['connected', 'disconnected', 'positive']]
++    param_names = ['kind']
++
++    def setup(self, kind):
++        n = 1000
++        rng = np.random.default_rng(1234)
++        self.graph = scipy.sparse.random_array(
++            shape=(n, n), density=0.02, format='csr', rng=rng,
++            data_sampler=lambda size: rng.uniform(0.25, 1, size=size))
++        # Explicit zeros form an undirected spanning path. Set them after
++        # constructing CSR so any random edges at those positions are replaced.
++        self.graph.setdiag(0 if kind != 'positive' else 0.5, k=1)
++        if kind == 'disconnected':
++            self.graph[n // 2 - 1, n // 2] = 0.5
++
++    def time_all_pairs(self, kind):
++        dijkstra(self.graph, directed=False)
++
++
++class DijkstraWideKeys(Benchmark):
++    """Stress redistribution work and retained storage across binary64 keys."""
++
++    params = [[100_000]]
++    param_names = ['dominant_leaves']
++
++    def setup(self, dominant_leaves):
++        # Proper bit prefixes successively rebase a large cluster of equal
++        # maximum-finite keys. All distances are exactly the incident weights.
++        maximum = 0x7fefffffffffffff
++        prefixes = sorted({maximum & ~((1 << bit) - 1)
++                           for bit in range(62, 0, -1)})
++        n = dominant_leaves + len(prefixes) + 1
++        # Include the uncapped radix implementation's possible allocations,
++        # so comparisons against it do not unexpectedly exhaust memory.
++        require_memory(16 * 65 * 2 * n + 8 * 16 * n)
++        bits = np.empty(n - 1, dtype=np.uint64)
++        bits[:dominant_leaves] = maximum
++        bits[dominant_leaves:] = prefixes
++        indices = np.arange(1, n, dtype=np.int32)
++        indptr = np.full(n + 1, n - 1, dtype=np.int32)
++        indptr[0] = 0
++        self.graph = scipy.sparse.csr_array(
++            (bits.view(np.float64), indices, indptr), shape=(n, n))
++        # Repeated root indices exercise queue reuse inside a single call.
++        self.indices = np.zeros(16, dtype=np.int32)
++
++    def time_single_source(self, dominant_leaves):
++        dijkstra(self.graph, directed=True, indices=0)
++
++    def time_multiple_sources(self, dominant_leaves):
++        dijkstra(self.graph, directed=True, indices=self.indices)
++
++
++class DijkstraForests(Benchmark):
++    """Repeated undirected searches, including forest-rejection overhead."""
++
++    params = [['chain', 'random_tree', 'disconnected', 'cycle']]
++    param_names = ['kind']
++
++    def setup(self, kind):
++        n = 100_000
++        require_memory(8 * 16 * n + 80 * n)
++        rng = np.random.default_rng(4567)
++        vertices = np.arange(n, dtype=np.int32)
++        if kind == 'random_tree':
++            cols = vertices[1:]
++            rows = rng.integers(0, cols, dtype=np.int32)
++        elif kind == 'cycle':
++            rows = vertices
++            cols = (vertices + 1) % n
++        else:
++            rows = vertices[:-1]
++            if kind == 'disconnected':
++                # Each source reaches only a ten-vertex component.
++                rows = rows[(rows + 1) % 10 != 0]
++            cols = rows + 1
++        data = rng.uniform(0.25, 1.0, size=rows.size)
++        self.graph = scipy.sparse.csr_array(
++            (data, (rows, cols)), shape=(n, n))
++        self.indices = np.linspace(0, n - 1, 16, dtype=np.int32)
++
++    def time_multiple_sources(self, kind):
++        dijkstra(self.graph, directed=False, indices=self.indices)
++
++
++class DijkstraComponentPolicy(Benchmark):
++    """Exercise dense-component selection and its sparse/limited controls."""
++
++    params = [
++        ['positive', 'sparser', 'disconnected', 'duplicates', 'nonfinite'],
++        [0.5, np.inf],
++    ]
++    param_names = ['kind', 'limit']
++
++    def setup(self, kind, limit):
++        n = 384
++        # Include CSR preparation, the dense output, and dense graph scratch.
++        require_memory(48 * n * n)
++        rng = np.random.default_rng(92821)
++        if kind == 'disconnected':
++            # Positive self-loops make nnz exactly n*n/2 while keeping two
++            # disconnected components with no zero-cost contractions.
++            blocks = [scipy.sparse.csr_array(
++                rng.uniform(0.25, 1.25, size=(n // 2, n // 2)))
++                for _ in range(2)]
++            self.graph = scipy.sparse.block_diag(blocks, format='csr')
++        else:
++            density = {'sparser': 0.25, 'duplicates': 0.015625}.get(kind, 0.5)
++            self.graph = scipy.sparse.random_array(
++                (n, n), density=density, format='csr', rng=rng,
++                data_sampler=lambda size: rng.uniform(0.25, 1.25, size=size))
++            if kind == 'duplicates':
++                # Preserve all 32 copies in raw CSR: their stored density is
++                # one half, although the underlying simple graph is sparse.
++                graph = self.graph
++                self.graph = scipy.sparse.csr_array(
++                    (np.repeat(graph.data, 32), np.repeat(graph.indices, 32),
++                     graph.indptr * 32), shape=(n, n))
++            elif kind == 'nonfinite':
++                self.graph.data[::2] = np.inf
++                self.graph.data[1::2] = np.nan
++
++    def time_all_pairs(self, kind, limit):
++        dijkstra(self.graph, directed=False, limit=limit)
++
++
++class DijkstraIndexNormalization(Benchmark):
++    """Normalize and seed long nonnegative or mixed-sign source arrays."""
++
++    params = [['nonnegative', 'mixed']]
++    param_names = ['kind']
++
++    def setup(self, kind):
++        if not is_xslow():
++            raise NotImplementedError("skipped")
++        count = 1_000_000
++        # Include source copies, masks, and the original duplicate-seed heap.
++        require_memory(64 * count)
++        n = 10
++        self.graph = scipy.sparse.csr_array((n, n), dtype=np.float64)
++        self.indices = np.arange(count, dtype=np.int32) % n
++        if kind == 'mixed':
++            self.indices[::2] -= n
++
++    def time_min_only(self, kind):
++        dijkstra(self.graph, indices=self.indices, min_only=True)
+diff --git a/scipy/sparse/csgraph/_shortest_path.pyx b/scipy/sparse/csgraph/_shortest_path.pyx
+index 834d36f5d47901918823ad80c44d9fcbb6385318..072c7a317da04f62475154d74dcdf23be1a6128f 100644
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -21,13 +21,16 @@ from scipy.sparse import csr_array, issparse
+ from scipy.sparse.csgraph._validation import validate_graph
+ from scipy.sparse._sputils import (convert_pydata_sparse_to_scipy,
+                                    safely_cast_index_arrays)
++from scipy.sparse._sparsetools import csr_tocsc as _csr_tocsc
+ 
+ cimport cython
+ 
+ from libc.math cimport INFINITY
++from libc.limits cimport INT_MAX
+ 
+ from libcpp.algorithm cimport lower_bound
+-from libcpp.queue cimport priority_queue
++from libcpp.optional cimport optional
++from cython.operator cimport dereference
+ from libcpp.pair cimport pair
+ from libcpp.vector cimport vector
+ 
+@@ -228,6 +231,13 @@ def shortest_path(csgraph, method='auto',
+     """
+     csgraph = convert_pydata_sparse_to_scipy(csgraph, accept_fv=[0, np.inf, np.nan])
+ 
++    if method == 'D':
++        # Dijkstra validates the graph itself. Avoid making and discarding a
++        # second validated copy; overwrite applies only to Floyd-Warshall.
++        return dijkstra(csgraph, directed,
++                        return_predecessors=return_predecessors,
++                        unweighted=unweighted, indices=indices)
++
+     # validate here to catch errors early but don't store the result;
+     # we'll validate again later
+     validate_graph(csgraph, directed, DTYPE,
+@@ -611,7 +621,8 @@ def dijkstra(csgraph, directed=True, indices=None,
+     # validate csgraph and convert to csr
+     csgraph = validate_graph(csgraph, directed, DTYPE, dense_output=False)
+ 
+-    if np.any(csgraph.data < 0):
++    cdef bint negative_weights = np.any(csgraph.data < 0)
++    if negative_weights:
+         warnings.warn("Graph has negative weights: dijkstra will give "
+                       "inaccurate results if the graph contains negative "
+                       "cycles. Consider johnson or bellman_ford.")
+@@ -620,6 +631,7 @@ def dijkstra(csgraph, directed=True, indices=None,
+ 
+     #------------------------------
+     # initialize/validate indices
++    cdef bint all_pairs = indices is None and not min_only
+     if indices is None:
+         indices = np.arange(N, dtype=ITYPE)
+         if min_only:
+@@ -633,9 +645,14 @@ def dijkstra(csgraph, directed=True, indices=None,
+         else:
+             return_shape = indices.shape + (N,)
+         indices = np.atleast_1d(indices).reshape(-1)
+-        indices[indices < 0] += N
+-        if np.any(indices < 0) or np.any(indices >= N):
+-            raise ValueError("indices out of range 0...N")
++        if N <= INT_MAX:
++            if not _dijkstra_normalize_indices(indices, N):
++                raise ValueError("indices out of range 0...N")
++        else:
++            # Preserve NumPy's conversion behavior when N does not fit int32.
++            indices[indices < 0] += N
++            if np.any(indices < 0) or np.any(indices >= N):
++                raise ValueError("indices out of range 0...N")
+ 
+     cdef DTYPE_t limitf = limit
+     if limitf < 0:
+@@ -645,10 +662,8 @@ def dijkstra(csgraph, directed=True, indices=None,
+     # initialize dist_matrix for output
+     if min_only:
+         dist_matrix = np.full(N, np.inf, dtype=DTYPE)
+-        dist_matrix[indices] = 0
+     else:
+-        dist_matrix = np.full((len(indices), N), np.inf, dtype=DTYPE)
+-        dist_matrix[np.arange(len(indices)), indices] = 0
++        dist_matrix = np.empty((len(indices), N), dtype=DTYPE)
+ 
+     #------------------------------
+     # initialize predecessors for output
+@@ -670,50 +685,97 @@ def dijkstra(csgraph, directed=True, indices=None,
+             predecessor_matrix = np.empty((len(indices), 0), dtype=ITYPE)
+             source_matrix = np.empty((len(indices), 0), dtype=ITYPE) # unused
+ 
+-    if unweighted:
+-        csr_data = np.ones(csgraph.data.shape)
+-    else:
+-        csr_data = csgraph.data
++    # With unit weights, first discovery in a FIFO traversal is optimal.
++    # Check exact unit weights only: scaling hop counts by an arbitrary
++    # constant would change floating-point summation and limit comparisons.
++    # A bounded query can visit far fewer edges than this scan would read.
++    cdef bint unit_weights = unweighted or (
++        limitf == INFINITY and _dijkstra_is_unit_weight(csgraph.data))
++    cdef bint use_radix = (not negative_weights
++                           and dijkstra_radix_heap_supported())
++    csr_data = csgraph.data
+     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
+ 
++    zero_representatives = None
++    if (all_pairs and not directed and not return_predecessors
++            and not unit_weights and not negative_weights and limitf >= 0):
++        # Sources connected by zero-cost paths have identical distance rows.
++        # This applies to the original nonnegative weights, not to Johnson's
++        # reweighted graph or to unweighted=True. NaN limits forbid traversal.
++        zero_representatives, n_components = _dijkstra_zero_components(
++            csr_data, csr_indices, csr_indptr)
++        if n_components == 1:
++            dist_matrix.fill(0)
++            return dist_matrix.reshape(return_shape)
++        # Active-vertex scans visit only unsettled components. Keep the
++        # tighter storage bound for finite limits, whose searches may be small.
++        dense_factor = 2 if limitf == INFINITY else 1
++        if n_components * n_components <= dense_factor * csgraph.nnz:
++            # The quotient uses at most 16*nnz bytes for adjacency, and never
++            # more than the already allocated distance output. Coalesce all
++            # parallel component edges before the repeated dense searches.
++            _dijkstra_dense_components(
++                csr_data, csr_indices, csr_indptr, zero_representatives,
++                n_components, dist_matrix, limitf)
++            return dist_matrix.reshape(return_shape)
++
++    # The component shortcuts above write every output element. Other paths
++    # require infinity for vertices they do not reach.
++    if not min_only:
++        dist_matrix.fill(np.inf)
++
+     if directed:
+         # for null transposed CSR
+-        dummy_double_array = np.empty(0, dtype=DTYPE)
+-        dummy_int_array = np.empty(0, dtype=ITYPE)
+-        if min_only:
+-            _dijkstra(indices,
+-                      csr_data, csr_indices, csr_indptr,
+-                      dummy_double_array, dummy_int_array, dummy_int_array,
+-                      dist_matrix, predecessor_matrix, source_matrix,
+-                      limitf)
+-        else:
+-            _dijkstra_multi_separate(
+-                      indices,
+-                      csr_data, csr_indices, csr_indptr,
+-                      dummy_double_array, dummy_int_array, dummy_int_array,
+-                      dist_matrix, predecessor_matrix, source_matrix,
+-                      limitf)
+-
++        csrT_data = np.empty(0, dtype=DTYPE)
++        csrT_indices = np.empty(0, dtype=ITYPE)
++        csrT_indptr = csrT_indices
++    elif N < INT_MAX:
++        # Use the already validated/cast arrays directly, avoiding temporary
++        # CSC/CSR objects and a second index cast for int64 input graphs.
++        csrT_indptr = np.empty(N + 1, dtype=ITYPE)
++        csrT_indices = np.empty(csgraph.nnz, dtype=ITYPE)
++        csrT_data = np.empty(csgraph.nnz, dtype=DTYPE)
++        _csr_tocsc(N, N, csr_indptr, csr_indices, csr_data,
++                  csrT_indptr, csrT_indices, csrT_data)
+     else:
++        # Sparse-tools dispatches on array dtypes, and its transpose loop
++        # increments through N. Preserve the original conversion when N + 1
++        # does not fit int32, even when the stored indices themselves fit.
+         csrT = csgraph.T.tocsr()
+         csrT_indices, csrT_indptr = safely_cast_index_arrays(csrT, ITYPE, msg="csgraph")
+-        if unweighted:
+-            csrT_data = csr_data
++        csrT_data = csrT.data
++
++    # Forest preprocessing is shared by independent source rows. Keep bounded
++    # and min_only searches on their existing paths, and preserve zero-row
++    # reuse when it already reduces the number of searches. Component range
++    # offsets are stored in ITYPE, so they must also fit its signed range.
++    cdef bint forest_done = False
++    if (not min_only and len(indices) >= 2 and not directed
++            and not unit_weights and not negative_weights
++            and limitf == INFINITY and N <= INT_MAX and csgraph.nnz <= 2 * N
++            and (zero_representatives is None or n_components == N)):
++        forest_done = _dijkstra_forest(
++            indices, csr_data, csr_indices, csr_indptr,
++            csrT_data, csrT_indices, csrT_indptr,
++            dist_matrix, predecessor_matrix)
++
++    if min_only:
++        if unit_weights:
++            _dijkstra_unweighted(
++                indices, csr_indices, csr_indptr, csrT_indices, csrT_indptr,
++                dist_matrix, predecessor_matrix, source_matrix, limitf)
+         else:
+-            csrT_data = csrT.data
+-        if min_only:
+             _dijkstra(indices,
+                     csr_data, csr_indices, csr_indptr,
+                     csrT_data, csrT_indices, csrT_indptr,
+                     dist_matrix, predecessor_matrix, source_matrix,
+-                    limitf)
+-        else:
+-            _dijkstra_multi_separate(
+-                                 indices,
+-                                 csr_data, csr_indices, csr_indptr,
+-                                 csrT_data, csrT_indices, csrT_indptr,
+-                                 dist_matrix, predecessor_matrix, source_matrix,
+-                                 limitf)
++                    limitf, deduplicate_sources=True, use_radix=use_radix)
++    elif not forest_done:
++        _dijkstra_multi_separate(
++            indices, csr_data, csr_indices, csr_indptr,
++            csrT_data, csrT_indices, csrT_indptr,
++            dist_matrix, predecessor_matrix, source_matrix,
++            limitf, unit_weights, use_radix, zero_representatives)
+ 
+     if return_predecessors:
+         if min_only:
+@@ -727,12 +789,363 @@ def dijkstra(csgraph, directed=True, indices=None,
+         return dist_matrix.reshape(return_shape)
+ 
+ 
++@cython.boundscheck(False)
++cdef bint _dijkstra_normalize_indices(int[::1] indices, int n) noexcept:
++    cdef Py_ssize_t i
++    cdef int value, invalid = 0
++    # The caller supplies an owned copy. Checking every value with an OR
++    # reduction lets the compiler vectorize normalization and bounds checking.
++    with nogil:
++        for i in range(indices.shape[0]):
++            value = indices[i]
++            if value < 0:
++                value += n
++            indices[i] = value
++            invalid |= (value < 0) | (value >= n)
++    return invalid == 0
++
++
+ ctypedef unsigned int uint_t
+ ctypedef pair[DTYPE_t, uint_t] dist_index_pair_t
+-ctypedef priority_queue[dist_index_pair_t] dijkstra_queue_t
++cdef extern from "dijkstra_radix_heap.h" namespace "scipy::sparse::csgraph" nogil:
++    bint dijkstra_radix_heap_supported() noexcept
++
++    cdef cppclass DijkstraBinaryHeap:
++        DijkstraBinaryHeap() except +
++        size_t size() noexcept
++        void push(const dist_index_pair_t&) except +
++        dist_index_pair_t top() noexcept
++        void pop() noexcept
++
++    cdef cppclass DijkstraRadixHeap:
++        DijkstraRadixHeap() noexcept
++        size_t size() noexcept
++        void push(const dist_index_pair_t&) except +
++        dist_index_pair_t top() except +
++        void pop() noexcept
++        bint binary_mode() noexcept
++        DijkstraBinaryHeap& binary_heap() noexcept
++
++ctypedef fused dijkstra_queue_t:
++    DijkstraBinaryHeap
++    DijkstraRadixHeap
++
++
++@cython.boundscheck(False)
++cdef Py_ssize_t _dijkstra_forest_scan(
++        const double[:] data, const int[:] indices, const int[:] indptr,
++        int[:] parent, double[:] weights, int[:] order,
++        int u, Py_ssize_t tail) noexcept nogil:
++    cdef Py_ssize_t j
++    cdef int v
++    cdef double weight
++    for j in range(indptr[u], indptr[u + 1]):
++        v = indices[j]
++        weight = data[j]
++        if v == u or not weight < INFINITY:
++            continue
++        if parent[v] == -1:
++            parent[v] = u
++            weights[v] = weight
++            order[tail] = v
++            tail += 1
++        elif parent[v] == u:
++            weights[v] = min(weights[v], weight)
++        elif parent[u] == v:
++            weights[u] = min(weights[u], weight)
++        else:
++            return -1
++    return tail
++
++
++@cython.boundscheck(False)
++cdef void _dijkstra_forest_run(
++        const int[:] parent, const double[:] weights, const int[:] order,
++        const int[:] start, const int[:] end, const int[:] source_indices,
++        double[:, :] dist, int[:, :] pred) noexcept nogil:
++    cdef:
++        Py_ssize_t row, i, lo, hi
++        int u, v, source
++        double candidate
++        bint return_pred = pred.shape[1] != 0
++    for row in range(dist.shape[0]):
++        source = source_indices[row]
++        dist[row, source] = 0
++        lo = start[source]
++        hi = end[source]
++        for i in range(hi - 1, lo - 1, -1):
++            u = order[i]
++            v = parent[u]
++            if u == v:
++                continue
++            candidate = dist[row, u] + weights[u]
++            if candidate < dist[row, v]:
++                dist[row, v] = candidate
++                if return_pred:
++                    pred[row, v] = u
++        for i in range(lo, hi):
++            u = order[i]
++            v = parent[u]
++            if u == v:
++                continue
++            candidate = dist[row, v] + weights[u]
++            if candidate < dist[row, u]:
++                dist[row, u] = candidate
++                if return_pred:
++                    pred[row, u] = v
++
++
++@cython.boundscheck(False)
++cdef bint _dijkstra_forest(
++        const int[:] source_indices,
++        const double[:] data, const int[:] indices, const int[:] indptr,
++        const double[:] dataT, const int[:] indicesT, const int[:] indptrT,
++        double[:, :] dist, int[:, :] pred):
++    """Use unique forest paths for independent queries; reject queried cycles."""
++    cdef:
++        Py_ssize_t n = dist.shape[1], row, i, head = 0, tail = 0, lo
++        int u, root
++        int[:] parent = np.full(n, -1, dtype=ITYPE)
++        int[:] order = np.empty(n, dtype=ITYPE)
++        int[:] start = np.empty(n, dtype=ITYPE)
++        int[:] end = np.empty(n, dtype=ITYPE)
++        double[:] weights = np.empty(n, dtype=DTYPE)
++    with nogil:
++        # Only components containing a requested source can affect a result.
++        for row in range(source_indices.shape[0]):
++            root = source_indices[row]
++            if parent[root] != -1:
++                continue
++            lo = tail
++            parent[root] = root
++            order[tail] = root
++            tail += 1
++            while head < tail:
++                u = order[head]
++                head += 1
++                tail = _dijkstra_forest_scan(
++                    data, indices, indptr, parent, weights, order, u, tail)
++                if tail == -1:
++                    return False
++                tail = _dijkstra_forest_scan(
++                    dataT, indicesT, indptrT, parent, weights, order, u, tail)
++                if tail == -1:
++                    return False
++            for i in range(lo, tail):
++                start[order[i]] = lo
++                end[order[i]] = tail
++        _dijkstra_forest_run(
++            parent, weights, order, start, end, source_indices, dist, pred)
++    return True
++
++
++@cython.boundscheck(False)
++cdef int _dijkstra_find_root(int[:] parent, int vertex) noexcept nogil:
++    while parent[vertex] != vertex:
++        parent[vertex] = parent[parent[vertex]]
++        vertex = parent[vertex]
++    return vertex
++
++
++@cython.boundscheck(False)
++@cython.wraparound(False)
++cdef tuple _dijkstra_zero_components(
++        const double[:] weights, const int[:] indices, const int[:] indptr):
++    """Minimum-index representative of each undirected zero-cost component."""
++    cdef:
++        Py_ssize_t n = indptr.shape[0] - 1
++        Py_ssize_t i, j, n_components = n
++        int u, v, temporary
++        int[:] parent = np.arange(n, dtype=ITYPE)
++        unsigned char[:] rank = np.zeros(n, dtype=np.uint8)
++    representatives = np.full(n, NULL_IDX, dtype=ITYPE)
++    cdef int[:] representative = representatives
++
++    with nogil:
++        # Union by rank with path halving needs only the original CSR. This
++        # avoids constructing a transpose when components resolve the query.
++        for i in range(n):
++            for j in range(indptr[i], indptr[i + 1]):
++                if weights[j] != 0:
++                    continue
++                u = _dijkstra_find_root(parent, i)
++                v = _dijkstra_find_root(parent, indices[j])
++                if u == v:
++                    continue
++                if rank[u] < rank[v]:
++                    temporary = u
++                    u = v
++                    v = temporary
++                parent[v] = u
++                if rank[u] == rank[v]:
++                    rank[u] += 1
++                n_components -= 1
++        # All unions are finished. The first member visited is the smallest,
++        # whether or not union by rank selected it as the disjoint-set root.
++        for i in range(n):
++            u = _dijkstra_find_root(parent, i)
++            if representative[u] == NULL_IDX:
++                representative[u] = i
++            representative[i] = representative[u]
++    return representatives, n_components
++
++
++@cython.boundscheck(False)
++@cython.wraparound(False)
++cdef void _dijkstra_dense_components(
++        const double[:] weights, const int[:] indices, const int[:] indptr,
++        const int[:] representatives, Py_ssize_t n_components,
++        double[:, ::1] dist_matrix, DTYPE_t limit):
++    """Compute distance rows on the quotient by zero-cost components."""
++    cdef:
++        Py_ssize_t n = representatives.shape[0]
++        Py_ssize_t i, j, row, u, v, source, count = 0
++        double weight, best, candidate
++        Py_ssize_t remaining, position, k
++        int[::1] component = np.empty(n, dtype=ITYPE)
++        double[:, ::1] adjacency = np.full((n_components, n_components), np.inf)
++        double[::1] dist = np.empty(n_components, dtype=DTYPE)
++        int[::1] active = np.empty(n_components, dtype=ITYPE)
++
++    with nogil:
++        # Representatives are minimum vertex indices. Their component IDs
++        # have therefore been assigned before any other member is visited.
++        for i in range(n):
++            if representatives[i] == i:
++                component[i] = count
++                count += 1
++            else:
++                component[i] = component[representatives[i]]
++        for i in range(n):
++            u = component[i]
++            for j in range(indptr[i], indptr[i + 1]):
++                v = component[indices[j]]
++                weight = weights[j]
++                if u != v and weight < adjacency[u, v]:
++                    # Parallel and oppositely directed edges are alternatives,
++                    # not additive weights. NaN and infinity cannot improve.
++                    adjacency[u, v] = weight
++                    adjacency[v, u] = weight
++        for row in range(n):
++            if representatives[row] != row:
++                for j in range(n):
++                    dist_matrix[row, j] = dist_matrix[representatives[row], j]
++                continue
++            source = component[row]
++            for j in range(n_components):
++                dist[j] = INFINITY
++                active[j] = j
++            dist[source] = 0
++            # Settled vertices cannot improve under nonnegative addition.
++            # Removing them shrinks the scan domain and removes visited tests.
++            remaining = n_components
++            while remaining:
++                best = INFINITY
++                position = -1
++                for k in range(remaining):
++                    j = active[k]
++                    if dist[j] < best:
++                        best = dist[j]
++                        position = k
++                if position == -1:
++                    break
++                u = active[position]
++                remaining -= 1
++                active[position] = active[remaining]
++                for k in range(remaining):
++                    j = active[k]
++                    candidate = best + adjacency[u, j]
++                    if candidate <= limit and candidate < dist[j]:
++                        dist[j] = candidate
++            # Keep each path's floating-point addition order: compute every
++            # representative row rather than reflecting a triangular result.
++            for j in range(n):
++                dist_matrix[row, j] = dist[component[j]]
++
++
++@cython.boundscheck(False)
++cdef bint _dijkstra_is_unit_weight(const double[:] weights) noexcept nogil:
++    cdef Py_ssize_t i
++    for i in range(weights.shape[0]):
++        if weights[i] != 1:
++            return False
++    return True
++
++
++@cython.boundscheck(False)
++cdef void _dijkstra_breadth_first(
++        const int[:] source_indices,
++        const int[:] csr_indices, const int[:] csr_indptr,
++        const int[:] csrT_indices, const int[:] csrT_indptr,
++        double[:] dist, int[:] pred, int[:] sources,
++        int[:] queue, DTYPE_t limit) noexcept nogil:
++    cdef:
++        Py_ssize_t head = 0, tail = 0, i, j
++        Py_ssize_t n = dist.shape[0]
++        int u, v
++        double next_distance
++        bint return_pred = pred.shape[0] != 0
++        bint return_sources = sources.shape[0] != 0
++        bint undirected = csrT_indptr.shape[0] != 0
++
++    # dist starts at infinity. Mark on enqueue so duplicate sources and
++    # duplicate edges cannot exceed the n-element workspace.
++    for i in range(source_indices.shape[0]):
++        u = source_indices[i]
++        if dist[u] == 0:
++            continue
++        dist[u] = 0
++        queue[tail] = u
++        tail += 1
++        if return_sources:
++            sources[u] = u
++
++    # FIFO order guarantees that discovery distances are final. Once every
++    # vertex is discovered there is no need to scan the remaining edges.
++    while head < tail and tail < n:
++        u = queue[head]
++        head += 1
++        next_distance = dist[u] + 1
++        # Keep the floating comparison: NaN limits suppress all relaxation.
++        if not next_distance <= limit:
++            break
++        for j in range(csr_indptr[u], csr_indptr[u + 1]):
++            v = csr_indices[j]
++            if dist[v] == INFINITY:
++                dist[v] = next_distance
++                queue[tail] = v
++                tail += 1
++                if return_pred:
++                    pred[v] = u
++                if return_sources:
++                    sources[v] = sources[u]
++        if undirected:
++            for j in range(csrT_indptr[u], csrT_indptr[u + 1]):
++                v = csrT_indices[j]
++                if dist[v] == INFINITY:
++                    dist[v] = next_distance
++                    queue[tail] = v
++                    tail += 1
++                    if return_pred:
++                        pred[v] = u
++                    if return_sources:
++                        sources[v] = sources[u]
++
++
++cdef void _dijkstra_unweighted(
++        const int[:] source_indices,
++        const int[:] csr_indices, const int[:] csr_indptr,
++        const int[:] csrT_indices, const int[:] csrT_indptr,
++        double[:] dist, int[:] pred, int[:] sources, DTYPE_t limit):
++    cdef int[:] queue = np.empty(dist.shape[0], dtype=ITYPE)
++    with nogil:
++        _dijkstra_breadth_first(
++            source_indices, csr_indices, csr_indptr, csrT_indices, csrT_indptr,
++            dist, pred, sources, queue, limit)
++
+ 
+ @cython.boundscheck(False)
+-cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
++cdef int _dijkstra_scan_heap(dijkstra_queue_t &heap,
+                          dist_index_pair_t v,
+                          const double[:] csr_weights,
+                          const int[:] csr_indices,
+@@ -742,7 +1155,7 @@ cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
+                          int return_pred,
+                          int[:] sources,
+                          int return_source,
+-                         DTYPE_t limit) noexcept nogil:
++                         DTYPE_t limit) except -1 nogil:
+     cdef:
+         ITYPE_t j
+         unsigned int j_current
+@@ -764,10 +1177,12 @@ cdef void _dijkstra_scan_heap(dijkstra_queue_t &heap,
+                     pred[j_current] = v.second
+                 if return_source:
+                     sources[j_current] = sources[v.second]
++    return 0
+ 
+ 
+ @cython.boundscheck(False)
+-cdef int _dijkstra(
++cdef int _dijkstra_run(
++            dijkstra_queue_t &heap,
+             const int[:] source_indices,
+             const double[:] csr_weights,
+             const int[:] csr_indices,
+@@ -778,7 +1193,8 @@ cdef int _dijkstra(
+             double[:] dist_matrix,
+             int[:] pred,
+             int[:] sources,
+-            DTYPE_t limit) except -1 nogil:
++            DTYPE_t limit,
++            bint deduplicate_sources=False) except -1 nogil:
+     cdef:
+         unsigned int Nind = source_indices.shape[0]
+         unsigned int N = dist_matrix.shape[0]
+@@ -787,9 +1203,6 @@ cdef int _dijkstra(
+         bint return_sources = (sources.shape[0] > 0)
+         bint directed = (csrT_weights.shape[0] == 0)
+ 
+-        # pairs of {-distance, vertex index} will be pushed
+-        # to treat it as a min-heap instead of max-heap
+-        dijkstra_queue_t heap = dijkstra_queue_t()
+         dist_index_pair_t v
+ 
+     if return_pred and pred.shape[0] != N:
+@@ -803,6 +1216,10 @@ cdef int _dijkstra(
+ 
+     for i in range(Nind):
+         j_source = source_indices[i]
++        # Only public min_only calls opt in: their distances start at inf.
++        # Johnson and Yen can preinitialize source distances to zero.
++        if deduplicate_sources and dist_matrix[j_source] == 0:
++            continue
+         dist_matrix[j_source] = 0
+         heap.push(dist_index_pair_t(-dist_matrix[j_source], j_source))
+         if return_sources:
+@@ -817,8 +1234,7 @@ cdef int _dijkstra(
+         # after v was pushed to the queue, in which case
+         # _dijkstra_scan_heap should have already been called with
+         # the vertex v.second
+-        # This assures _dijkstra_scan_heap is only called once per vertex
+-        # and the total complexity is O(Mlog(M)) per source
++        # For nonnegative weights this scans each vertex at most once.
+         if dist_matrix[v.second] < v.first :
+             continue
+ 
+@@ -832,6 +1248,91 @@ cdef int _dijkstra(
+                                 sources, return_sources, limit)
+     return 0
+ 
++cdef int _dijkstra(
++            const int[:] source_indices,
++            const double[:] csr_weights,
++            const int[:] csr_indices,
++            const int[:] csr_indptr,
++            const double[:] csrT_weights,
++            const int[:] csrT_indices,
++            const int[:] csrT_indptr,
++            double[:] dist_matrix,
++            int[:] pred,
++            int[:] sources,
++            DTYPE_t limit,
++            bint deduplicate_sources=False,
++            bint use_radix=False) except -1:
++    cdef DijkstraBinaryHeap binary_heap
++    cdef optional[DijkstraRadixHeap] radix_heap
++
++    # The binary heap also handles negative labels in Johnson and Yen.
++    # Construct the radix buckets only after nonnegative weights were checked.
++    if use_radix:
++        radix_heap.emplace()
++        with nogil:
++            return _dijkstra_run(
++                dereference(radix_heap), source_indices,
++                csr_weights, csr_indices, csr_indptr,
++                csrT_weights, csrT_indices, csrT_indptr,
++                dist_matrix, pred, sources, limit, deduplicate_sources)
++    else:
++        with nogil:
++            return _dijkstra_run(
++                binary_heap, source_indices,
++                csr_weights, csr_indices, csr_indptr,
++                csrT_weights, csrT_indices, csrT_indptr,
++                dist_matrix, pred, sources, limit, deduplicate_sources)
++
++
++@cython.boundscheck(False)
++cdef int _dijkstra_run_multi(
++            dijkstra_queue_t &heap,
++            const int[:] source_indices,
++            const double[:] csr_weights,
++            const int[:] csr_indices,
++            const int[:] csr_indptr,
++            const double[:] csrT_weights,
++            const int[:] csrT_indices,
++            const int[:] csrT_indptr,
++            double[:, :] dist_matrix,
++            int[:, :] pred,
++            int[:, :] sources,
++            DTYPE_t limit,
++            int[:] source_view,
++            const int[:] zero_representatives) except -1 nogil:
++    cdef Py_ssize_t i, j
++    cdef int representative
++    cdef bint reuse_rows = zero_representatives is not None
++    # Each search drains the heap. Reuse its storage for the next source.
++    for i in range(source_indices.shape[0]):
++        if reuse_rows:
++            # Only the public, undirected, distance-only all-pairs call sets
++            # this mapping. Representatives have smaller indices, so their
++            # rows have already been computed. Do not assume column symmetry:
++            # reversing a path can change its floating-point summation order.
++            representative = zero_representatives[i]
++            if representative != i:
++                for j in range(dist_matrix.shape[1]):
++                    dist_matrix[i, j] = dist_matrix[representative, j]
++                continue
++        source_view[0] = source_indices[i]
++        if dijkstra_queue_t is DijkstraRadixHeap:
++            if heap.binary_mode():
++                # The preceding search drained the queue. Once fallback is
++                # selected, use its binary heap directly for later rows.
++                _dijkstra_run[DijkstraBinaryHeap](
++                    heap.binary_heap(), source_view,
++                    csr_weights, csr_indices, csr_indptr,
++                    csrT_weights, csrT_indices, csrT_indptr,
++                    dist_matrix[i], pred[i], sources[i], limit)
++                continue
++        _dijkstra_run(
++            heap, source_view, csr_weights, csr_indices, csr_indptr,
++            csrT_weights, csrT_indices, csrT_indptr,
++            dist_matrix[i], pred[i], sources[i], limit)
++    return 0
++
++
+ @cython.boundscheck(False)
+ cdef int _dijkstra_multi_separate(
+             const int[:] source_indices,
+@@ -844,11 +1345,18 @@ cdef int _dijkstra_multi_separate(
+             double[:, :] dist_matrix,
+             int[:, :] pred,
+             int[:, :] sources,
+-            DTYPE_t limit) except -1:
++            DTYPE_t limit,
++            bint unweighted=False,
++            bint use_radix=False,
++            const int[:] zero_representatives=None) except -1:
+     cdef:
+         unsigned int Nind = source_indices.shape[0]
+         unsigned int i
+         int source_list[1]
++        int[:] source_view = source_list
++        int[:] queue
++        DijkstraBinaryHeap binary_heap
++        optional[DijkstraRadixHeap] radix_heap
+ 
+     if dist_matrix.shape[0] != Nind:
+         raise RuntimeError(
+@@ -863,12 +1371,32 @@ cdef int _dijkstra_multi_separate(
+             f"Not enough rows in sources matrix. Got {sources.shape[0]}, expected {Nind}."
+         )
+ 
+-    for i in range(Nind):
+-        source_list[0] = source_indices[i]
+-        _dijkstra(source_list,
+-                  csr_weights, csr_indices, csr_indptr,
+-                  csrT_weights, csrT_indices, csrT_indptr,
+-                  dist_matrix[i], pred[i], sources[i], limit)
++    if unweighted:
++        queue = np.empty(dist_matrix.shape[1], dtype=ITYPE)
++        with nogil:
++            for i in range(Nind):
++                source_list[0] = source_indices[i]
++                _dijkstra_breadth_first(
++                    source_view, csr_indices, csr_indptr,
++                    csrT_indices, csrT_indptr,
++                    dist_matrix[i], pred[i], sources[i], queue, limit)
++    elif use_radix:
++        radix_heap.emplace()
++        with nogil:
++            _dijkstra_run_multi(
++                dereference(radix_heap), source_indices,
++                csr_weights, csr_indices, csr_indptr,
++                csrT_weights, csrT_indices, csrT_indptr,
++                dist_matrix, pred, sources, limit, source_view,
++                zero_representatives)
++    else:
++        with nogil:
++            _dijkstra_run_multi(
++                binary_heap, source_indices,
++                csr_weights, csr_indices, csr_indptr,
++                csrT_weights, csrT_indices, csrT_indptr,
++                dist_matrix, pred, sources, limit, source_view,
++                zero_representatives)
+ 
+ 
+ def bellman_ford(csgraph, directed=True, indices=None,
+diff --git a/scipy/sparse/csgraph/dijkstra_radix_heap.h b/scipy/sparse/csgraph/dijkstra_radix_heap.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6394fef53268ef1acd77b6fac41660358029feaa
+--- /dev/null
++++ b/scipy/sparse/csgraph/dijkstra_radix_heap.h
+@@ -0,0 +1,246 @@
++#ifndef SCIPY_SPARSE_CSGRAPH_DIJKSTRA_RADIX_HEAP_H
++#define SCIPY_SPARSE_CSGRAPH_DIJKSTRA_RADIX_HEAP_H
++
++#include <algorithm>
++#include <array>
++#include <cassert>
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <functional>
++#include <limits>
++#include <queue>
++#include <utility>
++#include <vector>
++
++namespace scipy::sparse::csgraph {
++
++// Declare allocation-taking methods with `except +` in Cython, including the
++// binary fallback. Cython's libcpp.queue declaration does not translate push.
++using DijkstraBinaryHeap = std::priority_queue<std::pair<double, unsigned int>>;
++
++inline bool dijkstra_radix_heap_supported() noexcept {
++    if constexpr (sizeof(double) != sizeof(std::uint64_t)) {
++        return false;
++    } else {
++        if (!std::numeric_limits<double>::is_iec559) {
++            return false;
++        }
++        // IEEE arithmetic alone does not exclude mixed-endian encodings.
++        const double one = 1.0;
++        std::uint64_t bits;
++        std::memcpy(&bits, &one, sizeof(bits));
++        return bits == UINT64_C(0x3ff0000000000000);
++    }
++}
++
++// A monotone priority queue with the same {-distance, vertex} interface as
++// std::priority_queue<std::pair<double, unsigned int>>. All inserted distances
++// must be finite, nonnegative, and no smaller than the last extracted distance.
++// Equal-distance vertices may be returned in any order.
++//
++// For nonnegative IEEE binary64 values, the unsigned bit representations have
++// the same order as the values. Bucket i groups keys whose highest differing
++// bit from last_ is i - 1; bucket 0 contains keys equal to last_. When bucket 0
++// is empty, the first nonempty bucket contains the global minimum. Rebase last_
++// to that minimum and redistribute its entries into strictly lower buckets.
++// Thus each entry moves at most 64 times before extraction.
++class DijkstraRadixHeap {
++public:
++    using value_type = std::pair<double, unsigned int>;
++
++    DijkstraRadixHeap() noexcept = default;
++
++    bool empty() const noexcept { return size() == 0; }
++    std::size_t size() const noexcept {
++        return binary_mode_ ? binary_heap_.size() : size_;
++    }
++
++    bool binary_mode() const noexcept { return binary_mode_; }
++    DijkstraBinaryHeap& binary_heap() noexcept {
++        assert(binary_mode_);
++        return binary_heap_;
++    }
++
++    void push(const value_type& value) {
++        if (binary_mode_) {
++            binary_heap_.push(value);
++            return;
++        } else {
++            // Normalize signed zero; a drained queue can begin another source.
++            const double distance = value.first == 0.0 ? 0.0 : -value.first;
++            const auto key = to_key(distance);
++            if (empty() && key == 0) {
++                last_ = 0;
++            }
++            assert(key >= last_);
++            const auto target = bucket_index(key ^ last_);
++            buckets_[target].emplace_back(key, value.second);
++            nonempty_mask_ |= UINT64_C(1) << target;
++            const auto maximum = std::numeric_limits<std::size_t>::max();
++            work_credit_ = work_credit_ > maximum - redistribution_budget_
++                ? maximum : work_credit_ + redistribution_budget_;
++        }
++        ++size_;
++        peak_size_ = std::max(peak_size_, size_);
++    }
++
++    value_type top() {
++        assert(!empty());
++        if (binary_mode_) {
++            return binary_heap_.top();
++        }
++        if (buckets_[0].empty()) {
++            // A binary heap avoids radix rebasing for a persistently tiny
++            // frontier. Delay the decision to observe initial graph growth.
++            if (peak_size_ <= 4 && narrow_extractions_ >= 256) {
++                switch_to_binary();
++                return binary_heap_.top();
++            }
++            assert(nonempty_mask_ != 0);
++            const auto lowest = nonempty_mask_ & -nonempty_mask_;
++            const auto i = bucket_index(lowest) - 1;
++            auto& bucket = buckets_[i];
++            if (bucket.size() > work_credit_) {
++                switch_to_binary();
++                return binary_heap_.top();
++            }
++            work_credit_ -= bucket.size();
++            last_ = std::numeric_limits<std::uint64_t>::max();
++            for (const auto& value : bucket) {
++                last_ = std::min(last_, value.first);
++            }
++            const auto moved = bucket.size();
++            std::uint64_t redistributed_mask = 0;
++            for (const auto& value : bucket) {
++                const auto target = bucket_index(value.first ^ last_);
++                buckets_[target].push_back(value);
++                redistributed_mask |= UINT64_C(1) << target;
++            }
++            // The first nonempty source bucket has no occupied lower
++            // buckets. Destination sizes therefore count just these moves.
++            bool poor = false;
++            if (moved >= 64) {
++                auto mask = redistributed_mask & ~UINT64_C(1);
++                const auto retained = moved - moved / 8;
++                while (mask != 0) {
++                    const auto lowest = mask & -mask;
++                    const auto target = bucket_index(lowest) - 1;
++                    if (buckets_[target].size() >= retained) {
++                        poor = true;
++                        break;
++                    }
++                    mask &= mask - 1;
++                }
++            }
++            poor_rebases_ = poor ? poor_rebases_ + 1 : 0;
++            bucket.clear();
++            nonempty_mask_ = (nonempty_mask_ & ~(UINT64_C(1) << i))
++                | redistributed_mask;
++            // Otherwise each radix level can retain a full queue's storage.
++            // Bound empty-bucket retention while caching small allocations.
++            const std::size_t retained_limit =
++                std::max<std::size_t>(64, peak_size_ / buckets_.size());
++            if (bucket.capacity() > retained_limit) {
++                std::vector<entry_type>().swap(bucket);
++            }
++            if (poor_rebases_ >= 2) {
++                switch_to_binary();
++                return binary_heap_.top();
++            }
++        }
++        const auto& value = buckets_[0].back();
++        return {-from_key(value.first), value.second};
++    }
++
++    void pop() noexcept {
++        // As for std::priority_queue, the caller must not pop an empty queue.
++        // The Dijkstra loop always calls top() immediately before pop().
++        assert(!empty());
++        if (binary_mode_) {
++            binary_heap_.pop();
++            return;
++        } else {
++            assert(!buckets_[0].empty());
++            if (peak_size_ <= 4) {
++                ++narrow_extractions_;
++            }
++            buckets_[0].pop_back();
++            if (buckets_[0].empty()) {
++                nonempty_mask_ &= ~UINT64_C(1);
++            }
++        }
++        --size_;
++    }
++
++private:
++    using entry_type = std::pair<std::uint64_t, unsigned int>;
++    // Finite nonnegative keys have a clear sign bit, so only 64 buckets
++    // (including bucket zero) are needed.
++    std::array<std::vector<entry_type>, 64> buckets_;
++    std::uint64_t last_ = 0;
++    std::uint64_t nonempty_mask_ = 0;
++    std::size_t size_ = 0;
++    std::size_t peak_size_ = 0;
++    std::size_t narrow_extractions_ = 0;
++    unsigned int poor_rebases_ = 0;
++    // Each successful insertion buys a fixed amount of redistribution work.
++    // The fallback persists when the queue is reused for another source.
++    static constexpr std::size_t redistribution_budget_ = 16;
++    std::size_t work_credit_ = 0;
++    bool binary_mode_ = false;
++    DijkstraBinaryHeap binary_heap_;
++
++    void switch_to_binary() {
++        std::vector<value_type> entries;
++        entries.reserve(size_);
++        for (const auto& bucket : buckets_) {
++            for (const auto& value : bucket) {
++                entries.emplace_back(-from_key(value.first), value.second);
++            }
++        }
++        // Moving the vector into priority_queue performs linear-time heapify.
++        binary_heap_ = DijkstraBinaryHeap(std::less<value_type>(),
++                                          std::move(entries));
++        for (auto& bucket : buckets_) {
++            std::vector<entry_type>().swap(bucket);
++        }
++        nonempty_mask_ = 0;
++        size_ = 0;
++        binary_mode_ = true;
++    }
++
++    static std::uint64_t to_key(double value) noexcept {
++        std::uint64_t key;
++        std::memcpy(&key, &value, sizeof(key));
++        return key;
++    }
++
++    static double from_key(std::uint64_t key) noexcept {
++        double value;
++        std::memcpy(&value, &key, sizeof(value));
++        return value;
++    }
++
++    static unsigned int bucket_index(std::uint64_t difference) noexcept {
++        if (difference == 0) {
++            return 0;
++        }
++#if defined(__GNUC__) || defined(__clang__)
++        return 64 - static_cast<unsigned int>(__builtin_clzll(difference));
++#else
++        // Portable C++17 fallback; std::countl_zero requires C++20.
++        unsigned int result = 1;
++        if (difference >> 32) { difference >>= 32; result += 32; }
++        if (difference >> 16) { difference >>= 16; result += 16; }
++        if (difference >> 8) { difference >>= 8; result += 8; }
++        if (difference >> 4) { difference >>= 4; result += 4; }
++        if (difference >> 2) { difference >>= 2; result += 2; }
++        if (difference >> 1) { result += 1; }
++        return result;
++#endif
++    }
++};
++
++}  // namespace scipy::sparse::csgraph
++#endif
+diff --git a/scipy/sparse/csgraph/tests/test_shortest_path.py b/scipy/sparse/csgraph/tests/test_shortest_path.py
+index bcfd990f24a32dd21dde1d1fef3baa428b7bbb82..bbb20b7b91e5feee5c49325cf3c1fe4f70a228bd 100644
+--- a/scipy/sparse/csgraph/tests/test_shortest_path.py
++++ b/scipy/sparse/csgraph/tests/test_shortest_path.py
+@@ -554,3 +554,784 @@ def test_20904(min_only, directed, return_predecessors, index_dtype, indices):
+         min_only=min_only,
+         return_predecessors=return_predecessors,
+     )
++
++
++def _check_dijkstra_paths(weights, indices, result, min_only):
++    """Check paths without requiring a particular choice between tied paths."""
++    distances, predecessors = result[:2]
++    n = weights.shape[0]
++    assert distances.dtype == np.float64
++    assert predecessors.dtype == np.int32
++    if min_only:
++        sources = result[2]
++        assert sources.dtype == np.int32
++        assert_array_equal(sources[indices], indices)
++        assert_array_equal(sources[np.isinf(distances)], -9999)
++    for row, (dist, pred) in enumerate(zip(distances.reshape(-1, n),
++                                         predecessors.reshape(-1, n))):
++        assert_array_equal(pred[np.isinf(dist)], -9999)
++        for target in np.flatnonzero(np.isfinite(dist)):
++            source = sources[target] if min_only else indices[row]
++            assert source in indices
++            assert dist[source] == 0
++            assert pred[source] == -9999
++            visited = set()
++            node = target
++            while node != source:
++                assert node not in visited
++                visited.add(node)
++                parent = pred[node]
++                assert 0 <= parent < n
++                assert np.isfinite(weights[parent, node])
++                assert dist[node] == dist[parent] + weights[parent, node]
++                if min_only:
++                    assert sources[parent] == source
++                node = parent
++
++
++@pytest.mark.parametrize('directed', [True, False])
++@pytest.mark.parametrize('min_only', [True, False])
++@pytest.mark.parametrize('limit', [0, 0.9, 1, 2.5, np.inf, np.nan])
++def test_dijkstra_unweighted_sparse_structure(directed, min_only, limit):
++    # Stored zeros and nonfinite weights are edges for unweighted CSR input.
++    # Include unsorted/duplicate edges, self-loops and disconnected components.
++    graph = scipy.sparse.csr_array(
++        ([np.nan, 0, 3, 1, np.inf, 0, 0, 5, 4, 3, 0],
++         [2, 1, 2, 0, 3, 2, 4, 4, 5, 3, 7],
++         [0, 4, 5, 6, 8, 9, 10, 11, 11]), shape=(8, 8)
++    )
++    original = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
++    indices = np.array([0, 3, 0], dtype=np.int32)
++    unit_graph = graph.copy()
++    unit_graph.data.fill(1)
++    expected = shortest_path(unit_graph, method='FW', directed=directed)
++    expected = expected[indices]
++    expected = np.where(expected <= limit, expected, np.inf)
++    expected[np.arange(len(indices)), indices] = 0
++    if min_only:
++        expected = expected.min(axis=0)
++
++    result = dijkstra(graph, directed=directed, indices=indices,
++                      unweighted=True, min_only=min_only, limit=limit,
++                      return_predecessors=True)
++    assert_array_equal(result[0], expected)
++    assert_array_equal(
++        dijkstra(graph, directed=directed, indices=indices, unweighted=True,
++                 min_only=min_only, limit=limit), expected
++    )
++    weights = np.where(unit_graph.toarray() != 0, 1., np.inf)
++    if not directed:
++        weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, indices, result, min_only)
++    for actual, before in zip((graph.data, graph.indices, graph.indptr), original):
++        assert_array_equal(actual, before)
++
++
++@pytest.mark.parametrize('directed', [True, False])
++@pytest.mark.parametrize('min_only', [True, False])
++@pytest.mark.parametrize('limit', [0, 2.5, np.inf])
++def test_dijkstra_weighted_duplicate_edges(directed, min_only, limit):
++    # Direct CSR construction preserves parallel edges and their ordering.
++    # Exact binary fractions allow an exact comparison with Bellman-Ford.
++    rng = np.random.default_rng(912843)
++    n = 31
++    rows = np.sort(rng.integers(n - 1, size=160))
++    cols = rng.integers(n - 1, size=160)
++    data = rng.choice([0., 0.25, 1., 2., 5.], size=160)
++    indptr = np.r_[0, np.cumsum(np.bincount(rows, minlength=n))]
++    graph = scipy.sparse.csr_array((data, cols, indptr), shape=(n, n))
++    indices = np.array([0, 7, 0], dtype=np.int32)
++    expected = bellman_ford(graph, directed=directed, indices=indices)
++    expected[expected > limit] = np.inf
++    if min_only:
++        expected = expected.min(axis=0)
++    result = dijkstra(graph, directed=directed, indices=indices, limit=limit,
++                      min_only=min_only, return_predecessors=True)
++    assert_array_equal(result[0], expected)
++    assert_array_equal(
++        dijkstra(graph, directed=directed, indices=indices, limit=limit,
++                 min_only=min_only), expected
++    )
++    weights = np.full((n, n), np.inf)
++    np.minimum.at(weights, (rows, cols), data)
++    if not directed:
++        weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, indices, result, min_only)
++
++
++@pytest.mark.parametrize('unweighted', [True, False])
++@pytest.mark.parametrize('min_only', [True, False])
++@pytest.mark.parametrize('indices', [-1, [[0, -1], [0, 1]], [],
++                                   np.empty((2, 0), dtype=int)])
++def test_dijkstra_index_shapes(unweighted, min_only, indices):
++    graph = scipy.sparse.csr_array([[0., 2., 0.],
++                                    [0., 0., 3.],
++                                    [0., 0., 0.]])
++    index_array = np.asarray(indices, dtype=int)
++    flat_indices = index_array.ravel() % graph.shape[0]
++    result = dijkstra(graph, indices=indices, min_only=min_only,
++                      unweighted=unweighted, return_predecessors=True)
++    expected_shape = (3,) if min_only else index_array.shape + (3,)
++    assert all(array.shape == expected_shape for array in result)
++    expected = shortest_path(graph, method='FW', unweighted=unweighted)
++    expected = expected[flat_indices]
++    if min_only:
++        expected = (expected.min(axis=0) if len(flat_indices)
++                    else np.full(3, np.inf))
++    else:
++        expected = expected.reshape(expected_shape)
++    assert_array_equal(result[0], expected)
++    if not len(flat_indices):
++        for array in result[1:]:
++            assert_array_equal(array, np.full(expected_shape, -9999))
++
++
++@pytest.mark.parametrize('unweighted', [True, False])
++@pytest.mark.parametrize('directed', [True, False])
++def test_dijkstra_strided_readonly_csr(unweighted, directed):
++    graph = scipy.sparse.csr_array(directed_G)
++    expected = dijkstra(graph, directed=directed, unweighted=unweighted,
++                        indices=[0, 2], return_predecessors=True)
++    # Each CSR buffer can be both noncontiguous and read-only.
++    for name in ('data', 'indices', 'indptr'):
++        original = getattr(graph, name)
++        backing = np.empty(original.size * 2, dtype=original.dtype)
++        buffer = backing[::2]
++        buffer[:] = original
++        buffer.flags.writeable = False
++        setattr(graph, name, buffer)
++    actual = dijkstra(graph, directed=directed, unweighted=unweighted,
++                      indices=[0, 2], return_predecessors=True)
++    for actual_array, expected_array in zip(actual, expected):
++        assert_array_equal(actual_array, expected_array)
++
++
++@pytest.mark.parametrize('unweighted', [True, False])
++@pytest.mark.parametrize('min_only', [True, False])
++@pytest.mark.parametrize('directed', [True, False])
++def test_dijkstra_empty_graph(unweighted, min_only, directed):
++    graph = scipy.sparse.csr_array((0, 0))
++    result = dijkstra(graph, unweighted=unweighted, directed=directed,
++                      min_only=min_only, return_predecessors=True)
++    expected_shape = (0,) if min_only else (0, 0)
++    assert all(array.shape == expected_shape for array in result)
++
++
++@pytest.mark.parametrize('unweighted', [True, False])
++@pytest.mark.parametrize('weight', [1., 2.5])
++def test_dijkstra_many_duplicate_sources(unweighted, weight):
++    # The source list can be longer than the number of vertices.
++    graph = scipy.sparse.csr_array([[0., 1., 0.],
++                                    [0., 0., 1.],
++                                    [0., 0., 0.]])
++    graph.data.fill(weight)
++    indices = np.zeros(100, dtype=np.int32)
++    distances, predecessors, sources = dijkstra(
++        graph, indices=indices, min_only=True, unweighted=unweighted,
++        return_predecessors=True
++    )
++    step = 1. if unweighted else weight
++    assert_array_equal(distances, [0., step, 2 * step])
++    assert_array_equal(predecessors, [-9999, 0, 1])
++    assert_array_equal(sources, [0, 0, 0])
++
++
++@pytest.mark.parametrize('min_only', [True, False])
++def test_dijkstra_negative_weight_warning(min_only):
++    # Preserve the existing warning and queue behavior for negative weights.
++    # This DAG requires extracting a smaller label after a larger one, so it
++    # must not use a priority queue restricted to nondecreasing labels.
++    graph = scipy.sparse.csr_array([[0., 2., 1., 0.],
++                                    [0., 0., -2., 0.],
++                                    [0., 0., 0., 3.],
++                                    [0., 0., 0., 0.]])
++    indices = np.zeros(100 if min_only else 2, dtype=np.int32)
++    expected = bellman_ford(graph, indices=indices)
++    if min_only:
++        expected = expected.min(axis=0)
++    with pytest.warns(UserWarning, match='Graph has negative weights'):
++        result = dijkstra(graph, indices=indices, min_only=min_only,
++                          return_predecessors=True)
++    assert_array_equal(result[0], expected)
++    weights = graph.toarray()
++    weights[weights == 0] = np.inf
++    _check_dijkstra_paths(weights, indices, result, min_only)
++
++
++def test_dijkstra_nonfinite_weights():
++    # NaN and infinity cannot improve a weighted distance. Overflowing sums
++    # must not introduce a reachable vertex, either.
++    large = np.finfo(float).max
++    tiny = np.nextafter(0., 1.)
++    graph = scipy.sparse.csr_array(
++        ([np.nan, np.inf, -0., large, tiny, large, tiny],
++         ([0, 0, 0, 0, 0, 4, 5], [1, 2, 3, 4, 5, 6, 7])),
++        shape=(8, 8)
++    )
++    distances, predecessors = dijkstra(graph, indices=0,
++                                        return_predecessors=True)
++    assert_array_equal(distances, [0., np.inf, np.inf, 0., large, tiny,
++                                   np.inf, 2 * tiny])
++    assert_array_equal(predecessors, [-9999, -9999, -9999, 0, 0, 0, -9999, 5])
++
++
++@pytest.mark.parametrize('weight', [1., np.nextafter(1., 0.),
++                                   np.nextafter(1., 2.)])
++@pytest.mark.parametrize('directed', [True, False])
++@pytest.mark.parametrize('min_only', [True, False])
++@pytest.mark.parametrize('limit', [1., np.inf])
++def test_dijkstra_unit_weight_boundary(weight, directed, min_only, limit):
++    # A late non-unit edge must not be mistaken for a unit edge, even when it
++    # differs by a single representable value and changes the limit decision.
++    graph = scipy.sparse.csr_array(
++        ([1., 1., 1., weight], ([0, 1, 2, 4], [1, 2, 3, 5])), shape=(7, 7)
++    )
++    indices = np.array([0, 4, 4], dtype=np.int32)
++    expected = bellman_ford(graph, directed=directed, indices=indices)
++    expected[expected > limit] = np.inf
++    if min_only:
++        expected = expected.min(axis=0)
++    result = dijkstra(graph, directed=directed, indices=indices, limit=limit,
++                      min_only=min_only, return_predecessors=True)
++    assert_array_equal(result[0], expected)
++    weights = graph.toarray()
++    weights[weights == 0] = np.inf
++    if not directed:
++        weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, indices, result, min_only)
++
++
++@pytest.mark.parametrize('min_only', [True, False])
++def test_dijkstra_unit_weight_all_sources(min_only):
++    graph = scipy.sparse.csr_array(np.ones((6, 6)))
++    result = dijkstra(graph, min_only=min_only, return_predecessors=True)
++    expected = np.zeros(6) if min_only else np.ones((6, 6)) - np.eye(6)
++    assert_array_equal(result[0], expected)
++    _check_dijkstra_paths(np.ones((6, 6)), np.arange(6), result, min_only)
++
++
++def _dijkstra_zero_component_graph():
++    # The zero edges connect all vertices only when directions are ignored.
++    # Other stored edges include finite, infinite, and NaN weights.
++    return scipy.sparse.csr_array(
++        ([0., 0., 0., -0., 0., 0., 3., np.inf, np.nan, -0., 0.],
++         ([0, 2, 2, 4, 5, 6, 0, 6, 1, 2, 0],
++          [1, 1, 3, 3, 4, 5, 4, 0, 5, 2, 2])), shape=(7, 7)
++    )
++
++
++@pytest.mark.parametrize('limit', [0., 1.5, np.inf, np.nan])
++@pytest.mark.parametrize('sparse_format', ['csr', 'csc'])
++def test_dijkstra_zero_component_all_pairs(limit, sparse_format):
++    graph = _dijkstra_zero_component_graph().asformat(sparse_format)
++    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
++    for array in (graph.data, graph.indices, graph.indptr):
++        array.flags.writeable = False
++    result = dijkstra(graph, directed=False, limit=limit)
++    expected = np.zeros((7, 7))
++    if np.isnan(limit):
++        expected.fill(np.inf)
++        np.fill_diagonal(expected, 0)
++    assert_array_equal(result, expected)
++    assert not np.any(np.signbit(result))
++    for actual, original in zip((graph.data, graph.indices, graph.indptr), before):
++        assert_array_equal(actual, original)
++
++
++@pytest.mark.parametrize('limit', [0., 2., 2.5, np.inf, np.nan])
++@pytest.mark.parametrize('bridge_weight', [2.5, np.nextafter(0., 1.)])
++def test_dijkstra_zero_component_disconnected(limit, bridge_weight):
++    graph = _dijkstra_zero_component_graph()
++    graph[4, 3] = bridge_weight
++    # Positive edges now connect two distinct zero-weight components.
++    expected = bellman_ford(graph, directed=False)
++    expected = np.where(expected <= limit, expected, np.inf)
++    np.fill_diagonal(expected, 0)
++    result = dijkstra(graph, directed=False, limit=limit)
++    assert_array_equal(result, expected)
++
++
++@pytest.mark.parametrize('directed, min_only, indices', [
++    (True, False, None),
++    (False, False, None),
++    (False, False, [0, 4, 0]),
++    (False, False, -1),
++    (False, True, None),
++    (False, True, [0, 4, 0]),
++])
++@pytest.mark.parametrize('limit', [0., np.inf, np.nan])
++def test_dijkstra_zero_component_query_modes(directed, min_only, indices, limit):
++    graph = _dijkstra_zero_component_graph()
++    normalized = (np.arange(7) if indices is None
++                  else np.asarray(indices, dtype=int).ravel() % 7)
++    expected = bellman_ford(graph, directed=directed)[normalized]
++    expected = np.where(expected <= limit, expected, np.inf)
++    expected[np.arange(len(normalized)), normalized] = 0
++    if min_only:
++        expected = expected.min(axis=0)
++    elif np.ndim(indices) == 0 and indices is not None:
++        expected = expected[0]
++    result = dijkstra(graph, directed=directed, indices=indices, limit=limit,
++                      min_only=min_only, return_predecessors=True)
++    assert_array_equal(result[0], expected)
++    assert_array_equal(dijkstra(graph, directed=directed, indices=indices,
++                                limit=limit, min_only=min_only), expected)
++    weights = np.full((7, 7), np.inf)
++    coo = graph.tocoo()
++    finite = np.isfinite(coo.data)
++    np.minimum.at(weights, (coo.row[finite], coo.col[finite]), coo.data[finite])
++    if not directed:
++        weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, normalized, result, min_only)
++
++
++@pytest.mark.parametrize('n', [1, 5])
++@pytest.mark.parametrize('sparse_input', [True, False])
++def test_dijkstra_zero_non_edges(n, sparse_input):
++    graph = (scipy.sparse.csr_array((n, n)) if sparse_input
++             else np.zeros((n, n)))
++    expected = np.full((n, n), np.inf)
++    np.fill_diagonal(expected, 0)
++    assert_array_equal(dijkstra(graph, directed=False), expected)
++
++
++@pytest.mark.parametrize('limit', [0., np.nextafter(0., 1.), 1., np.inf, np.nan])
++def test_dijkstra_zero_components_floating_point(limit):
++    # Reversing the nonzero additions changes rounding. Zero-connected rows
++    # agree exactly, but the entire floating-point distance matrix need not
++    # be symmetric, even though the graph is undirected.
++    graph = scipy.sparse.csr_array(
++        ([0., 1e16, 1., 1., 1., 0., np.nextafter(0., 1.)],
++         (np.arange(7), np.arange(1, 8))), shape=(8, 8)
++    )
++    expected = np.stack([dijkstra(graph, directed=False, indices=source,
++                                  limit=limit) for source in range(8)])
++    result = dijkstra(graph, directed=False, limit=limit)
++    assert_array_equal(result, expected)
++    if np.isinf(limit):
++        assert expected[0, 5] != expected[5, 0]
++        assert_array_equal(expected[0], expected[1])
++        assert_array_equal(expected[5], expected[6])
++
++
++@pytest.mark.parametrize('limit', [0., 1., 3., np.inf, np.nan])
++def test_dijkstra_interleaved_zero_components(limit):
++    # Component members are interleaved by index; the final vertex is isolated.
++    graph = scipy.sparse.csr_array(
++        ([0., 0., 0., 0., 0., 0., 0., 2.5, 1., 7.],
++         ([5, 9, 7, 4, 6, 3, 8, 9, 4, 2],
++          [0, 5, 1, 7, 2, 6, 3, 7, 8, 0])), shape=(11, 11)
++    )
++    component_distances = np.array([[0., 2.5, 3.5, np.inf],
++                                    [2.5, 0., 1., np.inf],
++                                    [3.5, 1., 0., np.inf],
++                                    [np.inf, np.inf, np.inf, 0.]])
++    components = np.array([0, 1, 2, 2, 1, 0, 2, 1, 2, 0, 3])
++    expected = component_distances[components[:, None], components]
++    expected = np.where(expected <= limit, expected, np.inf)
++    np.fill_diagonal(expected, 0)
++    assert_array_equal(dijkstra(graph, directed=False, limit=limit), expected)
++
++
++@pytest.mark.skipif(IS_WASM, reason='ThreadPoolExecutor requires thread support')
++@pytest.mark.parametrize('unweighted', [True, False])
++def test_dijkstra_concurrent_readonly_graph(unweighted):
++    from concurrent.futures import ThreadPoolExecutor
++
++    rng = np.random.default_rng(687213)
++    n, degree = 1000, 8
++    graph = scipy.sparse.csr_array(
++        (rng.uniform(.1, 1., size=n * degree),
++         rng.integers(n, size=n * degree),
++         np.arange(0, (n + 1) * degree, degree)), shape=(n, n)
++    )
++    for array in (graph.data, graph.indices, graph.indptr):
++        array.flags.writeable = False
++
++    def query(source):
++        return dijkstra(graph, indices=[source, (source + 111) % n],
++                        unweighted=unweighted, return_predecessors=True)
++
++    sources = [0, 17, 203, 777, 0, 51, 999, 605]
++    expected = [query(source) for source in sources]
++    with ThreadPoolExecutor(max_workers=4) as executor:
++        actual = list(executor.map(query, sources))
++    for result, reference in zip(actual, expected):
++        for array, expected_array in zip(result, reference):
++            assert_array_equal(array, expected_array)
++
++
++def test_dijkstra_broad_binary64_keys_and_heap_reuse():
++    # These weights have successively longer common binary64 prefixes.
++    # Include the full finite exponent range and reuse the drained queue
++    # across independent sources, including an isolated source in between.
++    prefixes = 2. - np.ldexp(1., -np.arange(53))
++    weights = np.r_[np.repeat(prefixes, 8), np.nextafter(0., 1.),
++                    np.finfo(float).tiny, np.ldexp(1., -500),
++                    np.ldexp(1., 500), np.finfo(float).max]
++    n = len(weights) + 3
++    graph = scipy.sparse.csr_array(
++        (np.r_[weights, weights[::-1]],
++         (np.repeat([0, 1], len(weights)), np.tile(np.arange(3, n), 2))),
++        shape=(n, n)
++    )
++    indices = [0, 2, 1, 0]
++    expected = np.full((4, n), np.inf)
++    expected[np.arange(4), indices] = 0
++    expected[0, 3:] = expected[3, 3:] = weights
++    expected[2, 3:] = weights[::-1]
++    expected_predecessors = np.full((4, n), -9999, dtype=np.int32)
++    expected_predecessors[0, 3:] = expected_predecessors[3, 3:] = 0
++    expected_predecessors[2, 3:] = 1
++    distances, predecessors = dijkstra(
++        graph, indices=indices, return_predecessors=True
++    )
++    assert_array_equal(distances, expected)
++    assert_array_equal(predecessors, expected_predecessors)
++
++
++@pytest.mark.parametrize('sparse_format', ['csr', 'csc'])
++@pytest.mark.parametrize('limit', [0., 1., 2., 1e16, np.inf, np.nan])
++def test_dijkstra_zero_quotient_multigraph(sparse_format, limit):
++    # Four interleaved zero components have minimum members 0, 2, 3, and 4;
++    # vertex 12 is isolated. Representatives cannot serve as compact labels.
++    # The 25 stored edges meet the finite-limit C*C <= nnz bound exactly.
++    rows = np.array([0, 8, 5, 9, 3, 10, 7, 7,
++                     8, 8, 2, 1, 5, 9, 9, 3, 5, 6, 11, 10,
++                     0, 2, 3, 4, 12])
++    cols = np.array([1, 1, 2, 5, 6, 3, 4, 11,
++                     9, 9, 0, 5, 8, 10, 10, 2, 6, 7, 10, 11,
++                     0, 2, 3, 4, 12])
++    data = np.array([0., 0., 0., -0., 0., 0., 0., 0.,
++                     1e16, 1e16 + 4., 1e16 + 8., np.nan, np.inf,
++                     1., 3., 2., np.nan, 1., 4., np.inf,
++                     2., 4., np.nan, np.inf, 7.])
++    order = np.argsort(rows, kind='stable')
++    indptr = np.r_[0, np.cumsum(np.bincount(rows, minlength=13))]
++    # Raw CSR construction preserves parallel edges with different weights.
++    graph = scipy.sparse.csr_array(
++        (data[order], cols[order], indptr), shape=(13, 13)
++    ).asformat(sparse_format)
++    assert graph.nnz == 25
++    expected = bellman_ford(graph, directed=False)
++    expected = np.where(expected <= limit, expected, np.inf)
++    np.fill_diagonal(expected, 0)
++    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
++    for array in (graph.data, graph.indices, graph.indptr):
++        array.flags.writeable = False
++
++    result = dijkstra(graph, directed=False, limit=limit)
++    assert_array_equal(result, expected)
++    # Explicit indices also check the original per-source computation route.
++    separate = dijkstra(graph, directed=False, indices=np.arange(13), limit=limit)
++    assert_array_equal(result, separate)
++    if np.isinf(limit):
++        # Adjacency is symmetric, but reversing floating additions is not.
++        assert result[0, 4] != result[4, 0]
++        assert result[0, 2] == 1e16
++    for actual, original in zip((graph.data, graph.indices, graph.indptr), before):
++        assert_array_equal(actual, original)
++        assert actual.dtype == original.dtype
++        assert not actual.flags.writeable
++
++
++@pytest.mark.parametrize('graph_format',
++                         ['csr', 'csc', 'coo', 'bsr', 'dense', 'masked'])
++@pytest.mark.parametrize('overwrite', [False, True])
++@pytest.mark.parametrize('directed, indices, return_predecessors, unweighted', [
++    (True, None, False, False),
++    (False, [[0, -1], [1, 0]], True, False),
++    (True, -1, True, True),
++    (False, [0, 2], False, True),
++])
++def test_shortest_path_explicit_dijkstra(graph_format, overwrite, directed,
++                                         indices, return_predecessors,
++                                         unweighted):
++    graph = np.array([[0., 2., 0., 0.],
++                       [0., 0., 3., 0.],
++                       [1., 0., 0., 4.],
++                       [0., 0., 0., 0.]])
++    if graph_format == 'masked':
++        mask = graph == 0
++        mask[0, 3] = False  # A real zero-weight edge in the masked graph.
++        graph = np.ma.array(graph, mask=mask)
++    elif graph_format == 'bsr':
++        graph = scipy.sparse.csr_array(graph).tobsr(blocksize=(2, 2))
++    elif graph_format != 'dense':
++        graph = scipy.sparse.csr_array(graph).asformat(graph_format)
++    before = graph.copy()
++    kwargs = dict(directed=directed, indices=indices,
++                  return_predecessors=return_predecessors, unweighted=unweighted)
++    expected = dijkstra(graph, **kwargs)
++    actual = shortest_path(graph, method='D', overwrite=overwrite, **kwargs)
++    if return_predecessors:
++        for actual_array, expected_array in zip(actual, expected):
++            assert_array_equal(actual_array, expected_array)
++    else:
++        assert_array_equal(actual, expected)
++
++    # overwrite applies only to Floyd-Warshall, including for dense inputs.
++    assert graph.shape == before.shape
++    assert graph.dtype == before.dtype
++    if scipy.sparse.issparse(graph):
++        assert graph.format == before.format
++        for name in ('data', 'indices', 'indptr', 'row', 'col'):
++            if hasattr(before, name):
++                assert_array_equal(getattr(graph, name), getattr(before, name))
++                assert getattr(graph, name).dtype == getattr(before, name).dtype
++    elif np.ma.isMaskedArray(graph):
++        assert_array_equal(graph.data, before.data)
++        assert_array_equal(np.ma.getmaskarray(graph), np.ma.getmaskarray(before))
++    else:
++        assert_array_equal(graph, before)
++
++
++@pytest.mark.parametrize('overwrite', [False, True])
++@pytest.mark.parametrize('graph, indices, error', [
++    (np.ones(3), None, ValueError),
++    (np.zeros((2, 3)), None, ValueError),
++    (np.zeros((2, 2, 1)), None, ValueError),
++    (scipy.sparse.csr_array((2, 3)), None, ValueError),
++    (np.array([['not a weight']]), None, TypeError),
++    (np.eye(3), 3, ValueError),
++    (np.eye(3), -4, ValueError),
++    (np.eye(3), [0, 3], ValueError),
++    (np.eye(3), 'not an index', ValueError),
++])
++def test_shortest_path_explicit_dijkstra_errors(graph, indices, error, overwrite):
++    with pytest.raises(error):
++        dijkstra(graph.copy(), indices=indices)
++    with pytest.raises(error):
++        shortest_path(graph.copy(), method='D', indices=indices,
++                      overwrite=overwrite)
++
++
++@pytest.mark.parametrize('sparse_input', [False, True])
++@pytest.mark.parametrize('complex_weights', [False, True])
++@pytest.mark.parametrize('unweighted', [False, True])
++def test_shortest_path_explicit_dijkstra_warnings(sparse_input, complex_weights,
++                                                 unweighted):
++    # No negative cycle: the warning is required even in unweighted mode.
++    graph = np.array([[0., -2., 4.], [0., 0., 1.], [0., 0., 0.]])
++    if complex_weights:
++        graph = graph.astype(complex)
++        graph[0, 1] += .5j
++    if sparse_input:
++        graph = scipy.sparse.csr_array(graph)
++    kwargs = dict(indices=0, unweighted=unweighted, return_predecessors=True)
++    with warnings.catch_warnings(record=True) as expected_warnings:
++        warnings.simplefilter('always')
++        expected = dijkstra(graph, **kwargs)
++    with warnings.catch_warnings(record=True) as actual_warnings:
++        warnings.simplefilter('always')
++        actual = shortest_path(graph, method='D', overwrite=True, **kwargs)
++    for actual_array, expected_array in zip(actual, expected):
++        assert_array_equal(actual_array, expected_array)
++    assert any('Graph has negative weights' in str(item.message)
++               for item in actual_warnings)
++    if complex_weights:
++        assert any(issubclass(item.category, np.exceptions.ComplexWarning)
++                   for item in actual_warnings)
++    # A redundant validation formerly emitted an additional complex warning.
++    # Warning categories, rather than duplicate warning counts, are contractual.
++    assert {item.category for item in actual_warnings} == {
++        item.category for item in expected_warnings
++    }
++
++
++def test_shortest_path_explicit_dijkstra_readonly_overwrite():
++    graph = np.array([[0., 2., 0.], [0., 0., 3.], [0., 0., 0.]])
++    before = graph.copy()
++    graph.flags.writeable = False
++    expected = dijkstra(graph, indices=[0, 2], return_predecessors=True)
++    actual = shortest_path(graph, method='D', indices=[0, 2],
++                           return_predecessors=True, overwrite=True)
++    for actual_array, expected_array in zip(actual, expected):
++        assert_array_equal(actual_array, expected_array)
++    assert_array_equal(graph, before)
++    assert not graph.flags.writeable
++
++
++def _dijkstra_forest_multigraph():
++    tiny = np.nextafter(0., 1.)
++    large = np.finfo(float).max
++    rows = np.array([0, 1, 2, 1, 4, 5, 6, 8, 9, 1, 0, 10, 3, 7, 0, 4, 9, 11])
++    cols = np.array([1, 2, 3, 4, 5, 6, 7, 9, 10, 0, 1, 9, 8, 8, 0, 4, 9, 11])
++    data = np.array([1e16, 1., 1., tiny, large, large, -0., .25, 2.,
++                     1e16 + 4., 1e16 + 8., 3., np.nan, np.inf,
++                     7., np.nan, np.inf, 0.])
++    order = np.argsort(rows, kind='stable')
++    indptr = np.r_[0, np.cumsum(np.bincount(rows, minlength=14))]
++    # Preserve duplicate and opposite-direction edges as separate entries.
++    graph = scipy.sparse.csr_array(
++        (data[order], cols[order], indptr), shape=(14, 14)
++    )
++    weights = np.full((14, 14), np.inf)
++    finite = np.isfinite(data)
++    np.minimum.at(weights, (rows[finite], cols[finite]), data[finite])
++    return graph, weights
++
++
++@pytest.mark.parametrize('layout', ['csr', 'csc', 'strided'])
++@pytest.mark.parametrize('indices', [None, [[0, 3], [4, -7]], [8, 10, 11, 0, 0]])
++@pytest.mark.parametrize('return_predecessors', [False, True])
++def test_dijkstra_forest_multigraph(layout, indices, return_predecessors):
++    graph, weights = _dijkstra_forest_multigraph()
++    weights = np.minimum(weights, weights.T)
++    if layout == 'csc':
++        graph = graph.tocsc()
++    elif layout == 'strided':
++        for name in ('data', 'indices', 'indptr'):
++            original = getattr(graph, name)
++            backing = np.empty(2 * original.size, dtype=original.dtype)
++            backing[::2] = original
++            setattr(graph, name, backing[::2])
++    before = [a.copy() for a in (graph.data, graph.indices, graph.indptr)]
++    for array in (graph.data, graph.indices, graph.indptr):
++        array.flags.writeable = False
++    sources = np.arange(14) if indices is None else np.asarray(indices) % 14
++    # Scalar queries exercise the general priority queue independently of
++    # preprocessing shared by multiple source rows.
++    expected = np.stack([dijkstra(graph, directed=False, indices=int(source))
++                         for source in sources.ravel()])
++    expected = expected.reshape(sources.shape + (14,))
++    actual = dijkstra(graph, directed=False, indices=indices,
++                      return_predecessors=return_predecessors)
++    distances = actual[0] if return_predecessors else actual
++    assert_array_equal(distances, expected)
++    if return_predecessors:
++        _check_dijkstra_paths(weights, sources.ravel(), actual, False)
++    if indices is None:
++        # Preserve source-to-target addition order, including overflow.
++        assert distances[0, 3] == 1e16
++        assert distances[3, 0] == 1e16 + 2.
++        assert distances[4, 1] == np.nextafter(0., 1.)
++        assert distances[4, 6] == np.inf
++        assert distances[6, 7] == 0.
++        assert distances[3, 8] == np.inf
++    for actual_array, original in zip(
++            (graph.data, graph.indices, graph.indptr), before):
++        assert_array_equal(actual_array, original)
++        assert actual_array.dtype == original.dtype
++        assert not actual_array.flags.writeable
++
++
++@pytest.mark.parametrize('indices', [[0, 3], [0, 4], [4, 0], [4, 6], [7, 7]])
++def test_dijkstra_forest_queried_components(indices):
++    # A cycle in an unqueried component cannot affect a tree query. A cycle
++    # discovered after an earlier tree component must leave clean fallback
++    # state for every requested row.
++    graph = scipy.sparse.csr_array(
++        ([2., 3., 4., 1.25, 2.5, .75, 5.],
++         ([0, 1, 1, 4, 5, 6, 8], [1, 2, 3, 5, 6, 4, 9])), shape=(10, 10)
++    )
++    expected = bellman_ford(graph, directed=False, indices=indices)
++    actual = dijkstra(graph, directed=False, indices=indices,
++                      return_predecessors=True)
++    assert_array_equal(actual[0], expected)
++    weights = graph.toarray()
++    weights[weights == 0] = np.inf
++    weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, np.asarray(indices), actual, False)
++
++
++@pytest.mark.parametrize('options', [
++    {'directed': True},
++    {'limit': 0.},
++    {'limit': .5},
++    {'limit': 1e16},
++    {'limit': np.nan},
++    {'min_only': True},
++    {'min_only': True, 'limit': 1e16},
++    {'unweighted': True},
++])
++def test_dijkstra_forest_other_query_modes(options):
++    graph, weights = _dijkstra_forest_multigraph()
++    indices = np.array([[0, 3], [4, 0]])
++    kwargs = dict(directed=False)
++    kwargs.update(options)
++    min_only = kwargs.pop('min_only', False)
++    expected = np.stack([dijkstra(graph, indices=int(source), **kwargs)
++                         for source in indices.ravel()])
++    expected = (expected.min(axis=0) if min_only
++                else expected.reshape(indices.shape + (14,)))
++    actual = dijkstra(graph, indices=indices, min_only=min_only,
++                      return_predecessors=True, **kwargs)
++    assert_array_equal(actual[0], expected)
++    if kwargs.get('unweighted', False):
++        stored = graph.tocoo()
++        weights[stored.row, stored.col] = 1.
++    if not kwargs['directed']:
++        weights = np.minimum(weights, weights.T)
++    _check_dijkstra_paths(weights, indices.ravel(), actual, min_only)
++
++
++def test_dijkstra_narrow_frontier_heap_reuse():
++    # A long directed chain keeps the priority queue narrow. Repeat searches
++    # after it drains, including a terminal source and a partial traversal.
++    # Exactly representable non-unit costs also avoid the unweighted route.
++    n = 1025
++    graph = scipy.sparse.csr_array(
++        (np.full(n - 1, 2.5), (np.arange(n - 1), np.arange(1, n))),
++        shape=(n, n)
++    )
++    indices = [0, n - 1, n // 2, 0]
++    expected = np.full((len(indices), n), np.inf)
++    expected_predecessors = np.full((len(indices), n), -9999, dtype=np.int32)
++    for row, source in enumerate(indices):
++        expected[row, source:] = 2.5 * np.arange(n - source)
++        expected_predecessors[row, source + 1:] = np.arange(source, n - 1)
++    distances, predecessors = dijkstra(
++        graph, directed=True, indices=indices, return_predecessors=True
++    )
++    assert_array_equal(distances, expected)
++    assert_array_equal(predecessors, expected_predecessors)
++
++
++@pytest.mark.parametrize('limit', [np.inf, np.finfo(float).max, 1e16])
++def test_dijkstra_dense_component_boundary(limit):
++    expected = np.array([[0., 1e16, 1e16, 1e16],
++                         [1e16, 0., 1., 2.],
++                         [1e16, 1., 0., 1.],
++                         [1e16 + 2., 2., 1., 0.]])
++    expected = np.where(expected <= limit, expected, np.inf)
++    for extra_self_loop in (False, True):
++        # With four singleton components, E=7 misses the unlimited dense
++        # threshold. An inert NaN self-loop makes E=8, exactly C*C == 2*E.
++        # Neither graph meets the tighter C*C <= E bound for finite limits.
++        data = [1e16, 2e16, 1e16 + 8., 1., 1e16 + 4., 1.]
++        indices = [1, 3, 1, 2, 0, 3]
++        if extra_self_loop:
++            data.append(np.nan)
++            indices.append(2)
++        data.append(np.inf)
++        indices.append(3)
++        indptr = [0, 3, 5, 6 + extra_self_loop, 7 + extra_self_loop]
++        # Raw CSR preserves the asymmetric and duplicate alternatives.
++        graph = scipy.sparse.csr_array((data, indices, indptr), shape=(4, 4))
++        assert graph.nnz == 7 + extra_self_loop
++        actual = dijkstra(graph, directed=False, limit=limit)
++        # In particular, reversing the 1e16 + 1 + 1 path changes its rounded
++        # sum. At limit=1e16, only the reverse direction is beyond the cutoff.
++        assert_array_equal(actual, expected)
++
++
++@pytest.mark.parametrize('position', [0, 32, 64])
++@pytest.mark.parametrize('invalid_index', [7, -8])
++def test_dijkstra_invalid_readonly_strided_sources(position, invalid_index):
++    graph = scipy.sparse.csr_array((7, 7))
++    backing = np.arange(130, dtype=np.int32) % 7
++    indices = backing[::2]
++    indices[1::2] -= 7
++    indices[position] = invalid_index
++    before = backing.copy()
++    indices.flags.writeable = False
++
++    with pytest.raises(ValueError, match=r'^indices out of range 0\.\.\.N$'):
++        dijkstra(graph, indices=indices)
++
++    # Valid entries after an invalid one must not hide the error. Neither
++    # normalization nor rejection may modify the caller's source array.
++    assert_array_equal(backing, before)
++    assert not indices.flags.writeable
++    assert indices.strides == (2 * indices.itemsize,)

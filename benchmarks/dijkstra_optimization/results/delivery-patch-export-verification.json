@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-01T03:08:34.726498+00:00",
+  "cpu_affinity": [
+    6
+  ],
+  "scope": "Artifact export verification only; no compilation or performance tests.",
+  "exporter_sha256": "33b4b792d7f6d14425c55e9f5a3c1b42f1be656be1ab7c26fd9df5c101099bc7",
+  "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+  "code_commit": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+  "additional_verified_commit": "b23c958d40f0433ba13a3c1151efae657f72c7ab",
+  "patch_sha256": "25ae2d322ac4e3392e48f11f11379bb98bcda75e31ee68677f857115f4f0b22f",
+  "patch_bytes": 92518,
+  "manifest_sha256": "5f1ed1750ff4648a6a44f75fa488a32563382c7aa84057ac70041e13d51ccad0",
+  "valid_application_targets": [
+    "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "b23c958d40f0433ba13a3c1151efae657f72c7ab"
+  ],
+  "successful_exports": 2,
+  "failure_injection": {
+    "verify_ref": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+    "injected_git_configuration": {
+      "diff.context": 7
+    },
+    "attempted_patch_sha256": "aa4e20b325de5a3f4f6d1e07f8513a514303ead06b640995a6d39d01ee121db4",
+    "attempted_patch_differs_from_previous": true,
+    "returncode": 1,
+    "stderr_excerpt": [
+      "error: patch failed: benchmarks/benchmarks/sparse_csgraph_dijkstra.py:1",
+      "error: benchmarks/benchmarks/sparse_csgraph_dijkstra.py: patch does not apply",
+      "error: patch failed: scipy/sparse/csgraph/_shortest_path.pyx:17",
+      "error: scipy/sparse/csgraph/_shortest_path.pyx: patch does not apply",
+      "error: scipy/sparse/csgraph/dijkstra_radix_heap.h: already exists in index",
+      "error: patch failed: scipy/sparse/csgraph/tests/test_shortest_path.py:550",
+      "error: scipy/sparse/csgraph/tests/test_shortest_path.py: patch does not apply",
+      "Traceback (most recent call last):"
+    ],
+    "previous_patch_and_manifest_preserved_byte_for_byte": true,
+    "temporary_staging_cleaned": true
+  },
+  "final_published_pair_preserved_byte_for_byte": true,
+  "real_index_entries_unchanged": true,
+  "head_unchanged": true,
+  "production_worktree_sha256": {
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "60cc40a45a940da8ca9010dc6e15f0ce6d3cb34a8ba7027c2127340d8fe8b07f",
+    "scipy/sparse/csgraph/_shortest_path.pyx": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "461469092137220157c8ba840fa56cab7404540d33d90268d58a7b2e6f33dd62"
+  },
+  "final_command": [
+    "/workspace/scratch/0c12673a9383/venv/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/export_patch.py",
+    "--baseline-ref",
+    "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "--code-ref",
+    "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+    "--verify-ref",
+    "b23c958d40f0433ba13a3c1151efae657f72c7ab",
+    "--output-dir",
+    "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization"
+  ],
+  "reproduction": "Run a valid export into a temporary output directory with the recorded refs and save both file bytes. For the failed rerun, set git diff.context=7 through GIT_CONFIG_COUNT/KEY/VALUE and use the code commit as --verify-ref. Require nonzero status, different proposed patch bytes, unchanged existing files, and no staging leftovers."
+}

@@ -13,7 +13,6 @@ import json
 import math
 from pathlib import Path
 
-
 COLORS = {'target': '#287A4D', 'improved': '#187D99', 'regressed': '#B7453E'}
 
 
@@ -89,7 +88,7 @@ def plot(report, groups, input_path, output, svg, dpi):
     minimum = min(ratios)
     target_count = sum(value >= 10 for value in ratios)
     xmin = min(0.65, minimum * 0.65)
-    xmax = max(16, max(ratios) * 1.9)
+    xmax = max(16, max(ratios) * 2.8)
 
     plt.rcParams.update({
         'font.family': 'DejaVu Sans', 'font.size': 10.5,
@@ -125,7 +124,8 @@ def plot(report, groups, input_path, output, svg, dpi):
         for boundary in (3.5, 7.5):
             axis.axhline(boundary, color='#E9E9E9', linewidth=0.8, zorder=0)
         for index, value in enumerate(values):
-            axis.annotate(f'{value:.3g}×', (value, index),
+            label = f'{value:,.0f}×' if value >= 1000 else f'{value:.3g}×'
+            axis.annotate(label, (value, index),
                           xytext=(6 if value >= 1 else -6, 0),
                           textcoords='offset points', va='center',
                           ha='left' if value >= 1 else 'right', fontsize=9.5,

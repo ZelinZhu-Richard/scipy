@@ -1,0 +1,53 @@
+{
+  "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+  "code_commit": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+  "patch": "scipy-dijkstra.patch",
+  "patch_bytes": 92518,
+  "patch_sha256": "25ae2d322ac4e3392e48f11f11379bb98bcda75e31ee68677f857115f4f0b22f",
+  "scope": "Implementation, private header, regression tests, ASV additions only",
+  "verification": "git apply --check and apply in a temporary baseline index; changed paths, modes, Git blobs, and SHA-256 bytes match code commit",
+  "verified_applications": [
+    {
+      "base_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "applied_tree": "d636d342c2ef150a326026931595232a87c514e8",
+      "production_files_match": true
+    },
+    {
+      "base_commit": "b23c958d40f0433ba13a3c1151efae657f72c7ab",
+      "applied_tree": "94305f8015b3783b90d4c5f7fc034eb0ecb4df8b",
+      "production_files_match": true
+    }
+  ],
+  "files": [
+    {
+      "path": "benchmarks/benchmarks/sparse_csgraph_dijkstra.py",
+      "mode": "100755",
+      "git_blob": "900f0dbf7cdc96fbc4bc603644a1ea409ecd56b4",
+      "bytes": 13607,
+      "sha256": "60cc40a45a940da8ca9010dc6e15f0ce6d3cb34a8ba7027c2127340d8fe8b07f"
+    },
+    {
+      "path": "scipy/sparse/csgraph/_shortest_path.pyx",
+      "mode": "100644",
+      "git_blob": "072c7a317da04f62475154d74dcdf23be1a6128f",
+      "bytes": 92272,
+      "sha256": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1"
+    },
+    {
+      "path": "scipy/sparse/csgraph/dijkstra_radix_heap.h",
+      "mode": "100644",
+      "git_blob": "6394fef53268ef1acd77b6fac41660358029feaa",
+      "bytes": 9354,
+      "sha256": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+    },
+    {
+      "path": "scipy/sparse/csgraph/tests/test_shortest_path.py",
+      "mode": "100644",
+      "git_blob": "bbb20b7b91e5feee5c49325cf3c1fe4f70a228bd",
+      "bytes": 54828,
+      "sha256": "461469092137220157c8ba840fa56cab7404540d33d90268d58a7b2e6f33dd62"
+    }
+  ],
+  "diff_stat": " benchmarks/benchmarks/sparse_csgraph_dijkstra.py | 293 ++++++++-\n scipy/sparse/csgraph/_shortest_path.pyx          | 642 +++++++++++++++++--\n scipy/sparse/csgraph/dijkstra_radix_heap.h       | 246 +++++++\n scipy/sparse/csgraph/tests/test_shortest_path.py | 781 +++++++++++++++++++++++\n 4 files changed, 1904 insertions(+), 58 deletions(-)\n",
+  "excluded": "Benchmark dossier, historical experiments, result files, and figures"
+}

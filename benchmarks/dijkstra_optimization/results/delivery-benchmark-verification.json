@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-12-01T02:59:18.497159+00:00",
+  "source_commit": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+  "measurement_repository_head": "a7492e781cc636e3dcd6442cb10530b6dbbbc525",
+  "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+  "result_sha256": "92b5f55f5e4ab0eea271f0edfcd87af61706ea2583d7cefac152ab2c92e33a14",
+  "validation_manifest_sha256": {
+    "delivery-validation.json": "6b95cbcb15ad6fcc079b7c28c82ed69ff043606e04f15e2ba5fb993e760bce06",
+    "delivery-fuzz.json": "ac8eefa57ae76096cf77a3baeec0214f4a74ca00c1e165d0299385cdd8891bed"
+  },
+  "preserved_result_sha256": {
+    "step2-targeted.json": "64bf5409c4e08e8034e2f895c77a0286fb0fafb2b6254dc4b26e9b808bbf77c3",
+    "bounded-validation.json": "6069a4528d520bc626de984f4cff482775d4bb2ed75c3159ca5e6977be70abdb",
+    "step2-fuzz.json": "944543c1e8f07f3fec770336f86778d8049e8da474240681c1b41e0474bf63cf",
+    "robust-benchmark-verification.json": "2f4f3a8b17d0946390e15342ccc362bf6bb5481eefa7875a043ff620f049b62f",
+    "robust-fuzz.json": "313f070a7141b67414721402f9b89610aeff01d9ad7c583407ab833e4a7151ff",
+    "radix-fuzz.json": "edcf9d74e0e8f189ac6b325f1b70807fc7886117f3e8e7371c43144d9f1b38fe",
+    "radix-all.json": "87be21df16c2217223f973122b24b29f6423fc5c8a8e0289475be247f5de1438",
+    "streamlined-fuzz.json": "57b49c67fc6b13177017656e7f1d7427a8eff64f537fd9328ab15d3833e3cdfe",
+    "zero-primary.json": "153c4aefd4aa027c209adf1a7a90fb5c6a904d05971ba3a5aaef2aaa3d991e2d",
+    "final-fuzz.json": "e8e767db73a82bca3be19d3c570c779c5c2fa6cefefd189336afce66e8eae6ed",
+    "final-validation.json": "a64771b9b02659c7f67121e5e2638753ffd5281a6a410627a67cec56169037d3",
+    "streamlined-tiny.json": "6eb5f8d5a1d416ae8c9585e54a02e53a452fd3dbd0623d491eae9ea0bed5ad6a",
+    "active-index-fuzz.json": "7a01d6f67642bf468694e8f545f78703ef1c34db9363a3811b4148a11557e44d",
+    "release-fuzz.json": "7255d4631c07e11dcb3cec99112d01f96b928fddfc802a8b37c35198910de599",
+    "component-policy-fuzz.json": "3f05ee7c4d1d33861d8fe9089b5363f33dee12af7646437deef1dd7ce65a93d4",
+    "component-policy-validation.json": "10559ebb7853b6c25bcae7b67a0a9ec9628da0e206c92135f3851cec5f1409c7",
+    "step1-bfs.json": "50a3d96ea6e3dbe9bebf3c0dc0df5f3ae0f1aaa834daf7bf1ef1110482465933",
+    "components-validation.json": "eb6981ea55a47385aa61d3ce4f65b89b6dbca4139fdde1d2fa8027b3c49e553f",
+    "bounded-fuzz.json": "b4a8f16e014637047159b3fc2b8c922003b79def9fc1c44c39865b1e586d6a0b",
+    "release-validation.json": "b1339145e6a17a142752339ecaf9a3e31731a9be012e8a3feadc1e6a275d7b0e",
+    "streamlined-validation.json": "4081ed21415c13132a7e11b89d19bad9b9493919c4480c24c3214a60e4d3e831",
+    "zero-fuzz.json": "03e86098de3b3db0afd7623f9a1093affa8324ec02dd7673e1aa46b03666687d",
+    "final-all.json": "036e6c628df809fb9b0a3d6b9f1fec7bfff4db3f73369166de2b5506b3197b90",
+    "robust-all.json": "1f7c445320f86150205f90f10461e678ff4c670cc99170c271d4eca3f94ec59f",
+    "components-fuzz.json": "1f087eecf65de8b254badc4ca595448326f3f3246d88f2050e7532f16b0c86c6",
+    "release-all.json": "df85e6fab35bc71d6dacae43149d77db7a81ed204834d22d2f73a2fd091f4d9e",
+    "active-index-validation.json": "ea0e771ad1f4413a25193d9a155716d04d44c6e4491cd0d7a842bfb934963c96",
+    "components-density.json": "5437a09a9f100d78543610fe9a790167ff58a7278f18402222aebe601e86e3a1",
+    "robust-validation.json": "d03e4c0f258bd30305ec5151216180e1632a3f36569e62add7e8f7bbc520aac4"
+  },
+  "primary_class_ast_sha256": {
+    "Dijkstra": "634fb88dc785cf7ffa3b21caaa034a3e6a4b8d7c1f6d515e8bac8c6c723dcbb5",
+    "DijkstraDensity": "b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94"
+  },
+  "case_count": 88,
+  "primary_cases": 24,
+  "additional_cases": 64,
+  "checks": [
+    "all 88 planned case identities and ordering match preflight",
+    "original two class ASTs match official baseline",
+    "all raw elapsed samples/counts, medians, ratios and alternating orders agree",
+    "all summary statistics recompute",
+    "baseline and candidate build settings match",
+    "candidate source/header match frozen source commit and working tree",
+    "both binary hashes match measured metadata and current artifacts",
+    "test/fuzz manifests match both compiled variants",
+    "all 29 preexisting result JSON files remain unchanged"
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "measurement_affinity": [
+    2
+  ],
+  "summary": {
+    "primary": {
+      "case_count": 24,
+      "geometric_mean_speedup": 10.770949135138578,
+      "minimum_speedup": 1.3820263463093145,
+      "maximum_speedup": 3242.435138926974,
+      "cases_at_least_10x": 8,
+      "cases_at_least_100x": 5
+    },
+    "sparse": {
+      "case_count": 64,
+      "geometric_mean_speedup": 4.549600207661791,
+      "minimum_speedup": 0.8550361408596487,
+      "maximum_speedup": 2703.7412537257246,
+      "cases_at_least_10x": 14,
+      "cases_at_least_100x": 4
+    },
+    "all": {
+      "case_count": 88,
+      "geometric_mean_speedup": 5.755059267506064,
+      "minimum_speedup": 0.8550361408596487,
+      "maximum_speedup": 3242.435138926974,
+      "cases_at_least_10x": 22,
+      "cases_at_least_100x": 9
+    }
+  },
+  "regressions": [
+    {
+      "case": "DijkstraWideKeys.time_single_source(dominant_leaves=100000)",
+      "baseline_ms": 7.180639000000001,
+      "candidate_ms": 7.388735714285715,
+      "speedup": 0.9718359510567728,
+      "time_increase_percent": 2.898025012616756
+    },
+    {
+      "case": "DijkstraForests.time_multiple_sources(kind='cycle')",
+      "baseline_ms": 35.60615,
+      "candidate_ms": 41.5440745,
+      "speedup": 0.8570692795190323,
+      "time_increase_percent": 16.676682258542396
+    },
+    {
+      "case": "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+      "baseline_ms": 15.646387,
+      "candidate_ms": 18.299094333333336,
+      "speedup": 0.8550361408596487,
+      "time_increase_percent": 16.954120675484585
+    },
+    {
+      "case": "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=0.5)",
+      "baseline_ms": 4.979723,
+      "candidate_ms": 5.1421308,
+      "speedup": 0.9684162448765403,
+      "time_increase_percent": 3.261382209412056
+    },
+    {
+      "case": "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=0.5)",
+      "baseline_ms": 15.48695625,
+      "candidate_ms": 16.309255,
+      "speedup": 0.9495808514858588,
+      "time_increase_percent": 5.309621443529289
+    },
+    {
+      "case": "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=0.5)",
+      "baseline_ms": 1.2283648333333332,
+      "candidate_ms": 1.2476236833333334,
+      "speedup": 0.984563574531909,
+      "time_increase_percent": 1.5678444609765307
+    }
+  ]
+}
