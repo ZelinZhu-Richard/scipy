@@ -2,56 +2,57 @@
 
 ## Status and result
 
-**The complete stage-9 candidate improves all 24 original primary cases, with
-an 8.337x geometric mean and a 1.230x minimum. It achieves more than 100x on
-suitable workloads, but it does not meet the requested 10x primary target,
-either as a geometric mean or on every primary case. Material regressions
-remain in three additional adversarial/control cases.**
-
-**A robustness correction is validated; its complete-suite measurement is
-pending.** The three material additional-case regressions triggered earlier
-binary fallback and direct binary-heap reuse on later source rows. The new
-candidate passes 1,615 csgraph tests, 58 optional skips, and 6,000 differential
-cases. Fresh focused controls bring the wide-key single-source case to 1.008x
-upstream, while wide-key 16-source and cycle cases still measure 0.929x and
-0.841x. Those residual regressions remain visible. The `release-*` files below
-preserve the completed stage-9 snapshot; the separate focused controls do not
-replace its primary aggregate or constitute a complete-suite result.
-([Robustness proof and measurements](experiments/robust.md),
-[fresh validation](results/robust-validation.json))
+**The complete robust checkpoint improves all 24 original primary cases, with
+an 8.731x geometric mean and a 1.393x minimum. It exceeds 100x on suitable
+workloads, but the requested 10x primary target remains unmet, both as a
+geometric mean and as a requirement on every primary case. Three additional
+cases have slower measured medians.**
 
 Against official SciPy commit
-`9b093b82af8ffbc0ef8256af5ef57482c46e8926`, the complete stage-9 measurement
-contains all 24 original primary cases and 52 additional cases. The primary
-geometric mean is **8.337074684150656x**, its minimum is
-**1.2298413737552327x**, and its maximum is **1473.7996178388173x**.
-Seven primary cases reach 10x and four reach 100x. The original classes and
-their parameter combinations remain unchanged.
-([Paired results](results/release-all.json))
+`9b093b82af8ffbc0ef8256af5ef57482c46e8926`, the complete measurement contains
+all 24 original primary cases and 52 additional cases. The primary geometric
+mean is **8.731311401022161x**, its minimum is **1.3933116838180446x**, and its
+maximum is **2624.0020864114936x**. Seven primary cases reach 10x and four reach
+100x. The original benchmark classes and parameter combinations remain
+unchanged.
+([Paired results](results/robust-all.json),
+[measurement verification](results/robust-benchmark-verification.json))
 
-The 100x gains include existing all-pairs graphs with large zero-cost
-components and additional repeated-source queries. The largest measured
-additional gain is 1774.274x on a 100,000-vertex unit-weight star with 10,000
-repeated source pairs. A matching varying-positive-weight workload reaches
-147.773x. These results establish improvements for those input structures,
-not a general 100x improvement for nonnegative weighted graphs.
+The large gains include existing all-pairs graphs with zero-cost components
+and additional repeated-source queries. A 100,000-vertex unit-weight star
+with 10,000 repeated source pairs reaches 1927.508x; the same workload with
+varying positive weights reaches 156.587x. These results establish improvements for
+those structures, not a general 100x improvement for nonnegative weighted
+graphs.
 
-The additional suite also exposes limits: a wide-key single-source graph
-takes 80.18% longer, its 16-source variant takes 11.28% longer, and the
-100,000-vertex cycle control takes 71.20% longer. All three remain in the
-reported results. The 52-case additional geometric mean is 5.007x; the
-combined 76-case geometric mean is 5.882x. Neither replaces the fixed primary
-statistic or establishes that every graph improves.
+Across the additional 52 cases, the geometric mean is 5.035x. The wide-key
+single-source and 16-source cases take 2.20% and 1.89% longer, while the
+100,000-vertex cycle control takes 14.26% longer. These are ratios of measured
+medians. In particular, the small wide-key differences are point estimates,
+not statistically established percent-level regressions. All three remain
+visible in the result set. The combined 76-case geometric mean is 5.991x;
+it does not replace the fixed primary statistic.
 
-The stage-9 source is frozen in commit
-`28e62b4234f114942c28ecd2dd90c52b9309b6d3`. The completed run, the **1,614
+The measured source is frozen in commit
+`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. The complete benchmark, **1,615
 passing tests with 58 skips**, and **6,000 passing differential cases** identify
-the same candidate source, header, and binary hashes. The result file has
+the same source, header, and compiled candidate. The result has
 `run_complete=true` and all 76 planned cases. These are focused source-build
-results on one Linux host; complete SciPy platform validation remains outside
-the evidence collected here.
-([Validation manifest](results/release-validation.json),
-[differential record](results/release-fuzz.json))
+results with the platform and support limitations described below.
+([Validation manifest](results/robust-validation.json),
+[differential record](results/robust-fuzz.json))
+
+The restored runtime uses an **AMD EPYC 9V74**; the historical stage-9 release
+run used an **Intel Xeon Platinum 8573C**. Both current variants were freshly
+built and measured on the AMD host. The aggregate change from 8.337x to
+8.731x cannot be attributed solely to the code change. The preserved
+`release-*` records remain historical evidence on their own hardware.
+
+A separate completed dense-scan crossover experiment motivates a narrower
+policy investigation. Its proposed policy is not part of this measured
+checkpoint, and its diagnostics do not supply a new primary aggregate.
+Any accepted subsequent change requires its own complete matched run.
+([Separate dense crossover](experiments/dense-crossover.md))
 
 ## Benchmark contract
 
@@ -85,39 +86,39 @@ equal weight to each case. Setup and graph construction are excluded; public
 entry-point validation, CSR conversion, transpose preparation, result
 allocation, computation, and disposal of the returned output are included.
 
-## All 24 primary results, stage 9
+## All 24 primary results, robust checkpoint
 
 Times below are milliseconds per public call, rounded for display. The JSON
 contains the unrounded medians and every timing sample. These are point
-estimates from one machine, not confidence bounds.
-([Source](results/release-all.json))
+estimates from the current AMD host, not confidence bounds.
+([Source](results/robust-all.json))
 
-| Benchmark | n | Parameters | Baseline ms | Stage 9 ms | Speedup |
+| Benchmark | n | Parameters | Baseline ms | Robust ms | Speedup |
 | --- | ---: | --- | ---: | ---: | ---: |
-| Dijkstra | 30 | random, min_only=True | 0.1407 | 0.0973 | 1.447x |
-| Dijkstra | 30 | star, min_only=True | 0.1152 | 0.0691 | 1.666x |
-| Dijkstra | 30 | random, min_only=False | 0.1506 | 0.1030 | 1.462x |
-| Dijkstra | 30 | star, min_only=False | 0.1157 | 0.0710 | 1.628x |
-| Dijkstra | 300 | random, min_only=True | 0.3941 | 0.2588 | 1.523x |
-| Dijkstra | 300 | star, min_only=True | 0.1314 | 0.0888 | 1.481x |
-| Dijkstra | 300 | random, min_only=False | 2.7220 | 0.4834 | 5.631x |
-| Dijkstra | 300 | star, min_only=False | 0.4423 | 0.1306 | 3.387x |
-| Dijkstra | 900 | random, min_only=True | 2.8457 | 2.3139 | 1.230x |
-| Dijkstra | 900 | star, min_only=True | 0.2119 | 0.1300 | 1.630x |
-| Dijkstra | 900 | random, min_only=False | 54.9305 | 4.3005 | 12.773x |
-| Dijkstra | 900 | star, min_only=False | 5.1390 | 0.5075 | 10.125x |
-| DijkstraDensity | 10 | density=0.1 | 0.0913 | 0.0287 | 3.179x |
-| DijkstraDensity | 10 | density=0.3 | 0.0944 | 0.0255 | 3.696x |
-| DijkstraDensity | 10 | density=0.5 | 0.0974 | 0.0286 | 3.409x |
-| DijkstraDensity | 10 | density=0.9 | 0.1035 | 0.0330 | 3.137x |
-| DijkstraDensity | 100 | density=0.1 | 3.7745 | 1.7236 | 2.190x |
-| DijkstraDensity | 100 | density=0.3 | 5.9924 | 1.9582 | 3.060x |
-| DijkstraDensity | 100 | density=0.5 | 7.1611 | 0.7620 | 9.397x |
-| DijkstraDensity | 100 | density=0.9 | 9.2692 | 0.0637 | 145.468x |
-| DijkstraDensity | 1,000 | density=0.1 | 1,192.4030 | 13.3823 | 89.103x |
-| DijkstraDensity | 1,000 | density=0.3 | 1,776.2869 | 1.9815 | 896.423x |
-| DijkstraDensity | 1,000 | density=0.5 | 2,237.5177 | 1.5249 | 1,467.355x |
-| DijkstraDensity | 1,000 | density=0.9 | 3,120.2836 | 2.1172 | 1,473.800x |
+| Dijkstra | 30 | random, min_only=True | 0.0942 | 0.0628 | 1.501x |
+| Dijkstra | 30 | star, min_only=True | 0.0715 | 0.0416 | 1.719x |
+| Dijkstra | 30 | random, min_only=False | 0.1040 | 0.0655 | 1.589x |
+| Dijkstra | 30 | star, min_only=False | 0.0803 | 0.0479 | 1.677x |
+| Dijkstra | 300 | random, min_only=True | 0.3093 | 0.2138 | 1.446x |
+| Dijkstra | 300 | star, min_only=True | 0.0935 | 0.0606 | 1.544x |
+| Dijkstra | 300 | random, min_only=False | 2.4031 | 0.3256 | 7.380x |
+| Dijkstra | 300 | star, min_only=False | 0.4100 | 0.1110 | 3.692x |
+| Dijkstra | 900 | random, min_only=True | 1.7777 | 1.2111 | 1.468x |
+| Dijkstra | 900 | star, min_only=True | 0.1238 | 0.0889 | 1.393x |
+| Dijkstra | 900 | random, min_only=False | 47.6086 | 3.1566 | 15.082x |
+| Dijkstra | 900 | star, min_only=False | 2.8727 | 0.5129 | 5.601x |
+| DijkstraDensity | 10 | density=0.1 | 0.0577 | 0.0228 | 2.526x |
+| DijkstraDensity | 10 | density=0.3 | 0.0603 | 0.0217 | 2.780x |
+| DijkstraDensity | 10 | density=0.5 | 0.0707 | 0.0242 | 2.919x |
+| DijkstraDensity | 10 | density=0.9 | 0.0659 | 0.0262 | 2.513x |
+| DijkstraDensity | 100 | density=0.1 | 3.0103 | 1.3281 | 2.267x |
+| DijkstraDensity | 100 | density=0.3 | 4.7587 | 1.6414 | 2.899x |
+| DijkstraDensity | 100 | density=0.5 | 5.8921 | 0.4443 | 13.260x |
+| DijkstraDensity | 100 | density=0.9 | 7.6034 | 0.0475 | 160.238x |
+| DijkstraDensity | 1,000 | density=0.1 | 886.9103 | 9.2788 | 95.584x |
+| DijkstraDensity | 1,000 | density=0.3 | 1,462.2806 | 1.2265 | 1,192.244x |
+| DijkstraDensity | 1,000 | density=0.5 | 2,107.4927 | 0.8496 | 2,480.461x |
+| DijkstraDensity | 1,000 | density=0.9 | 2,995.5012 | 1.1416 | 2,624.002x |
 
 The strongest existing-suite gains come from avoiding redundant all-pairs
 searches. The density benchmark samples integer weights from 0 through 99, so
@@ -127,58 +128,60 @@ distance matrices are all zero. This is a property of the existing workload,
 not a changed benchmark input. General positive-weight shortest paths still
 require traversal and queue work.
 
-Seventeen primary cases remain below 10x. The smallest random/star cases
-improve by roughly 1.45x to 1.67x, and the size-900 aggregated random query
-improves by 1.230x. Their public calls still pay validation, input conversion,
-transpose preparation, and output costs even when the search itself is small.
-The separate profile identifies these costs, including LIL-to-CSR conversion
-in the aggregated random case; it is diagnostic evidence rather than a
-formal upper bound on possible improvement. No claim that 10x is impossible
-follows from the observed shortfall.
+Seventeen primary cases remain below 10x. Several small or aggregated-source
+cases improve by roughly 1.4x to 1.7x. Their public calls still pay validation,
+input conversion, transpose preparation, and output costs even when the search
+itself is small. The separate profile identifies these costs, including
+LIL-to-CSR conversion in the aggregated random case; it is diagnostic evidence
+rather than a formal upper bound on possible improvement. The observed
+shortfall does not prove that 10x is impossible.
 ([Overhead diagnostic](experiments/small-case-profile.md))
 
 ## Additional workloads and the scope of large gains
 
-The following are selected additional cases, including every release case
-whose median regresses. They do not enter the 24-case primary statistic.
-([All 52 additional results](results/release-all.json))
+These selected additional cases include every slower median in the complete
+robust run. They do not enter the 24-case primary statistic.
+([All 52 additional results](results/robust-all.json))
 
-| Workload | Baseline ms | Stage 9 ms | Speedup |
+| Workload | Baseline ms | Robust ms | Speedup |
 | --- | ---: | ---: | ---: |
-| 100,000-vertex unit star, 10,000 repeated source pairs, min_only | 1,268.9457 | 0.7152 | 1,774.274x |
-| Same repeated-source topology, varying positive weights | 1,250.3318 | 8.4612 | 147.773x |
-| 20,000-vertex unit graph, degree 512, 64 distinct sources | 1,325.4843 | 57.1922 | 23.176x |
-| 20,000-vertex unit graph, degree 2,048, 64 distinct sources | 5,734.1750 | 149.5855 | 38.334x |
-| 1,000-vertex all-pairs graph, one zero-cost component | 608.3279 | 0.8350 | 728.559x |
-| Same topology, two zero-cost components | 553.7293 | 1.0089 | 548.822x |
-| Same topology, strictly positive weights | 376.0330 | 263.9683 | 1.425x |
-| Wide-key adversary, 100,062 vertices, 16 source rows | 189.0492 | 210.3801 | 0.899x |
-| Wide-key adversary, 100,062 vertices, one source | 12.0333 | 21.6822 | 0.555x |
-| 100,000-vertex chain, 16 distinct sources | 35.6167 | 11.5100 | 3.094x |
-| 100,000-vertex random tree, 16 distinct sources | 257.4261 | 21.8553 | 11.779x |
-| 100,000 vertices in ten-vertex trees, 16 distinct sources | 1.1398 | 1.0006 | 1.139x |
-| 100,000-vertex cycle control, 16 distinct sources | 39.4468 | 67.5314 | 0.584x |
+| 100,000-vertex unit star, 10,000 repeated source pairs, min_only | 1,088.7887 | 0.5649 | 1,927.508x |
+| Same repeated-source topology, varying positive weights | 1,052.0740 | 6.7188 | 156.587x |
+| 20,000-vertex unit graph, degree 512, 64 distinct sources | 1,365.6610 | 48.7661 | 28.004x |
+| 20,000-vertex unit graph, degree 2,048, 64 distinct sources | 3,676.6571 | 75.8594 | 48.467x |
+| 1,000-vertex all-pairs graph, one zero-cost component | 517.2596 | 0.3442 | 1,502.580x |
+| Same topology, two zero-cost components | 509.9390 | 0.5960 | 855.577x |
+| Same topology, strictly positive weights | 276.6661 | 196.9716 | 1.405x |
+| Wide-key adversary, 100,062 vertices, 16 source rows | 110.0882 | 112.1664 | 0.981x |
+| Wide-key adversary, 100,062 vertices, one source | 6.8215 | 6.9717 | 0.978x |
+| 100,000-vertex chain, 16 distinct sources | 32.5278 | 12.2639 | 2.652x |
+| 100,000-vertex random tree, 16 distinct sources | 214.5050 | 23.7833 | 9.019x |
+| 100,000 vertices in ten-vertex trees, 16 distinct sources | 0.5724 | 0.5447 | 1.051x |
+| 100,000-vertex cycle control, 16 distinct sources | 35.4364 | 40.4889 | 0.875x |
 
 Repeated source pairs intentionally stress redundant seed processing. The
-broad-frontier cases use distinct sources and test a different mechanism;
-neither reaches 100x. The strictly positive control shows that the large
+broad-frontier cases use distinct sources and test another mechanism;
+neither reaches 100x. The strictly positive control shows that large
 zero-component gains do not transfer to the same topology without zero-cost
-connections. Forest gains also vary substantially with topology and reachable
-component size.
+connections. Forest gains vary with topology and reachable component size.
 
-Across the 52 additional cases, the geometric mean is 5.007074416859666x,
-13 cases reach 10x, and four reach 100x. Forty-nine additional cases improve;
-the three regressions above remain material. The minimum is 0.5549869132263505x
-on the wide-key single-source workload, equivalent to 80.18% more elapsed
-time. Its multiple-source variant adds 11.28%, and the cycle control adds
-71.20%. These are full public-call measurements against official SciPy.
+Across the 52 additional cases, the geometric mean is 5.035448870929506x,
+12 cases reach 10x, and four reach 100x. Forty-nine additional medians improve.
+The wide-key single-source case has a 0.978457960624185x ratio, its 16-source
+variant has a 0.9814726003280074x ratio, and the cycle control has a
+0.8752124979789222x ratio. Those correspond to 2.20%, 1.89%, and 14.26%
+additional elapsed time. The smaller two differences should be interpreted
+with the raw samples and the absence of confidence bounds, not presented as
+precisely established regression sizes.
 
-The bounded radix design reduces the previously observed excessive retention
-and caps redistribution work, but it does not guarantee a speedup against a
-binary heap. The large-cycle result also shows that favorable small-cycle
-focused controls did not predict every scale. The combined result alone does
-not separate queue costs from speculative forest detection; it demonstrates
-the remaining regression without attributing it to an unmeasured component.
+The robustness change uses earlier binary selection and direct binary-heap
+reuse, while retaining the existing storage and redistribution bounds. It
+does not promise that every adverse workload beats the original binary heap.
+The separately paired focused study on the AMD host documents the change
+against both upstream and a freshly rebuilt stage-9 reference, including a
+delayed-branch cost. Historical Intel medians are not used to attribute the
+improvement to this change.
+([Focused robustness controls](experiments/robust.md))
 
 ## Method and execution environment
 
@@ -187,10 +190,10 @@ baseline source extracted from the pinned SciPy commit. They were imported
 under different module names and called against the same prepared input
 objects. No installed SciPy implementation was overwritten.
 
-| Item | Recorded stage-9 setting |
+| Item | Recorded robust setting |
 | --- | --- |
-| Host CPU model | Intel Xeon Platinum 8573C |
-| Execution environment | Linux 6.18.57, x86-64, glibc 2.41 |
+| Host CPU model | AMD EPYC 9V74 80-Core Processor |
+| Execution environment | Linux 6.18.64, x86-64, glibc 2.41 |
 | CPU visibility and affinity | 9 logical CPUs exposed; timed process pinned to CPU 2 |
 | Python | 3.12.14 |
 | NumPy | 2.3.5 |
@@ -211,7 +214,7 @@ build configurations must match. The driver rejects stale candidate source,
 wrong binary hashes, or missing provenance before timing. Each implementation
 has its own calibrated repetition count, which is also recorded.
 ([Build driver](build.py), [measurement driver](measure.py),
-[release metadata](results/release-all.json))
+[robust metadata](results/robust-all.json))
 
 Before timing, the driver checks output shapes and dtypes and compares
 distances with relative tolerance `1e-13` and zero absolute tolerance. It does
@@ -220,29 +223,33 @@ correctness checks impose stronger exact-distance comparisons and validate
 the returned predecessor/source paths.
 
 CPU affinity does not establish exclusive ownership of a physical core or
-fixed CPU frequency. This is one host, with no claim of cross-platform speedup
+fixed CPU frequency. This current paired measurement uses one host, with no
+claim of cross-platform speedup
 or statistically established percent-level regressions. Raw samples should be
 used to judge stability; no confidence intervals are fabricated here.
 
-### Matched stage-9 provenance
+### Matched robust provenance
 
-The release timing, test manifest, and differential record identify the same
+The robust timing, test manifest, and differential record identify the same
 candidate artifacts:
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Candidate `_shortest_path.pyx` | `d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47` |
-| Candidate queue header | `1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663` |
-| Candidate compiled extension | `fbfa754a64a8b9bf1f4316460758e3ada3dc9c95cbb8851607242a1711cabd94` |
-| Baseline compiled extension | `6904174bd40eadf23028a13bd817a392c227742d1e563c7a28eb42daa1ee946f` |
-| Completed `release-all.json` | `df85e6fab35bc71d6dacae43149d77db7a81ed204834d22d2f73a2fd091f4d9e` |
+| Candidate `_shortest_path.pyx` | `c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd` |
+| Candidate queue header | `ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede` |
+| Candidate compiled extension | `703ef445c7b36f691ba228593fa8475f3c54c656bc1241a1060801fed4f7acf1` |
+| Baseline compiled extension | `092917a9b54dae22efdef9b0a751337871751aefd04c5b2ff39448e4ed1c2923` |
+| Completed `robust-all.json` | `1f7c445320f86150205f90f10461e678ff4c670cc99170c271d4eca3f94ec59f` |
 
-The candidate's recorded source, header, and `parameters.pxi` hashes also
-match the corresponding blobs in frozen commit
-`28e62b4234f114942c28ecd2dd90c52b9309b6d3`. The build metadata's Git HEAD
-predates the working-source edits; the source and binary hashes establish
-exactly what ran. The release measurement completed on November 30, 2026 at
-22:40:46 UTC.
+The recorded candidate source, header, and `parameters.pxi` hashes match the
+corresponding blobs in frozen commit
+`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. Source hashes identify the compiled
+working tree independently of a build-time Git HEAD. Measurement completed
+on December 1, 2026 at 02:22:29 UTC. A separate verification record recomputes
+all sample/count relationships, medians, ratios, and aggregates; checks all
+76 case identities and both original class ASTs; and matches both binaries
+to the test and differential manifests.
+([Benchmark verification](results/robust-benchmark-verification.json))
 
 Timing and differential runs load installed SciPy 1.17.0 support modules.
 The csgraph pytest run instead loads unmodified csgraph extensions and Python
@@ -251,9 +258,37 @@ candidate shortest-path extension. Installed SciPy still supplies sparse
 containers and other dependencies in both contexts. The manifest distinguishes
 these support environments instead of presenting either as a complete SciPy
 build.
-([Release timing](results/release-all.json),
-[test and support manifest](results/release-validation.json),
-[differential provenance](results/release-fuzz.json))
+([Robust timing](results/robust-all.json),
+[test and support manifest](results/robust-validation.json),
+[differential provenance](results/robust-fuzz.json))
+
+### Historical stage-9 evidence on Intel
+
+The complete 76-case stage-9 record is preserved in `release-all.json`, from
+source commit `28e62b4234f114942c28ecd2dd90c52b9309b6d3`. Its original Intel
+Xeon Platinum 8573C run had an 8.337074684150656x primary geometric mean,
+1.2298413737552327x minimum, and 1473.7996178388173x maximum. Its three added
+regressions were 80.18% additional time for wide-key single source, 11.28% for
+16 wide-key rows, and 71.20% for the large cycle. The full source, binary,
+and validation provenance remains in the historical files.
+
+| Historical artifact | SHA-256 prefix |
+| --- | --- |
+| Stage-9 source | `d141315e92384372` |
+| Stage-9 header | `1a53e7eb227f27d2` |
+| Stage-9 candidate binary | `fbfa754a64a8b9bf` |
+
+The unchanged `release-all.json` SHA-256 is
+`df85e6fab35bc71d6dacae43149d77db7a81ed204834d22d2f73a2fd091f4d9e`.
+Its measured binary matched 1,614 passing tests with 58 skips and 6,000
+differential cases. The later AMD run is a new paired experiment, not an
+isolated before/after comparison on the same host. The separately rebuilt
+AMD focused controls are the relevant evidence for attributing effects to
+the robust queue correction.
+([Historical timing](results/release-all.json),
+[historical validation](results/release-validation.json),
+[historical fuzzing](results/release-fuzz.json),
+[paired correction controls](experiments/robust.md))
 
 ### Historical stage-5 evidence
 
@@ -290,7 +325,7 @@ and does not introduce a public parallelism option.
 ([Implementation](../../scipy/sparse/csgraph/_shortest_path.pyx),
 [queue header](../../scipy/sparse/csgraph/dijkstra_radix_heap.h))
 
-The arguments below cover the combined stage-9 candidate. Focused experiments
+The arguments below cover the combined robust candidate. Focused experiments
 remain labeled by the intermediate revision they measured; their ratios must
 not be multiplied together or attributed independently to the combined result.
 
@@ -415,6 +450,42 @@ distances are unchanged. The retention threshold uses 64 buckets instead of
 65, preserving its stated bound.
 ([Mask experiment and sanitizer evidence](experiments/radix-masked.md))
 
+#### Earlier binary selection and native reuse
+
+The robust checkpoint retains the 16-credit bound and capacity cap, adding
+two earlier uses of the same binary migration. First, a queue whose lifetime
+peak never exceeded four switches once at least 256 actual radix extractions
+have completed, when the next rebase would be needed. Equal-distance entries
+already in bucket zero do not force that migration. Second, two consecutive
+rebases trigger migration if each moves at least 64 entries and leaves at
+least seven eighths in one nonzero destination bucket. Any smaller or
+adequately splitting rebase resets that streak. The threshold is computed as
+`moved - moved/8`, avoiding an overflowing multiplication.
+
+These are measured heuristics. A narrow prefix may later branch widely; no
+future-topology prediction is assumed. When redistribution is inspected, the
+first nonempty source bucket has no occupied lower buckets, so the observed
+destination sizes count the entries moved by that rebase. Bucket zero is
+excluded from the poor-split test because those entries have reached their
+extraction key.
+
+Both triggers preserve correctness through the existing multiset-preserving
+migration and linear heapification. The poor-split trigger runs only after
+the source bucket is cleared, preventing copied entries from being duplicated.
+Migration remains in `top()`, which translates allocation exceptions through
+Cython; `pop()` stays allocation-free and nonthrowing. Earlier migration can
+only shorten the radix phase, so `R <= 16*P` remains valid.
+
+Binary mode delegates `size`, `empty`, insertion, and extraction to the owned
+binary heap. After an independent source row drains the queue, later rows can
+borrow that member and invoke the native binary specialization directly.
+The owning wrapper remains alive for the entire call, and its state queries
+remain truthful while the member is borrowed. An exception leaves the whole
+call rather than continuing a partially computed row. This removes redundant
+wrapper work without changing entries or source initialization. The first
+source and `min_only` retain their existing execution paths.
+([Correctness argument and focused controls](experiments/robust.md))
+
 ### 4. Reuse rows within undirected zero-cost components
 
 This route is limited to implicit all-pairs queries (`indices=None`,
@@ -513,7 +584,7 @@ loop increment beyond `N`.
 
 The preparation microbenchmark showed substantial small-input savings and no
 material large-input timing change. Its estimated complete-call factors were
-screening estimates only. The release public-call table above measures the
+screening estimates only. The robust public-call table above measures the
 combined implementation, rather than isolating this preparation change.
 
 ### 6. Explicit method-D dispatch without discarded validation
@@ -538,7 +609,7 @@ The short diagnostic recorded two validator calls and one CSR copy per tiny
 density query. Direct Dijkstra and explicit method-D wrapper calls produced
 identical distances on that input. Their observed 20.32 versus 41.52
 microsecond diagnostic medians identify an opportunity, not an integrated
-twofold performance claim. The fixed-suite release result measures the
+twofold performance claim. The fixed-suite robust result measures the
 combined implementation with the dispatch change present.
 ([Diagnostic and limitations](experiments/small-case-profile.md))
 
@@ -638,59 +709,62 @@ available in the experiment record.
 
 ## Correctness and validation evidence
 
-The stage-9 validation snapshot recorded **1,614 passing csgraph tests and 58
+The robust validation snapshot recorded **1,615 passing csgraph tests and 58
 skips**. The skips are attributed to the unavailable optional `pydata/sparse`
 dependency. The pytest run compiled or copied unmodified csgraph extensions
 and relevant Python support modules from the pinned source; installed SciPy
 still supplied sparse containers and other dependencies. The exact tested
-candidate binary is also used in the completed stage-9 measurements.
-([Validation manifest](results/release-validation.json),
-[test output](results/release-csgraph-tests.txt))
+candidate binary is used in the completed robust measurements.
+([Validation manifest](results/robust-validation.json),
+[test output](results/robust-csgraph-tests.txt))
 
 The differential driver recorded **6,000 passing cases**, including **1,200
 zero-component cases and 800 forest cases**. It compared exact distances with
-the baseline, checked valid predecessor chains and source ownership, and
-exercised raw duplicate CSR, CSC, COO, dense and masked input, strided
-read-only arrays, nonfinite and subnormal weights, overflow, exact and
-adjacent-to-unit weights, source-shape variants, duplicate and empty sources,
-both directions, both weighted modes, both `min_only` modes, and finite,
-fractional, infinite, and NaN limits. Dedicated zero-component cases included
-interleaved components, isolated components, parallel entries, and
-broad-exponent bridge weights. Forest cases included same- and
-different-component queries, queried cycles, unrelated disconnected cycles,
-asymmetric parallel edges, self-loops, nonfinite bridges, and source-order
-sums with subnormal and overflow weights. The fuzz run used installed SciPy
-1.17.0 support modules, as distinguished in the release manifest.
-([Fuzz report](results/release-fuzz.json), [driver](fuzz.py))
+the baseline, checked predecessor chains and source ownership, and exercised
+raw duplicate CSR, CSC, COO, dense and masked input, strided read-only arrays,
+nonfinite and subnormal weights, overflow, exact and adjacent-to-unit weights,
+source-shape variants, duplicate and empty sources, both directions, both
+weighted modes, both `min_only` modes, and finite, fractional, infinite, and
+NaN limits. Zero-component cases included interleaved and isolated components,
+parallel entries, and broad-exponent bridges. Forest cases included queried
+and unrelated cycles, asymmetric parallel edges, self-loops, nonfinite
+bridges, and source-order sums with subnormal and overflow weights. The fuzz
+run used installed SciPy 1.17.0 support modules, as distinguished in the
+manifest.
+([Fuzz report](results/robust-fuzz.json), [driver](fuzz.py))
 
-The stage-9 queue header passed AddressSanitizer and UndefinedBehaviorSanitizer
-stress runs with 248,478 extractions and 46 queue-reuse runs in each of the
-native and forced portable bucket-index implementations. The recorded tested
-header hash matches the stage-9 header. An independent standard binary heap
-checked minima, vertex associations, and queue contents. Assertions also
-exercise adaptive fallback activation, its persistence into the next source
-run, and the finite maximum key.
+The robust queue header passed AddressSanitizer and UndefinedBehaviorSanitizer
+stress runs with **262,116 extractions and 53 queue-reuse runs** in each of the
+native and forced portable bucket-index implementations. The target header
+hash matches the measured header; instrumentation hashes are recorded
+separately. An independent binary heap checked minima, vertex associations,
+size, duplicates, and missing entries. New assertions exercise the exact
+256-pop trigger, the second poor rebase while credit remains, persistence
+across sources, exclusion of bucket-zero clusters, earlier wide-frontier
+observations, and truthful operations while borrowing the native heap.
 
-LeakSanitizer could not operate in the traced environment, so the recorded
-successful run explicitly disabled leak detection. This tested the queue
-header, not a sanitizer build of the entire Cython extension.
-([Matched header sanitizer report](experiments/radix-masked-sanitizers.json),
-[experiment interpretation](experiments/README.md))
+LeakSanitizer was attempted again after the runtime restart and reported its
+ptrace limitation. The successful recorded run explicitly disabled leak
+detection. This tested the queue header, not a sanitizer build of the entire
+Cython extension; the portable mode is not a Windows/MSVC or 32-bit result.
+([Matched sanitizer record](experiments/robust-sanitizers.json),
+[leak-check diagnostic](experiments/robust-leak-check.txt),
+[interpretation and reproduction](experiments/robust.md))
 
-Historical validation is preserved separately: stage 5 recorded 1,495 passing
-csgraph tests, 58 skips, and 5,200 differential cases; bounded-queue integration
-recorded 1,496 passing tests and 58 skips; and the component revision recorded
-1,508 passing tests and 58 skips. These are separate snapshots with their own
-build manifests, not extra tests to add to the stage-9 count.
+Historical validation remains separate: stage 5 recorded 1,495 passing tests,
+58 skips, and 5,200 differential cases; bounded-queue integration recorded
+1,496 passing tests and 58 skips; the component revision recorded 1,508 and
+58; and stage 9 recorded 1,614 and 58 plus 6,000 differential cases. These
+counts identify separate snapshots and must not be added to the current gate.
 ([Stage-5 validation](results/final-validation.json),
-[stage-5 fuzzing](results/final-fuzz.json),
 [bounded validation](results/bounded-validation.json),
-[component validation](results/components-validation.json))
+[component validation](results/components-validation.json),
+[stage-9 validation](results/release-validation.json))
 
-The proposed fallback revision requires a separate matched test, differential,
-sanitizer, and performance record before these conclusions can be transferred
-to it. The stage-9 evidence remains complete and immutable while that review
-is pending.
+All 76 robust benchmark cases, all raw medians and ratios, the original
+benchmark class ASTs, matched test/fuzz binaries, and preservation of the
+historical release result are checked in a separate verification record.
+([Verification](results/robust-benchmark-verification.json))
 
 ## Radix regression, bounded correction, and rejected optimization
 
@@ -730,6 +804,19 @@ suite.
 ([Mask samples](experiments/radix-masked.json),
 [benchmark source](../benchmarks/sparse_csgraph_dijkstra.py))
 
+The later robustness study freshly rebuilt upstream, stage 9, and the robust
+candidate on the AMD host. Its 14 focused cases found that the nine normal
+weighted workloads retained a 1.775x geometric mean over upstream and ran at
+0.993 times the rebuilt stage-9 reference's speed. The wide-key single-source
+case and cycle improved relative to that reference, while the directed chain
+and wide-key multiple-source controls remained slower than upstream. A
+512-vertex narrow prefix followed by a large star demonstrates the cost of
+persistent early fallback: it returned to approximately upstream speed but
+lost the stage-9 queue's later radix advantage. These focused observations
+complement the complete 76-case result; they are not blended into its aggregate.
+([Fresh robustness study](experiments/robust.md),
+[raw focused samples](experiments/robust-focused.json))
+
 ### Unconditional combined weight classification was rejected
 
 A combined Cython/C++ scan computing negativity and exact-unit status passed
@@ -741,6 +828,33 @@ giving a 0.70x speedup. A 40-million-entry negative-only check similarly
 measured 0.73x. These are classifier-only timings, not public Dijkstra
 speedups. The unconditional combined classifier was not integrated.
 ([Experiment and decision](experiments/weight-classification.md))
+
+## Separate dense crossover investigation
+
+A completed 47-case isolated experiment compares heap searches, the existing
+dense scan, and an active-vertex dense scan against a freshly rebuilt stage-9
+reference on AMD. It preserves all original primary inputs and all slower
+controls. Its forced algorithm switches are experimental and are not part of
+the measured robust checkpoint or proposed public API.
+
+The controls reject a broad density threshold based only on `O(E)` scratch.
+For example, at 1,024 strictly positive vertices and density 0.125, active
+dense scanning takes 1,112.496 ms versus 583.185 ms for heap searches. At 384
+vertices, density 0.125, and limit 0.5, it takes 6.786 ms versus 1.617 ms.
+Disconnected and duplicate-heavy controls also expose unfavorable crossovers.
+These observations rule out adopting factors 4, 8, or 16 solely to improve
+selected primary cases.
+
+The proposed next experiment narrows selection to `C*C <= 2*E` for unlimited
+calls while retaining `C*C <= E` for finite limits, and evaluates an active
+set that skips settled components. That policy still needs comparison with
+the robust queue and complete matched validation before integration. The
+current report's source, 24-case table, and 76-case aggregate do not include
+it. The separate record includes the correctness argument, 2,190 exact
+comparisons, all 47 timings, hashes, environment, and reproduction commands.
+([Dense crossover and controls](experiments/dense-crossover.md),
+[raw observations](experiments/dense-crossover.json),
+[correctness record](experiments/dense-crossover-correctness.json))
 
 ## Build, platform, and submission limitations
 
@@ -757,14 +871,13 @@ synthetic and cannot represent every graph family or weight distribution.
 The discovered radix failure is direct evidence of that limit. Speedups depend
 on structure, density, sources, limits, output options, and machine behavior.
 
-The stage-9 candidate has a frozen source snapshot, matching test and
-differential manifests, a matching sanitized queue header, and a completed
-76-case measurement against the same compiled extension. This closes its
-provenance gap. It does not establish production readiness on untested
-platforms, eliminate the three measured additional-case regressions, or
-satisfy the unmet 10x primary target. The focused fallback review responding
-to those regressions remains pending; any accepted change will require its
-own complete matched evidence.
+The robust checkpoint has a frozen source snapshot, matching test and
+differential manifests, a matching sanitized queue header, and a complete
+76-case measurement against the same compiled extension. That establishes
+its recorded result, not production readiness on untested platforms or
+achievement of the unmet 10x primary target. The three slower additional
+medians remain visible. Any further accepted dense-scan or loop change must
+receive its own matched correctness and performance evidence.
 
 This report is engineering evidence, not an upstream pull-request description.
 SciPy's AI policy requires a human to understand and review the contribution,

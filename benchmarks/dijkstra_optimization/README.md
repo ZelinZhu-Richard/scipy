@@ -2,45 +2,51 @@
 
 ## Current status
 
-**The complete stage-9 run improves all 24 original primary cases, with an
-8.337x geometric mean, a 1.230x minimum, and a 1,473.800x maximum.** Seven of
-24 cases reach 10x and four reach 100x. The requested 10x primary target is
+**The complete robust checkpoint improves all 24 original primary cases, with
+an 8.731x geometric mean, a 1.393x minimum, and a 2,624.002x maximum.** Seven of
+24 cases reach 10x and four reach 100x. The requested 10x primary target remains
 unmet both as an aggregate and as a requirement on every case.
-([Results](results/release-all.json))
+([Results](results/robust-all.json))
 
 All 76 cases are complete: 24 original primary cases and 52 separately
 reported additional cases. Suitable additional workloads exceed 100x,
 including the 100,000-vertex repeated-source star with unit weights
-(1,774.274x) or varying positive weights (147.773x). Three additional cases
-regress: the wide-key single-source and 16-source workloads take 80.18% and
-11.28% longer, and the 100,000-vertex cycle control takes 71.20% longer. The
-additional-suite geometric mean is 5.007x. These results do not establish a
-uniform improvement across arbitrary weighted graphs.
+(1,927.508x) or varying positive weights (156.587x). Three additional medians
+are slower: wide-key single source adds 2.20% time, its 16-source counterpart
+adds 1.89%, and the large cycle control adds 14.26%. The small wide-key
+differences are point estimates, not statistically established percent-level
+regressions. The additional-suite geometric mean is 5.035x; no uniform
+improvement across arbitrary weighted graphs is claimed.
 
-**A robustness correction is validated; its complete-suite measurement is
-pending.** Earlier binary fallback and direct binary-heap reuse pass 1,615
-csgraph tests, 58 optional skips, and 6,000 differential cases. Fresh focused
-controls bring the wide-key single-source case to 1.008x upstream, but the
-16-source wide-key and cycle cases remain at 0.929x and 0.841x. These are
-separate measurements, not revisions to the stage-9 primary aggregate.
-The preserved `release-*` files will not be overwritten. See the
-[robustness argument and controls](experiments/robust.md) and
-[fresh validation manifest](results/robust-validation.json).
+The current run used an **AMD EPYC 9V74**, while historical `release-*` results
+used an **Intel Xeon Platinum 8573C**. Current baseline and candidate builds
+were paired on the AMD host. The change from the historical 8.337x aggregate
+to 8.731x cannot be attributed solely to the implementation change. Earlier
+results remain intact, with their original provenance.
 
-The stage-9 source is frozen in commit
-`28e62b4234f114942c28ecd2dd90c52b9309b6d3`. The measured candidate's source,
-header, and binary hashes match the validation and differential manifests:
-**1,614 passing tests, 58 optional-dependency skips, and 6,000 differential
-cases**, including 1,200 zero-component and 800 forest cases. These are focused
-source builds with the support-environment limitations described below.
-([Validation](results/release-validation.json),
-[differential checks](results/release-fuzz.json))
+The measured source is frozen in commit
+`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. Its source, header, and binary hashes
+match the validation and differential records: **1,615 passing tests, 58
+optional-dependency skips, and 6,000 differential cases**, including 1,200
+zero-component and 800 forest cases. The matching queue-header sanitizer
+runs cover 262,116 extractions and 53 queue-reuse runs each in native and
+forced portable modes.
+([Validation](results/robust-validation.json),
+[differential checks](results/robust-fuzz.json),
+[sanitizers](experiments/robust-sanitizers.json),
+[benchmark verification](results/robust-benchmark-verification.json))
 
-Read [REPORT.md](REPORT.md) for all 24 primary results, the mathematical
-arguments, exact provenance, regressions, and validation limitations. Earlier
-`final-*` files are historical stage-5 evidence, including their documented
-timing/validation hash distinction. No upstream PR description or submission
-is included.
+A separate completed 47-case dense-crossover study rejects a broad density
+threshold and motivates a narrower policy probe. That pending policy is not
+part of this checkpoint and supplies no replacement primary statistic.
+([Dense crossover](experiments/dense-crossover.md))
+
+Read [REPORT.md](REPORT.md) for all 24 primary results, mathematical arguments,
+exact provenance, slower controls, and support/platform limitations. Earlier
+`release-*` files preserve stage 9 on Intel; `final-*` files preserve stage 5
+and its documented timing/validation hash distinction. This is a complete
+measured checkpoint, not a claim of final target achievement or upstream
+acceptance. No upstream PR description or submission is included.
 
 ## Contract fixed before optimization
 
@@ -87,7 +93,9 @@ pytest, and ASV's Python support package; plotting needs Matplotlib.
 A C++17 compiler is required. Review `build.json` when comparing a different
 environment rather than assuming the recorded timings transfer.
 
-From the repository root:
+To reproduce this checkpoint's source, use a clean checkout of
+`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. Running the same commands from a later
+checkout measures that later source. From the chosen repository root:
 
 ```sh
 python benchmarks/dijkstra_optimization/build.py \
@@ -155,8 +163,9 @@ replace a complete SciPy platform build and CI.
 ## Recorded stages
 
 Primary statistics below always refer to the original 24 cases. Separate
-runs may have different transient machine conditions; these are recorded
-observations, not precise attribution of each stage's incremental contribution.
+runs may have different transient machine conditions, and the robust run
+uses AMD while the earlier stages used Intel. These are recorded observations,
+not precise attribution of each stage's incremental contribution.
 
 | Stage | Change | Measured case count | Primary geometric mean | Evidence |
 | --- | --- | ---: | ---: | --- |
@@ -169,6 +178,7 @@ observations, not precise attribution of each stage's incremental contribution.
 | 7 | Disjoint-set discovery and bounded dense component graph | 12 density cases | Full primary not rerun | [components-density.json](results/components-density.json) |
 | 8 | Occupancy mask and explicit method-D dispatch | Focused small cases | Full primary not rerun | [streamlined-tiny.json](results/streamlined-tiny.json) |
 | 9 | Combined candidate with independent-row forest traversal | 76 | 8.337x | [release-all.json](results/release-all.json) |
+| Robust | Earlier binary selection and native binary reuse, on AMD | 76 | 8.731x | [robust-all.json](results/robust-all.json) |
 
 The stage-5 validation record contains 1,495 passing csgraph tests, 58 skips
 for optional `pydata/sparse`, and 5,200 differential cases. Its timing and
@@ -177,11 +187,11 @@ Subsequent bounded-queue and component records contain 1,496 and 1,508 passing
 tests respectively, each with 58 optional-dependency skips. These historical
 snapshots are separate evidence, not additional tests to add to stage 9.
 
-The completed stage-9 run uses the same candidate binary as its 1,614-test
-validation and 6,000-case differential record. Its queue header matches the
-native and portable sanitizer experiment that exercises fallback activation
-and reuse. The robustness correction has its own matched focused measurements
-and validation. Its complete-suite measurement remains pending.
+The complete robust run uses the same candidate binary as its 1,615-test
+validation and 6,000-case differential record. Its target queue header matches
+the native and portable sanitizer experiment. A separate verification record
+checks all 76 case identities, original class ASTs, raw samples, medians,
+ratios, aggregates, and preservation of the historical release result.
 
 The [implementation arguments](REPORT.md#optimizations-and-correctness-arguments)
 cover why component compression preserves positive-edge addition order, why
@@ -191,6 +201,13 @@ why the occupancy mask selects the same minimum bucket. The dispatch change
 retains Dijkstra's own validation and documented warnings while removing a
 discarded validation/copy; it does not promise duplicate conversion-warning
 count parity.
+
+Earlier fallback for persistently small frontiers or two poorly splitting
+rebases preserves the queued multiset and retains the 16-credit bound.
+Borrowing the owned native binary heap after a drained source row removes
+redundant wrapper work while preserving its lifetime and truthful state.
+The [robustness note](experiments/robust.md) includes the proof, fresh paired
+controls, delayed-branch tradeoff, and remaining focused regressions.
 
 The forest route applies only to multiple independent, unlimited, weighted
 queries on sufficiently sparse undirected graphs with nonnegative weights.
@@ -208,7 +225,14 @@ argument, work bound, and focused regression controls.
 | --- | --- |
 | Interpretation, full primary table, and correctness arguments | [REPORT.md](REPORT.md) |
 | Fixed original-class verification | [primary-benchmark-integrity.txt](results/primary-benchmark-integrity.txt) |
-| Complete stage-9 paired medians and raw samples | [release-all.json](results/release-all.json) |
+| Complete robust paired medians and raw samples | [robust-all.json](results/robust-all.json) |
+| Robust benchmark and provenance checks | [robust-benchmark-verification.json](results/robust-benchmark-verification.json) |
+| Matched robust test/build manifest | [robust-validation.json](results/robust-validation.json) |
+| Matched robust differential checks | [robust-fuzz.json](results/robust-fuzz.json) |
+| Robust queue proof and focused controls | [robust.md](experiments/robust.md) |
+| Matched robust header sanitizers | [robust-sanitizers.json](experiments/robust-sanitizers.json) |
+| Separate pending dense-selection investigation | [dense-crossover.md](experiments/dense-crossover.md) |
+| Historical stage-9 paired medians and raw samples | [release-all.json](results/release-all.json) |
 | Matched stage-9 test/build manifest | [release-validation.json](results/release-validation.json) |
 | Matched stage-9 exact-distance differential checks | [release-fuzz.json](results/release-fuzz.json) |
 | Stage-5 paired medians and raw samples | [final-all.json](results/final-all.json) |
