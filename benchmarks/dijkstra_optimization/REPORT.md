@@ -8,11 +8,17 @@ suitable workloads, but it does not meet the requested 10x primary target,
 either as a geometric mean or on every primary case. Material regressions
 remain in three additional adversarial/control cases.**
 
-**Final robustness review is pending.** The three material additional-case
-regressions triggered a focused review of earlier binary fallback. The
-`release-*` files below preserve the completed stage-9 snapshot; any accepted
-queue correction requires separate `robust-*` builds, validation, and
-measurements. No outcome of that review is assumed here.
+**A robustness correction is validated; its complete-suite measurement is
+pending.** The three material additional-case regressions triggered earlier
+binary fallback and direct binary-heap reuse on later source rows. The new
+candidate passes 1,615 csgraph tests, 58 optional skips, and 6,000 differential
+cases. Fresh focused controls bring the wide-key single-source case to 1.008x
+upstream, while wide-key 16-source and cycle cases still measure 0.929x and
+0.841x. Those residual regressions remain visible. The `release-*` files below
+preserve the completed stage-9 snapshot; the separate focused controls do not
+replace its primary aggregate or constitute a complete-suite result.
+([Robustness proof and measurements](experiments/robust.md),
+[fresh validation](results/robust-validation.json))
 
 Against official SciPy commit
 `9b093b82af8ffbc0ef8256af5ef57482c46e8926`, the complete stage-9 measurement

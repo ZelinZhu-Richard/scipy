@@ -1264,3 +1264,25 @@ def test_dijkstra_forest_other_query_modes(options):
     if not kwargs['directed']:
         weights = np.minimum(weights, weights.T)
     _check_dijkstra_paths(weights, indices.ravel(), actual, min_only)
+
+
+def test_dijkstra_narrow_frontier_heap_reuse():
+    # A long directed chain keeps the priority queue narrow. Repeat searches
+    # after it drains, including a terminal source and a partial traversal.
+    # Exactly representable non-unit costs also avoid the unweighted route.
+    n = 1025
+    graph = scipy.sparse.csr_array(
+        (np.full(n - 1, 2.5), (np.arange(n - 1), np.arange(1, n))),
+        shape=(n, n)
+    )
+    indices = [0, n - 1, n // 2, 0]
+    expected = np.full((len(indices), n), np.inf)
+    expected_predecessors = np.full((len(indices), n), -9999, dtype=np.int32)
+    for row, source in enumerate(indices):
+        expected[row, source:] = 2.5 * np.arange(n - source)
+        expected_predecessors[row, source + 1:] = np.arange(source, n - 1)
+    distances, predecessors = dijkstra(
+        graph, directed=True, indices=indices, return_predecessors=True
+    )
+    assert_array_equal(distances, expected)
+    assert_array_equal(predecessors, expected_predecessors)

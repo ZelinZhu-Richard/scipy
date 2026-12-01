@@ -17,11 +17,15 @@ regress: the wide-key single-source and 16-source workloads take 80.18% and
 additional-suite geometric mean is 5.007x. These results do not establish a
 uniform improvement across arbitrary weighted graphs.
 
-**Final robustness review is pending.** Those material regressions triggered
-a focused investigation of earlier binary fallback. The `release-*` files
-preserve the complete stage-9 snapshot and will not be overwritten. Any
-accepted correction requires new matched `robust-*` results before a final
-performance conclusion is drawn.
+**A robustness correction is validated; its complete-suite measurement is
+pending.** Earlier binary fallback and direct binary-heap reuse pass 1,615
+csgraph tests, 58 optional skips, and 6,000 differential cases. Fresh focused
+controls bring the wide-key single-source case to 1.008x upstream, but the
+16-source wide-key and cycle cases remain at 0.929x and 0.841x. These are
+separate measurements, not revisions to the stage-9 primary aggregate.
+The preserved `release-*` files will not be overwritten. See the
+[robustness argument and controls](experiments/robust.md) and
+[fresh validation manifest](results/robust-validation.json).
 
 The stage-9 source is frozen in commit
 `28e62b4234f114942c28ecd2dd90c52b9309b6d3`. The measured candidate's source,
@@ -176,8 +180,8 @@ snapshots are separate evidence, not additional tests to add to stage 9.
 The completed stage-9 run uses the same candidate binary as its 1,614-test
 validation and 6,000-case differential record. Its queue header matches the
 native and portable sanitizer experiment that exercises fallback activation
-and reuse. The proposed robustness correction remains a separate pending
-revision.
+and reuse. The robustness correction has its own matched focused measurements
+and validation. Its complete-suite measurement remains pending.
 
 The [implementation arguments](REPORT.md#optimizations-and-correctness-arguments)
 cover why component compression preserves positive-edge addition order, why

@@ -1,0 +1,856 @@
+{
+  "timestamp_utc": "2026-12-01T02:11:22.355264+00:00",
+  "driver_sha256": "60b1c0caf2a60ae5da00bfc2805a8ec51c98c61c87e16b9245ac9ea3b25d10cb",
+  "build_metadata": {
+    "reference": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+        "input_sha256": {
+          "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+        },
+        "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "robust": {
+      "module": "dijkstra_robust",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "reference_build_metadata": {
+        "format_version": 2,
+        "scope": "isolated Cython extension with installed SciPy support modules",
+        "baseline": {
+          "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "input_sha256": {
+            "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+          },
+          "binary_sha256": "d4f37ef88f45e31808c467864c9e7fc6ae97e223fb88c5b7357546d91a986a6e",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+          "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+        },
+        "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+        "candidate": {
+          "source_sha256": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+          "input_sha256": {
+            "_shortest_path.pyx": "d141315e923843726ff88474c6361afdaab5361de3bca649c2b372183574cc47",
+            "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+            "dijkstra_radix_heap.h": "1a53e7eb227f27d24d5d1ebd7618bfa106939e286db169cf351822ac4a2ac663"
+          },
+          "binary_sha256": "b13ce05f4ff62a49e5d08ace580103980248858372bc6eb9fc4b1baa3ce7c7a5",
+          "configuration": {
+            "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+            "numpy": "2.3.5",
+            "support_scipy": "1.17.0",
+            "cython": "3.3.2",
+            "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+            "extra_compile_args": [
+              "-O3",
+              "-DNDEBUG",
+              "-std=c++17"
+            ],
+            "compiler_directives": {
+              "language_level": 3,
+              "freethreading_compatible": true
+            },
+            "environment": {
+              "CC": "gcc",
+              "CXX": "g++",
+              "CFLAGS": null,
+              "CPPFLAGS": null,
+              "CXXFLAGS": null,
+              "LDFLAGS": null,
+              "LDSHARED": null
+            },
+            "python_build_flags": {
+              "CC": "clang -pthread",
+              "CXX": "clang++ -pthread",
+              "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+              "CCSHARED": "-fPIC",
+              "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+            }
+          },
+          "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+        }
+      },
+      "input_sha256": {
+        "_shortest_path.pyx": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+        "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+      },
+      "source_sha256": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+      "header_sha256": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+      "binary_sha256": "9903f36b13b8ddc4e45e127c88fd542784a142a6da77ff5624b832f3224d95d3",
+      "driver_sha256": "ea86b2cbc9f157b17caeeae55b526c0b7e5dadbb1a991648ab3d6fc56d6f6658"
+    }
+  },
+  "settings": {
+    "cpu": 2,
+    "repeats": 6,
+    "sample_seconds": 0.025,
+    "rotating_order": true,
+    "cases": null
+  },
+  "measurements": [
+    {
+      "case": "wide_single",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "graph_sha256": "c38e892ddc95c2ae1ad911be466cc6ce3e54acac9ec852a21f37e3d74979ec3d",
+      "counts": {
+        "upstream": 4,
+        "release": 3,
+        "robust": 4
+      },
+      "samples": {
+        "upstream": [
+          0.006820514000000001,
+          0.006732511500000001,
+          0.007044852000000001,
+          0.00687313075,
+          0.00663290375,
+          0.006723723250000001
+        ],
+        "release": [
+          0.010374177333333333,
+          0.010325233333333335,
+          0.010493450333333335,
+          0.010259157333333335,
+          0.010393933333333334,
+          0.010924249000000002
+        ],
+        "robust": [
+          0.006791522750000001,
+          0.006711187,
+          0.006862635000000001,
+          0.0066791260000000005,
+          0.0066951927500000005,
+          0.00673410875
+        ]
+      },
+      "seconds": {
+        "upstream": 0.006776512750000001,
+        "release": 0.010384055333333333,
+        "robust": 0.006722647875
+      },
+      "speedup_over_upstream": 1.0080124492612965,
+      "speedup_over_release": 1.544637697290271
+    },
+    {
+      "case": "wide_multiple",
+      "vertices": 100062,
+      "stored_edges": 100061,
+      "graph_sha256": "701ab0e684301ebca8b5f3525ee7a4479a9dcf6d91fbfcc244efebe5da27e0ab",
+      "counts": {
+        "upstream": 1,
+        "release": 1,
+        "robust": 1
+      },
+      "samples": {
+        "upstream": [
+          0.11410655400000001,
+          0.129768671,
+          0.109883752,
+          0.107124035,
+          0.11792785,
+          0.11068647100000001
+        ],
+        "release": [
+          0.11400270700000001,
+          0.11880449000000001,
+          0.11338163200000001,
+          0.11642668900000001,
+          0.12361437500000001,
+          0.11627298700000001
+        ],
+        "robust": [
+          0.11154469500000001,
+          0.126931222,
+          0.10959365600000001,
+          0.121462415,
+          0.120519894,
+          0.138609914
+        ]
+      },
+      "seconds": {
+        "upstream": 0.11239651250000002,
+        "release": 0.11634983800000001,
+        "robust": 0.1209911545
+      },
+      "speedup_over_upstream": 0.9289647079117673,
+      "speedup_over_release": 0.9616392080959936
+    },
+    {
+      "case": "cycle_multiple",
+      "vertices": 100000,
+      "stored_edges": 100000,
+      "graph_sha256": "f96f5bb0464ab997b9ed9cb27a115ffe216015d3f127962317fc75d1755cbc61",
+      "counts": {
+        "upstream": 1,
+        "release": 1,
+        "robust": 1
+      },
+      "samples": {
+        "upstream": [
+          0.034211885000000004,
+          0.033711441,
+          0.034766631,
+          0.035760097000000005,
+          0.033655988000000005,
+          0.033584469
+        ],
+        "release": [
+          0.050570637,
+          0.054100103000000004,
+          0.048616062,
+          0.06495859000000001,
+          0.047279279,
+          0.048465936
+        ],
+        "robust": [
+          0.039910269000000005,
+          0.039939182000000004,
+          0.041083386,
+          0.044816128000000004,
+          0.039115141,
+          0.040873579
+        ]
+      },
+      "seconds": {
+        "upstream": 0.033961663,
+        "release": 0.0495933495,
+        "robust": 0.040406380500000005
+      },
+      "speedup_over_upstream": 0.8405024795527033,
+      "speedup_over_release": 1.227364314405741
+    },
+    {
+      "case": "chain_directed_single",
+      "vertices": 100000,
+      "stored_edges": 99999,
+      "graph_sha256": "6e7e26b8acde58dbec918ae113b02bd4bef141777dee915adc618783cd45fdc1",
+      "counts": {
+        "upstream": 20,
+        "release": 20,
+        "robust": 20
+      },
+      "samples": {
+        "upstream": [
+          0.00202937495,
+          0.0019616945,
+          0.0019163502000000003,
+          0.00192585395,
+          0.0019366227,
+          0.00195071845
+        ],
+        "release": [
+          0.0023671703,
+          0.00226239295,
+          0.0023279411500000003,
+          0.00228024985,
+          0.00227144705,
+          0.0023034563000000003
+        ],
+        "robust": [
+          0.0021801836000000002,
+          0.0022016539000000003,
+          0.0022069990000000003,
+          0.0022530038000000002,
+          0.0022506633,
+          0.0022858523
+        ]
+      },
+      "seconds": {
+        "upstream": 0.001943670575,
+        "release": 0.002291853075,
+        "robust": 0.00222883115
+      },
+      "speedup_over_upstream": 0.8720582422764507,
+      "speedup_over_release": 1.0282757736044743
+    },
+    {
+      "case": "random_single",
+      "vertices": 100000,
+      "stored_edges": 799973,
+      "graph_sha256": "8b3cbb0e9ef2ad842b9c0b30b9d4280cee8fd9dcfd1400dc2fb31c396f593f0a",
+      "counts": {
+        "upstream": 1,
+        "release": 2,
+        "robust": 2
+      },
+      "samples": {
+        "upstream": [
+          0.029571706000000003,
+          0.028892392000000003,
+          0.031321961,
+          0.028883409000000002,
+          0.036527493,
+          0.031684037000000005
+        ],
+        "release": [
+          0.017718194500000003,
+          0.0340104165,
+          0.018941232000000002,
+          0.016634382,
+          0.029595606000000003,
+          0.017455729
+        ],
+        "robust": [
+          0.018829479,
+          0.0164787175,
+          0.0228510315,
+          0.019524636,
+          0.026934567500000003,
+          0.0220289135
+        ]
+      },
+      "seconds": {
+        "upstream": 0.030446833500000003,
+        "release": 0.018329713250000004,
+        "robust": 0.02077677475
+      },
+      "speedup_over_upstream": 1.4654263650810384,
+      "speedup_over_release": 0.8822213009745414
+    },
+    {
+      "case": "random_multiple",
+      "vertices": 100000,
+      "stored_edges": 799973,
+      "graph_sha256": "5c3c707348325b7607bcf6b9814e2b4c7dcb01de79dfb16526922e820fed6304",
+      "counts": {
+        "upstream": 1,
+        "release": 1,
+        "robust": 1
+      },
+      "samples": {
+        "upstream": [
+          0.55444845,
+          0.49952140600000006,
+          0.482500252,
+          0.49404447100000004,
+          0.492940117,
+          0.48747815800000005
+        ],
+        "release": [
+          0.33179743100000003,
+          0.299597647,
+          0.29608449400000003,
+          0.279592132,
+          0.36038986100000003,
+          0.37763655100000004
+        ],
+        "robust": [
+          0.31207239800000003,
+          0.315843869,
+          0.3647975,
+          0.310681874,
+          0.293012698,
+          0.297593048
+        ]
+      },
+      "seconds": {
+        "upstream": 0.49349229400000005,
+        "release": 0.315697539,
+        "robust": 0.31137713600000005
+      },
+      "speedup_over_upstream": 1.5848700400404478,
+      "speedup_over_release": 1.0138751452836279
+    },
+    {
+      "case": "random_min_only",
+      "vertices": 100000,
+      "stored_edges": 799973,
+      "graph_sha256": "5c3c707348325b7607bcf6b9814e2b4c7dcb01de79dfb16526922e820fed6304",
+      "counts": {
+        "upstream": 1,
+        "release": 2,
+        "robust": 2
+      },
+      "samples": {
+        "upstream": [
+          0.030277917,
+          0.030699492000000002,
+          0.037823265,
+          0.034425085,
+          0.028773000000000003,
+          0.034755914
+        ],
+        "release": [
+          0.021186925500000002,
+          0.0162275485,
+          0.026133450000000003,
+          0.024278984,
+          0.0237397615,
+          0.02455954
+        ],
+        "robust": [
+          0.0181676765,
+          0.018253506000000003,
+          0.024160070000000002,
+          0.021954136500000002,
+          0.0228749235,
+          0.019622123
+        ]
+      },
+      "seconds": {
+        "upstream": 0.0325622885,
+        "release": 0.02400937275,
+        "robust": 0.020788129750000002
+      },
+      "speedup_over_upstream": 1.5663885540256453,
+      "speedup_over_release": 1.1549558829360298
+    },
+    {
+      "case": "grid_single",
+      "vertices": 100000,
+      "stored_edges": 398734,
+      "graph_sha256": "bbb641489e6a65a03d6a862f655f06c5795855cd7a0c9974fe61be7ef6c6ebc5",
+      "counts": {
+        "upstream": 3,
+        "release": 4,
+        "robust": 4
+      },
+      "samples": {
+        "upstream": [
+          0.010748653333333335,
+          0.010570162000000001,
+          0.010580277666666667,
+          0.010764234666666669,
+          0.011165455333333333,
+          0.011004085666666668
+        ],
+        "release": [
+          0.007408424750000001,
+          0.0075194895000000005,
+          0.007490979,
+          0.00811053225,
+          0.007484414000000001,
+          0.0077196985
+        ],
+        "robust": [
+          0.0075489465000000006,
+          0.00762727675,
+          0.007637898000000001,
+          0.00761925475,
+          0.007588616,
+          0.00772106825
+        ]
+      },
+      "seconds": {
+        "upstream": 0.010756444000000002,
+        "release": 0.00750523425,
+        "robust": 0.00762326575
+      },
+      "speedup_over_upstream": 1.411002102347016,
+      "speedup_over_release": 0.9845169375080489
+    },
+    {
+      "case": "grid_multiple",
+      "vertices": 100000,
+      "stored_edges": 398734,
+      "graph_sha256": "de6559aeba694069dd0956954cc5b728a42b807863cbc6bc2b921b33e9486a9c",
+      "counts": {
+        "upstream": 1,
+        "release": 1,
+        "robust": 1
+      },
+      "samples": {
+        "upstream": [
+          0.21342428100000002,
+          0.226117742,
+          0.20197139800000002,
+          0.20097156200000002,
+          0.20066699400000002,
+          0.19973304700000002
+        ],
+        "release": [
+          0.14427029100000002,
+          0.144195979,
+          0.143501183,
+          0.145852904,
+          0.143775065,
+          0.16042645800000002
+        ],
+        "robust": [
+          0.145586974,
+          0.147835391,
+          0.156881617,
+          0.145968219,
+          0.14648691,
+          0.147098801
+        ]
+      },
+      "seconds": {
+        "upstream": 0.20147148000000004,
+        "release": 0.144233135,
+        "robust": 0.14679285549999999
+      },
+      "speedup_over_upstream": 1.372488322498775,
+      "speedup_over_release": 0.9825623631934868
+    },
+    {
+      "case": "grid_min_only",
+      "vertices": 100000,
+      "stored_edges": 398734,
+      "graph_sha256": "de6559aeba694069dd0956954cc5b728a42b807863cbc6bc2b921b33e9486a9c",
+      "counts": {
+        "upstream": 2,
+        "release": 3,
+        "robust": 3
+      },
+      "samples": {
+        "upstream": [
+          0.013787519000000002,
+          0.0134089935,
+          0.0139906195,
+          0.013290630500000001,
+          0.014005437,
+          0.0134572465
+        ],
+        "release": [
+          0.008999316,
+          0.009437599666666668,
+          0.009045055000000001,
+          0.009051311000000001,
+          0.008777064666666667,
+          0.009205226333333334
+        ],
+        "robust": [
+          0.00902837,
+          0.009027301666666668,
+          0.008965478666666667,
+          0.008730688,
+          0.009205006,
+          0.009099851
+        ]
+      },
+      "seconds": {
+        "upstream": 0.013622382750000002,
+        "release": 0.009048183000000001,
+        "robust": 0.009027835833333334
+      },
+      "speedup_over_upstream": 1.5089311548734965,
+      "speedup_over_release": 1.0022538255061684
+    },
+    {
+      "case": "star_single",
+      "vertices": 100000,
+      "stored_edges": 199998,
+      "graph_sha256": "377b988bf38cdc49b55178162209c69c9f1e4fa1851de56c71dc794eb5b2af8a",
+      "counts": {
+        "upstream": 2,
+        "release": 5,
+        "robust": 5
+      },
+      "samples": {
+        "upstream": [
+          0.015545241500000001,
+          0.015158368500000002,
+          0.015247693000000001,
+          0.0155597235,
+          0.014885668000000001,
+          0.0154372785
+        ],
+        "release": [
+          0.006004022,
+          0.005920236000000001,
+          0.0058893594,
+          0.0060752354,
+          0.0059385054,
+          0.005946603600000001
+        ],
+        "robust": [
+          0.0060169114,
+          0.006151274,
+          0.0061038584,
+          0.0062199214,
+          0.006105551,
+          0.0061172708000000004
+        ]
+      },
+      "seconds": {
+        "upstream": 0.01534248575,
+        "release": 0.005942554500000001,
+        "robust": 0.0061114109
+      },
+      "speedup_over_upstream": 2.510465422968042,
+      "speedup_over_release": 0.9723703081394839
+    },
+    {
+      "case": "star_multiple",
+      "vertices": 100000,
+      "stored_edges": 199998,
+      "graph_sha256": "9ab78a98ed73fc5668159c0f7a06b84b16e3cea2d613fcae356226ec23ae5c53",
+      "counts": {
+        "upstream": 1,
+        "release": 1,
+        "robust": 1
+      },
+      "samples": {
+        "upstream": [
+          0.25596771700000004,
+          0.25317226600000003,
+          0.253062491,
+          0.305111195,
+          0.264983884,
+          0.258043745
+        ],
+        "release": [
+          0.10024217,
+          0.098512504,
+          0.10254601,
+          0.104487455,
+          0.09945248000000001,
+          0.100287728
+        ],
+        "robust": [
+          0.09601733600000001,
+          0.099494994,
+          0.10503040300000001,
+          0.100122369,
+          0.105108897,
+          0.10872672000000001
+        ]
+      },
+      "seconds": {
+        "upstream": 0.257005731,
+        "release": 0.100264949,
+        "robust": 0.102576386
+      },
+      "speedup_over_upstream": 2.5055058091050313,
+      "speedup_over_release": 0.9774661879781961
+    },
+    {
+      "case": "star_min_only",
+      "vertices": 100000,
+      "stored_edges": 199998,
+      "graph_sha256": "9ab78a98ed73fc5668159c0f7a06b84b16e3cea2d613fcae356226ec23ae5c53",
+      "counts": {
+        "upstream": 2,
+        "release": 5,
+        "robust": 4
+      },
+      "samples": {
+        "upstream": [
+          0.0159744885,
+          0.015737506000000002,
+          0.015491049500000001,
+          0.017396084000000003,
+          0.0152260155,
+          0.021398914
+        ],
+        "release": [
+          0.006165229,
+          0.0058025908,
+          0.0058300582,
+          0.0061340702,
+          0.0058813332,
+          0.006484263600000001
+        ],
+        "robust": [
+          0.006057469750000001,
+          0.0061276427500000005,
+          0.0060569412500000004,
+          0.0061152342500000005,
+          0.0059602710000000005,
+          0.00607649075
+        ]
+      },
+      "seconds": {
+        "upstream": 0.015855997250000003,
+        "release": 0.0060077017,
+        "robust": 0.00606698025
+      },
+      "speedup_over_upstream": 2.613490830137448,
+      "speedup_over_release": 0.9902293154819483
+    },
+    {
+      "case": "late_branch_single",
+      "vertices": 100000,
+      "stored_edges": 99999,
+      "graph_sha256": "6bd77ef3fe2e5c36c2ae21d73a91b75a1ced18131191f3e54ffe51ea0312aae2",
+      "counts": {
+        "upstream": 2,
+        "release": 5,
+        "robust": 2
+      },
+      "samples": {
+        "upstream": [
+          0.0152724555,
+          0.015616989500000001,
+          0.014884376500000001,
+          0.0147710405,
+          0.014847410500000002,
+          0.015959421
+        ],
+        "release": [
+          0.005178793,
+          0.0051135446000000005,
+          0.0054540956,
+          0.0050498188000000005,
+          0.0053269622,
+          0.0049446104000000005
+        ],
+        "robust": [
+          0.014639417,
+          0.015086996500000002,
+          0.015115119000000002,
+          0.0156068795,
+          0.015386547,
+          0.015242881000000002
+        ]
+      },
+      "seconds": {
+        "upstream": 0.015078416,
+        "release": 0.0051461688,
+        "robust": 0.015179000000000002
+      },
+      "speedup_over_upstream": 0.9933734765136043,
+      "speedup_over_release": 0.339032136504381
+    }
+  ],
+  "limitations": [
+    "One host, focused comparison; final integrated release needs its own run."
+  ]
+}

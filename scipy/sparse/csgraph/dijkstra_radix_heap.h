@@ -51,12 +51,21 @@ public:
 
     DijkstraRadixHeap() noexcept = default;
 
-    bool empty() const noexcept { return size_ == 0; }
-    std::size_t size() const noexcept { return size_; }
+    bool empty() const noexcept { return size() == 0; }
+    std::size_t size() const noexcept {
+        return binary_mode_ ? binary_heap_.size() : size_;
+    }
+
+    bool binary_mode() const noexcept { return binary_mode_; }
+    DijkstraBinaryHeap& binary_heap() noexcept {
+        assert(binary_mode_);
+        return binary_heap_;
+    }
 
     void push(const value_type& value) {
         if (binary_mode_) {
             binary_heap_.push(value);
+            return;
         } else {
             // Normalize signed zero; a drained queue can begin another source.
             const double distance = value.first == 0.0 ? 0.0 : -value.first;
@@ -82,6 +91,12 @@ public:
             return binary_heap_.top();
         }
         if (buckets_[0].empty()) {
+            // A binary heap avoids radix rebasing for a persistently tiny
+            // frontier. Delay the decision to observe initial graph growth.
+            if (peak_size_ <= 4 && narrow_extractions_ >= 256) {
+                switch_to_binary();
+                return binary_heap_.top();
+            }
             assert(nonempty_mask_ != 0);
             const auto lowest = nonempty_mask_ & -nonempty_mask_;
             const auto i = bucket_index(lowest) - 1;
@@ -95,12 +110,30 @@ public:
             for (const auto& value : bucket) {
                 last_ = std::min(last_, value.first);
             }
+            const auto moved = bucket.size();
             std::uint64_t redistributed_mask = 0;
             for (const auto& value : bucket) {
                 const auto target = bucket_index(value.first ^ last_);
                 buckets_[target].push_back(value);
                 redistributed_mask |= UINT64_C(1) << target;
             }
+            // The first nonempty source bucket has no occupied lower
+            // buckets. Destination sizes therefore count just these moves.
+            bool poor = false;
+            if (moved >= 64) {
+                auto mask = redistributed_mask & ~UINT64_C(1);
+                const auto retained = moved - moved / 8;
+                while (mask != 0) {
+                    const auto lowest = mask & -mask;
+                    const auto target = bucket_index(lowest) - 1;
+                    if (buckets_[target].size() >= retained) {
+                        poor = true;
+                        break;
+                    }
+                    mask &= mask - 1;
+                }
+            }
+            poor_rebases_ = poor ? poor_rebases_ + 1 : 0;
             bucket.clear();
             nonempty_mask_ = (nonempty_mask_ & ~(UINT64_C(1) << i))
                 | redistributed_mask;
@@ -110,6 +143,10 @@ public:
                 std::max<std::size_t>(64, peak_size_ / buckets_.size());
             if (bucket.capacity() > retained_limit) {
                 std::vector<entry_type>().swap(bucket);
+            }
+            if (poor_rebases_ >= 2) {
+                switch_to_binary();
+                return binary_heap_.top();
             }
         }
         const auto& value = buckets_[0].back();
@@ -122,8 +159,12 @@ public:
         assert(!empty());
         if (binary_mode_) {
             binary_heap_.pop();
+            return;
         } else {
             assert(!buckets_[0].empty());
+            if (peak_size_ <= 4) {
+                ++narrow_extractions_;
+            }
             buckets_[0].pop_back();
             if (buckets_[0].empty()) {
                 nonempty_mask_ &= ~UINT64_C(1);
@@ -141,6 +182,8 @@ private:
     std::uint64_t nonempty_mask_ = 0;
     std::size_t size_ = 0;
     std::size_t peak_size_ = 0;
+    std::size_t narrow_extractions_ = 0;
+    unsigned int poor_rebases_ = 0;
     // Each successful insertion buys a fixed amount of redistribution work.
     // The fallback persists when the queue is reused for another source.
     static constexpr std::size_t redistribution_budget_ = 16;
@@ -163,6 +206,7 @@ private:
             std::vector<entry_type>().swap(bucket);
         }
         nonempty_mask_ = 0;
+        size_ = 0;
         binary_mode_ = true;
     }
 

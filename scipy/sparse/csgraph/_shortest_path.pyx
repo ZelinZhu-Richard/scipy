@@ -793,6 +793,8 @@ cdef extern from "dijkstra_radix_heap.h" namespace "scipy::sparse::csgraph" nogi
         void push(const dist_index_pair_t&) except +
         dist_index_pair_t top() except +
         void pop() noexcept
+        bint binary_mode() noexcept
+        DijkstraBinaryHeap& binary_heap() noexcept
 
 ctypedef fused dijkstra_queue_t:
     DijkstraBinaryHeap
@@ -1278,6 +1280,16 @@ cdef int _dijkstra_run_multi(
                     dist_matrix[i, j] = dist_matrix[representative, j]
                 continue
         source_view[0] = source_indices[i]
+        if dijkstra_queue_t is DijkstraRadixHeap:
+            if heap.binary_mode():
+                # The preceding search drained the queue. Once fallback is
+                # selected, use its binary heap directly for later rows.
+                _dijkstra_run[DijkstraBinaryHeap](
+                    heap.binary_heap(), source_view,
+                    csr_weights, csr_indices, csr_indptr,
+                    csrT_weights, csrT_indices, csrT_indptr,
+                    dist_matrix[i], pred[i], sources[i], limit)
+                continue
         _dijkstra_run(
             heap, source_view, csr_weights, csr_indices, csr_indptr,
             csrT_weights, csrT_indices, csrT_indptr,

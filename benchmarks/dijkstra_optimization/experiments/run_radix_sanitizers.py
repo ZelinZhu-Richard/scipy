@@ -30,9 +30,15 @@ def main():
                         help='Test an isolated header instead of the checkout header')
     parser.add_argument('--expect-fallback', action='store_true',
                         help='Assert adaptive fallback and persistence with a test-only probe')
+    parser.add_argument('--expect-early-fallback', action='store_true',
+                        help='Assert narrow/poor split triggers and excluded controls')
+    parser.add_argument('--expect-binary-row-bypass', action='store_true',
+                        help='Assert truthful state while borrowing the binary heap')
     parser.add_argument('--no-leak-detection', action='store_true',
                         help='Disable LeakSanitizer, for example under ptrace')
     args = parser.parse_args()
+    args.expect_early_fallback = args.expect_early_fallback or args.expect_binary_row_bypass
+    args.expect_fallback = args.expect_fallback or args.expect_early_fallback
     if args.cpu is not None:
         os.sched_setaffinity(0, {args.cpu})
     directory = Path(__file__).resolve().parent
@@ -50,6 +56,21 @@ def main():
             '    bool experimental_binary_mode() const noexcept {\n'
             '        return binary_mode_;\n'
             '    }\n\nprivate:\n', 1)
+    if args.expect_early_fallback:
+        for field in ('narrow_extractions_', 'poor_rebases_', 'work_credit_'):
+            if field not in original:
+                raise ValueError(f'The selected header has no {field} state')
+        original = original.replace(
+            'private:\n',
+            '    std::size_t experimental_narrow_extractions() const noexcept {\n'
+            '        return narrow_extractions_;\n'
+            '    }\n'
+            '    unsigned int experimental_poor_rebases() const noexcept {\n'
+            '        return poor_rebases_;\n'
+            '    }\n'
+            '    std::size_t experimental_work_credit() const noexcept {\n'
+            '        return work_credit_;\n'
+            '    }\n\nprivate:\n', 1)
     selector = '#if defined(__GNUC__) || defined(__clang__)'
     if original.count(selector) != 1:
         raise ValueError('Header bucket selector changed; review fallback forcing')
@@ -66,6 +87,10 @@ def main():
                    '-I', str(work), str(source_path), '-o', str(binary)]
         if args.expect_fallback:
             command.append('-DSCIPY_EXPECT_ADAPTIVE_FALLBACK')
+        if args.expect_early_fallback:
+            command.append('-DSCIPY_EXPECT_EARLY_FALLBACK')
+        if args.expect_binary_row_bypass:
+            command.append('-DSCIPY_EXPECT_BINARY_ROW_BYPASS')
         compiled = subprocess.run(command, capture_output=True, text=True,
                                   check=True, timeout=180)
         environment = os.environ.copy()
@@ -95,6 +120,8 @@ def main():
         'tested_header_sha256': digest(header_path),
         'tested_header_path': str(header_path),
         'fallback_assertions': args.expect_fallback,
+        'early_fallback_assertions': args.expect_early_fallback,
+        'binary_row_bypass_assertions': args.expect_binary_row_bypass,
         'test_probe': ('Injected a const state accessor into isolated header copies'
                        if args.expect_fallback else None),
         'stress_source_sha256': digest(source_path),

@@ -96,6 +96,7 @@ int main() {
     std::mt19937_64 rng(718304);
     Heap heap;
     std::size_t total = 0;
+    std::size_t runs = 0;
     for (int round = 0; round < 40; ++round) {
         Oracle oracle(heap);
         // Every reused Dijkstra queue starts with a zero source.
@@ -126,6 +127,7 @@ int main() {
         }
         oracle.drain();
         total += oracle.extractions();
+        ++runs;
     }
     // Interleave insertion and extraction as Dijkstra does. Keys may remain
     // equal through zero edges or rounding, or jump across the exponent range.
@@ -148,6 +150,7 @@ int main() {
         }
         oracle.drain();
         total += oracle.extractions();
+        ++runs;
     }
     Heap adversarial;
     for (int round = 0; round < 2; ++round) {
@@ -177,7 +180,137 @@ int main() {
                 "adversary did not exercise adaptive fallback");
 #endif
         total += oracle.extractions();
+        ++runs;
     }
+#ifdef SCIPY_EXPECT_EARLY_FALLBACK
+    // Count actual pops, but defer allocating migration to the next top().
+    Heap narrow;
+    {
+        Oracle oracle(narrow);
+        oracle.push(0.0);
+        for (int i = 0; i < 256; ++i) {
+            const auto distance = oracle.pop();
+            oracle.push(distance + 0.5);
+            require(!narrow.experimental_binary_mode(),
+                    "narrow fallback happened before the next top");
+        }
+        oracle.pop();
+        require(narrow.experimental_binary_mode(), "narrow fallback not reached");
+        require(narrow.experimental_narrow_extractions() == 256,
+                "narrow counter did not count actual radix pops");
+        require(narrow.experimental_work_credit() > 0,
+                "narrow test accidentally exhausted the work budget");
+        oracle.drain();
+        total += oracle.extractions();
+        ++runs;
+    }
+#ifdef SCIPY_EXPECT_BINARY_ROW_BYPASS
+    {
+        auto& native = narrow.binary_heap();
+        require(narrow.binary_mode(), "public binary-mode accessor is false");
+        require(native.empty() && narrow.empty(), "direct row starts nonempty");
+        native.push({-2.0, 0});
+        require(narrow.size() == 1 && !narrow.empty(), "borrowed size is stale");
+        native.push({-1.0, 1});
+        require(narrow.size() == 2 && narrow.top().first == -1.0,
+                "borrowed minimum or size is stale");
+        native.pop();
+        require(narrow.size() == 1 && narrow.top().first == -2.0,
+                "borrowed pop is not visible");
+        narrow.pop();
+        require(native.empty() && narrow.empty(), "wrapper pop did not drain native heap");
+        native.push({0.0, 2});
+        require(narrow.size() == 1, "borrowed next source has stale size");
+        native.pop();
+        require(narrow.empty(), "borrowed next source did not drain");
+        total += 3;
+        ++runs;
+    }
+#endif
+    {
+        Oracle oracle(narrow);
+        oracle.push(0.0);
+        oracle.push(1.0);
+        require(narrow.experimental_binary_mode(), "narrow fallback did not persist");
+        oracle.drain();
+        total += oracle.extractions();
+        ++runs;
+    }
+    // The second nearly intact redistribution must switch before credit runs out.
+    Heap poor;
+    {
+        Oracle oracle(poor);
+        oracle.push(0.0);
+        for (unsigned int i = 0; i < 4096; ++i) {
+            oracle.push(std::numeric_limits<double>::max());
+        }
+        const std::uint64_t maximum = UINT64_C(0x7fefffffffffffff);
+        std::uint64_t previous = 0;
+        for (int bit = 62; bit > 0; --bit) {
+            const auto prefix = maximum & ~((UINT64_C(1) << bit) - 1);
+            if (prefix != previous) {
+                oracle.push(from_bits(prefix));
+                previous = prefix;
+            }
+        }
+        oracle.pop();
+        oracle.pop();
+        require(!poor.experimental_binary_mode(), "one poor split switched too soon");
+        require(poor.experimental_poor_rebases() == 1, "first poor split not counted");
+        oracle.pop();
+        require(poor.experimental_binary_mode(), "poor-split fallback not reached");
+        require(poor.experimental_poor_rebases() == 2, "second poor split not counted");
+        require(poor.experimental_work_credit() > 0,
+                "poor-split test accidentally exhausted the work budget");
+        oracle.drain();
+        total += oracle.extractions();
+        ++runs;
+    }
+    {
+        Oracle oracle(poor);
+        oracle.push(0.0);
+        require(poor.experimental_binary_mode(), "poor-split fallback did not persist");
+        oracle.drain();
+        total += oracle.extractions();
+        ++runs;
+    }
+    // Equal-key groups reach bucket zero and must not count as poor splits.
+    {
+        Heap equal;
+        Oracle oracle(equal);
+        oracle.push(0.0);
+        for (int i = 0; i < 4096; ++i) {
+            oracle.push(1.0);
+            oracle.push(2.0);
+        }
+        oracle.drain();
+        require(!equal.experimental_binary_mode(), "equal-key buckets triggered fallback");
+        require(equal.experimental_poor_rebases() == 0, "bucket zero counted as poor");
+        total += oracle.extractions();
+        ++runs;
+    }
+    // Remember an earlier wide frontier even if it becomes narrow again.
+    {
+        Heap growing;
+        Oracle oracle(growing);
+        oracle.push(0.0);
+        for (int i = 0; i < 128; ++i) {
+            oracle.push(oracle.pop() + 0.5);
+        }
+        for (int i = 0; i < 8; ++i) {
+            oracle.push(64.0 + (i+1)*0.25);
+        }
+        while (oracle.insertions() < 1024) {
+            oracle.push(oracle.pop() + 0.5);
+        }
+        oracle.drain();
+        require(!growing.experimental_binary_mode(), "earlier broad frontier was forgotten");
+        require(growing.experimental_narrow_extractions() == 128,
+                "narrow counter advanced after the frontier grew");
+        total += oracle.extractions();
+        ++runs;
+    }
+#endif
     std::cout << "{\"status\":\"passed\",\"extractions\":" << total
-              << ",\"reused_queue_runs\":46}" << std::endl;
+              << ",\"reused_queue_runs\":" << runs << "}" << std::endl;
 }
