@@ -53,9 +53,12 @@ bounded policy, supported by 54 paired controls, 1,618 passing csgraph tests
 with 58 optional skips, and 6,000 differential cases. Its complete matched
 88-case run is still pending, so the 8.731x primary aggregate above continues
 to describe the preceding robust checkpoint. The original 24-case primary
-contract is unchanged.
+contract is unchanged. A separately validated integer reduction for explicit
+source normalization is also integrated; the combined source passes 1,624
+csgraph tests, 58 optional skips, and 6,000 differential cases.
 ([Separate crossover](experiments/dense-crossover.md),
-[accepted component policy](experiments/component-policy.md))
+[accepted component policy](experiments/component-policy.md),
+[normalization evidence](experiments/index-normalization.md))
 
 ## Benchmark contract
 
@@ -718,6 +721,28 @@ gains of 1.090x and 1.208x accompanied cycle-control ratios of 0.769x and
 0.768x. That dispatch was rejected; the integrated version keeps `min_only`
 on its existing path. The rejected prototype and its raw measurements remain
 available in the experiment record.
+
+### 8. Normalize explicit sources with a full-loop integer reduction
+
+The existing C-order int32 source copy, coercion, shape handling, and source
+order are retained. For `0 <= N <= INT_MAX`, adding N to a negative int32
+value stays between `-2**31` and `N-1`, so it cannot overflow. The helper writes
+each normalized value into that owned copy and ORs together the lower/upper
+bounds checks. The flag is nonzero exactly when the previous NumPy reductions
+would reject the input. An invalid value cannot be hidden by a later valid
+one, and no write reaches the user's array.
+
+The full-loop reduction permits compiler vectorization while avoiding temporary
+Boolean masks. It uses O(S) work and constant additional scratch beyond the
+unchanged source copy, for S sources. The loop releases the GIL. Dimensions
+above INT_MAX retain the original NumPy normalization and error behavior.
+The first early-exit scalar prototype was rejected after its million-positive-
+source control regressed; the accepted reduction passes that control and the
+mixed-sign control. Focused validation covers 384 public calls and 161
+normalization boundary cases, with six new public strided/read-only error
+regressions in the integrated suite.
+([Proof, rejected variant, and all timings](experiments/index-normalization.md),
+[integrated validation](results/active-index-validation.json))
 
 ## Correctness and validation evidence
 

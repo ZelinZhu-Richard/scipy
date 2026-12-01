@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-01T02:44:02.420964+00:00",
+  "scope": "All main csgraph modules compiled; installed SciPy provides sparse containers and other dependencies. Differential fuzz uses isolated baseline/candidate extensions with installed SciPy 1.17.0 support modules.",
+  "support_contexts": {
+    "pytest": "Unmodified csgraph extensions and pure modules from pinned official main commit, loaded before candidate; installed SciPy supplies sparse containers and other dependencies.",
+    "differential_fuzz": "Isolated baseline and candidate shortest-path extensions; installed SciPy 1.17.0 supplies csgraph support modules, sparse containers, and other dependencies."
+  },
+  "validation_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "pytest": "9.2.0",
+    "executable": "/workspace/scratch/0c12673a9383/venv/bin/python"
+  },
+  "cpu_affinity": [
+    6
+  ],
+  "tests_passed": 1624,
+  "tests_skipped": 58,
+  "test_seconds": 2.5,
+  "skip_reason": "Optional pydata/sparse dependency is not installed",
+  "commands": {
+    "tests": [
+      "/workspace/scratch/0c12673a9383/venv/bin/python",
+      "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/check.py",
+      "--build-dir",
+      "/workspace/scratch/0c12673a9383/builds-active-index",
+      "--support-dir",
+      "/workspace/scratch/0c12673a9383/builds-support",
+      "--all-csgraph"
+    ],
+    "fuzz": [
+      "/workspace/scratch/0c12673a9383/venv/bin/python",
+      "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/fuzz.py",
+      "--build-dir",
+      "/workspace/scratch/0c12673a9383/builds-active-index",
+      "--output",
+      "/workspace/scratch/0c12673a9383/scipy/benchmarks/dijkstra_optimization/results/active-index-fuzz.json",
+      "--seed",
+      "20261130",
+      "--iterations",
+      "500",
+      "--zero-iterations",
+      "300",
+      "--forest-iterations",
+      "200"
+    ]
+  },
+  "build_metadata": {
+    "format_version": 2,
+    "scope": "isolated Cython extension with installed SciPy support modules",
+    "baseline": {
+      "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+      "input_sha256": {
+        "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+      },
+      "binary_sha256": "b43e941fccc70d64cfa80cbe380f98a9acfdca6f108cca43a02c8697ea3b3a80",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "3d3cd815c7b70430dd0552960e3f0e3db62f500a",
+      "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+    },
+    "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "candidate": {
+      "source_sha256": "29199dd7937b096dbe68da7abbc2782434d464a152e83c69ee73aeee64c4b5f1",
+      "input_sha256": {
+        "_shortest_path.pyx": "29199dd7937b096dbe68da7abbc2782434d464a152e83c69ee73aeee64c4b5f1",
+        "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+        "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+      },
+      "binary_sha256": "4df34be167266174d9bacb1c67c787e6cd400e59078081e322946a7ee91138a6",
+      "configuration": {
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "numpy": "2.3.5",
+        "support_scipy": "1.17.0",
+        "cython": "3.3.2",
+        "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+        "extra_compile_args": [
+          "-O3",
+          "-DNDEBUG",
+          "-std=c++17"
+        ],
+        "compiler_directives": {
+          "language_level": 3,
+          "freethreading_compatible": true
+        },
+        "environment": {
+          "CC": "gcc",
+          "CXX": "g++",
+          "CFLAGS": null,
+          "CPPFLAGS": null,
+          "CXXFLAGS": null,
+          "LDFLAGS": null,
+          "LDSHARED": null
+        },
+        "python_build_flags": {
+          "CC": "clang -pthread",
+          "CXX": "clang++ -pthread",
+          "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+          "CCSHARED": "-fPIC",
+          "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+        }
+      },
+      "git_head": "3d3cd815c7b70430dd0552960e3f0e3db62f500a"
+    }
+  },
+  "support_metadata": {
+    "format_version": 1,
+    "scope": "pinned csgraph modules with installed SciPy sparse containers",
+    "source_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "support_scipy": "1.17.0",
+    "cython": "3.3.2",
+    "compilers": {
+      "CC": "gcc (Debian 14.2.0-19) 14.2.0",
+      "CXX": "g++ (Debian 14.2.0-19) 14.2.0"
+    },
+    "extra_compile_args": {
+      "c": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17"
+      ],
+      "c++": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++17"
+      ]
+    },
+    "compiler_directives": {
+      "language_level": 3,
+      "freethreading_compatible": true
+    },
+    "environment": {
+      "CC": "gcc",
+      "CXX": "g++",
+      "CFLAGS": null,
+      "CPPFLAGS": null,
+      "CXXFLAGS": null,
+      "LDFLAGS": null,
+      "LDSHARED": null
+    },
+    "python_build_flags": {
+      "CC": "clang -pthread",
+      "CXX": "clang++ -pthread",
+      "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+      "CCSHARED": "-fPIC",
+      "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+    },
+    "input_sha256": {
+      "scipy/sparse/csgraph/parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+      "scipy/sparse/csgraph/_tools.pyx": "85bbd14b65a95dfde8f9b2dbe4e227752a5cedae01e4d856ad8f01678b4516cf",
+      "scipy/sparse/csgraph/_traversal.pyx": "e32d5d6a59fbe4705a10e1c95526a3896be485db3dacc9f0ce67f7e83224117c",
+      "scipy/sparse/csgraph/_matching.pyx": "baed8917b378dccac79e46bee835bac7e2c7a4ebd238c6841d5509cae850601c",
+      "scipy/sparse/csgraph/_flow.pyx": "18a11115525a9bf9a2a092a24a24d0eb191340faaf652d33a84831064401212a",
+      "scipy/sparse/csgraph/_min_spanning_tree.pyx": "fe41bba45221010e8c45253ac6eace2a837e215d24e34385f98437e10aedd39c",
+      "scipy/sparse/csgraph/_reordering.pyx": "70b98b693ecb7b5100c6fe14a44bc7b0ce749c22453c639c95db92edc9579154",
+      "scipy/sparse/csgraph/_validation.py": "a254e1ae292f41366559f3a11f52a8706179621975c405263b32c9911ddf692f",
+      "scipy/sparse/csgraph/_laplacian.py": "d542baff9575532b96c1ea02f3142c15ae56a108ec8aba3faf636e4f4ad3f655",
+      "scipy/_external/packaging_version/src/version.py": "a257f2ba4fc33db7e5364278c0159eb57435edcef8c770c1e74d5d7a052fec36",
+      "scipy/_external/packaging_version/src/_structures.py": "ab77953666d62461bf4b40e2b7f4b7028f2a42acffe4f6135c500a0597b9cabe",
+      "scipy/_external/packaging_version/src/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "output_sha256": {
+      "scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so": "d146693cbb02b718434f9a09ba49359ef671665f041b7a8c488ccb617564b654",
+      "scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so": "6ad9af7237338a1e9f1d2464698928926d47cdf261cfd73798201f065f3a5009",
+      "scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so": "a09d708768aafef4610cf92493cce33ed3e91349073f884a13956b7692e31485",
+      "scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so": "55f941c09946285e6fa4556cd9af1b05ee37f1cddaba7e4f3e9d107288c95101",
+      "scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so": "3e834bd6e02ea8a6afaabb3e15184e191f6030f1615165e9d155da6ce5e62704",
+      "scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so": "109a516feae405e7f475fd5ab217242fb07dbcfe077ad3a41fcb318807aba07d",
+      "scipy/sparse/csgraph/_validation.py": "a254e1ae292f41366559f3a11f52a8706179621975c405263b32c9911ddf692f",
+      "scipy/sparse/csgraph/_laplacian.py": "d542baff9575532b96c1ea02f3142c15ae56a108ec8aba3faf636e4f4ad3f655",
+      "scipy/_external/packaging_version/version.py": "a257f2ba4fc33db7e5364278c0159eb57435edcef8c770c1e74d5d7a052fec36",
+      "scipy/_external/packaging_version/_structures.py": "ab77953666d62461bf4b40e2b7f4b7028f2a42acffe4f6135c500a0597b9cabe",
+      "scipy/_external/packaging_version/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    }
+  },
+  "evidence_sha256": {
+    "benchmarks/dijkstra_optimization/results/active-index-csgraph-tests.txt": "29282c3d3d8ab253fac4f5fee8df8300a125dccfcf14f5c7c2772feab893ea4f",
+    "benchmarks/dijkstra_optimization/results/active-index-fuzz.json": "7a01d6f67642bf468694e8f545f78703ef1c34db9363a3811b4148a11557e44d",
+    "benchmarks/dijkstra_optimization/check.py": "7c31799ccbd247972df2fc02cd38dd428a301ffdcf918a0054f2887b95cf928c",
+    "benchmarks/dijkstra_optimization/fuzz.py": "6a51c544290c1683a9b3740d3bcd43775fde368676f8ab5d0abaad102ac42838",
+    "benchmarks/dijkstra_optimization/build_support.py": "461696410e5e482b7e7f26b101a28d8b7050e53b1bc7987f17d1691f98645e5b",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "461469092137220157c8ba840fa56cab7404540d33d90268d58a7b2e6f33dd62"
+  }
+}

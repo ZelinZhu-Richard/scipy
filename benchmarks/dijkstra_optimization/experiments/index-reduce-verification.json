@@ -1,0 +1,5498 @@
+{
+  "status": "passed",
+  "driver_sha256": "c4adcc5e8f63755369cf3a5f7c1be1288ec3c1906465a23e2191b270a4ec5fa4",
+  "build_metadata": {
+    "module": "dijkstra_index_reduce",
+    "configuration": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "numpy": "2.3.5",
+      "support_scipy": "1.17.0",
+      "cython": "3.3.2",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "extra_compile_args": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++17"
+      ],
+      "compiler_directives": {
+        "language_level": 3,
+        "freethreading_compatible": true
+      },
+      "environment": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CFLAGS": null,
+        "CPPFLAGS": null,
+        "CXXFLAGS": null,
+        "LDFLAGS": null,
+        "LDSHARED": null
+      },
+      "python_build_flags": {
+        "CC": "clang -pthread",
+        "CXX": "clang++ -pthread",
+        "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+        "CCSHARED": "-fPIC",
+        "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+      }
+    },
+    "reference_build_metadata": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "092917a9b54dae22efdef9b0a751337871751aefd04c5b2ff39448e4ed1c2923",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+        "input_sha256": {
+          "_shortest_path.pyx": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+        },
+        "binary_sha256": "703ef445c7b36f691ba228593fa8475f3c54c656bc1241a1060801fed4f7acf1",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "source_sha256": "26488a36def9c7702a34debe5af7534b88f048a3d68840ded18db702fac663b7",
+    "production_source_sha256": "0a27fd894458648a877fd44fdd7db4945d7ae626387151b003ed279b88d73273",
+    "header_sha256": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "binary_sha256": "c8281f3cfba2486d57565e34372ccf79f91a0e34d8c34646f9145b3ab4caee3e",
+    "driver_sha256": "4c9bdd427856dc2d64c31435b6c6058b1b3fd15f23eb9e048f0a71958639d834",
+    "reduction": true,
+    "test_only_probe": "_experimental_normalize is excluded from production_source.pyx and patch"
+  },
+  "public_calls": [
+    {
+      "n": 0,
+      "case": "none",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "none",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "none",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "none",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "none",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "none",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "none",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "none",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "none",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "none",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "none",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "none",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "none",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "none",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "none",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "none",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "zero",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "zero",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "negative_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "negative_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "duplicates",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "duplicates",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_matrix",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_matrix",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_tensor",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "empty_tensor",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "numpy_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "numpy_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "readonly_strided",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "readonly_strided",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "signed",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "signed",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "int32_extremes",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "int32_extremes",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "unsigned_wrap",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "unsigned_wrap",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "floating",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "floating",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "booleans",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "booleans",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "objects",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "objects",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "nan_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "nan_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "infinite_array",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "infinite_array",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nan_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nan_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "infinite_scalar",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "infinite_scalar",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "complex",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "complex",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nonnative",
+      "min_only": false,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": false,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "nonnative",
+      "min_only": true,
+      "predecessors": true,
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "too_large_python",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "too_large_python",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "ragged",
+      "min_only": false,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": false,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 12,
+      "case": "ragged",
+      "min_only": true,
+      "predecessors": true,
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    }
+  ],
+  "normalization_cases": [
+    {
+      "n": 0,
+      "case": "zero",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "negative_scalar",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "duplicates",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "matrix",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "empty_tensor",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "numpy_scalar",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "readonly_strided",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "signed",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "int32_extremes",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "unsigned_wrap",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "floating",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "booleans",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "objects",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "nan_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "infinite_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "complex",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 0,
+      "case": "nonnative",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 0,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "zero",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "negative_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "duplicates",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "matrix",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "empty_tensor",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "numpy_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "readonly_strided",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "signed",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "int32_extremes",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "unsigned_wrap",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "floating",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "booleans",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "objects",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "nan_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "infinite_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "complex",
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 1,
+      "case": "nonnative",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 1,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "zero",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "negative_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "duplicates",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "empty_tensor",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "numpy_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "readonly_strided",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "signed",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "int32_extremes",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "unsigned_wrap",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "floating",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "booleans",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "objects",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "nan_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "infinite_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "complex",
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "case": "nonnative",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "zero",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "negative_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "duplicates",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "empty",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "empty_matrix",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "empty_tensor",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "numpy_scalar",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "readonly_strided",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "signed",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "int32_extremes",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "unsigned_wrap",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "floating",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "booleans",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "objects",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "nan_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 2147483647,
+      "case": "infinite_array",
+      "error": [
+        "ValueError",
+        "indices out of range 0...N"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 2147483647,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "complex",
+      "error": null,
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 2147483647,
+      "case": "nonnative",
+      "error": null,
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483647,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "zero",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "negative_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "duplicates",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "empty",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "empty_matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "empty_tensor",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "numpy_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "readonly_strided",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "signed",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "int32_extremes",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "unsigned_wrap",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "floating",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "booleans",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "objects",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "nan_array",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 2147483648,
+      "case": "infinite_array",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 2147483648,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "complex",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 2147483648,
+      "case": "nonnative",
+      "error": [
+        "OverflowError",
+        "Python integer 2147483648 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 2147483648,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "zero",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "negative_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "duplicates",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "empty",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "empty_matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "empty_tensor",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "numpy_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "readonly_strided",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "signed",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "int32_extremes",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "unsigned_wrap",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "floating",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "booleans",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "objects",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "nan_array",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4294967296,
+      "case": "infinite_array",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 4294967296,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "complex",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 4294967296,
+      "case": "nonnative",
+      "error": [
+        "OverflowError",
+        "Python integer 4294967296 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 4294967296,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "zero",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "negative_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "duplicates",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "empty",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "empty_matrix",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "empty_tensor",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "numpy_scalar",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "readonly_strided",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "signed",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "int32_extremes",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "unsigned_wrap",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "floating",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "booleans",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "objects",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "nan_array",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "infinite_array",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in cast"
+        ]
+      ]
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "nan_scalar",
+      "error": [
+        "ValueError",
+        "cannot convert float NaN to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "infinite_scalar",
+      "error": [
+        "OverflowError",
+        "cannot convert float infinity to integer"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "complex",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": [
+        [
+          "ComplexWarning",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      ]
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "nonnative",
+      "error": [
+        "OverflowError",
+        "Python integer 9223372036854775807 out of bounds for int32"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "too_large_python",
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    },
+    {
+      "n": 9223372036854775807,
+      "case": "ragged",
+      "error": [
+        "ValueError",
+        "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part."
+      ],
+      "warnings": []
+    }
+  ],
+  "scope": "Exact outputs, shapes, warnings, error types/messages, and input immutability",
+  "limitations": [
+    "Huge dimensions are checked through the isolated normalization probe, without allocating huge graph/output buffers."
+  ]
+}

@@ -1314,3 +1314,24 @@ def test_dijkstra_dense_component_boundary(limit):
         # In particular, reversing the 1e16 + 1 + 1 path changes its rounded
         # sum. At limit=1e16, only the reverse direction is beyond the cutoff.
         assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize('position', [0, 32, 64])
+@pytest.mark.parametrize('invalid_index', [7, -8])
+def test_dijkstra_invalid_readonly_strided_sources(position, invalid_index):
+    graph = scipy.sparse.csr_array((7, 7))
+    backing = np.arange(130, dtype=np.int32) % 7
+    indices = backing[::2]
+    indices[1::2] -= 7
+    indices[position] = invalid_index
+    before = backing.copy()
+    indices.flags.writeable = False
+
+    with pytest.raises(ValueError, match=r'^indices out of range 0\.\.\.N$'):
+        dijkstra(graph, indices=indices)
+
+    # Valid entries after an invalid one must not hide the error. Neither
+    # normalization nor rejection may modify the caller's source array.
+    assert_array_equal(backing, before)
+    assert not indices.flags.writeable
+    assert indices.strides == (2 * indices.itemsize,)

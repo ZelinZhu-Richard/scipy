@@ -1,0 +1,700 @@
+{
+  "timestamp_utc": "2026-12-01T02:24:40.493875+00:00",
+  "driver_sha256": "c0d4935005cdf0d730a9a1b56d5c747742e9279b8a751618a79203086f0c8782",
+  "build_metadata": {
+    "module": "dijkstra_index_loop",
+    "configuration": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "numpy": "2.3.5",
+      "support_scipy": "1.17.0",
+      "cython": "3.3.2",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "extra_compile_args": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++17"
+      ],
+      "compiler_directives": {
+        "language_level": 3,
+        "freethreading_compatible": true
+      },
+      "environment": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CFLAGS": null,
+        "CPPFLAGS": null,
+        "CXXFLAGS": null,
+        "LDFLAGS": null,
+        "LDSHARED": null
+      },
+      "python_build_flags": {
+        "CC": "clang -pthread",
+        "CXX": "clang++ -pthread",
+        "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+        "CCSHARED": "-fPIC",
+        "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+      }
+    },
+    "reference_build_metadata": {
+      "format_version": 2,
+      "scope": "isolated Cython extension with installed SciPy support modules",
+      "baseline": {
+        "source_sha256": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+        "input_sha256": {
+          "_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9"
+        },
+        "binary_sha256": "092917a9b54dae22efdef9b0a751337871751aefd04c5b2ff39448e4ed1c2923",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5",
+        "baseline_commit": "9b093b82af8ffbc0ef8256af5ef57482c46e8926"
+      },
+      "baseline_ref": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "candidate": {
+        "source_sha256": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+        "input_sha256": {
+          "_shortest_path.pyx": "c488b21c6be090e6ffa2d61d7e0ca8fa3df595f079cd65d19ffdd768d527c5cd",
+          "parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+          "dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede"
+        },
+        "binary_sha256": "703ef445c7b36f691ba228593fa8475f3c54c656bc1241a1060801fed4f7acf1",
+        "configuration": {
+          "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+          "numpy": "2.3.5",
+          "support_scipy": "1.17.0",
+          "cython": "3.3.2",
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "extra_compile_args": [
+            "-O3",
+            "-DNDEBUG",
+            "-std=c++17"
+          ],
+          "compiler_directives": {
+            "language_level": 3,
+            "freethreading_compatible": true
+          },
+          "environment": {
+            "CC": "gcc",
+            "CXX": "g++",
+            "CFLAGS": null,
+            "CPPFLAGS": null,
+            "CXXFLAGS": null,
+            "LDFLAGS": null,
+            "LDSHARED": null
+          },
+          "python_build_flags": {
+            "CC": "clang -pthread",
+            "CXX": "clang++ -pthread",
+            "CFLAGS": "-fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall   -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -fPIC  ",
+            "CCSHARED": "-fPIC",
+            "LDSHARED": "clang -pthread -shared -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--build-id=sha1  -Wl,--exclude-libs,ALL"
+          }
+        },
+        "git_head": "5e62c063689f1cfdd07268d6721a0c591d4391c5"
+      }
+    },
+    "source_sha256": "ca2f419747a7750ce28329a24358366e5a97b2b860633cdcdde1e440aa2f72a1",
+    "production_source_sha256": "611655a0bf3d0818dbfd4811ba7dbffcd10e6d3c5d3f2f9e9ce719def81544d1",
+    "header_sha256": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "binary_sha256": "e185d32e7729e213d661a869870b5ac5d958ae2ff855e3b99766eca53173a834",
+    "driver_sha256": "9e3088e9b0a6d5989b6fc7be11ed3ebda76e67a2bb8d766eba7aeb2cc748d13f",
+    "test_only_probe": "_experimental_normalize is excluded from production_source.pyx and patch"
+  },
+  "settings": {
+    "cpu": 2,
+    "repeats": 8,
+    "sample_seconds": 0.05,
+    "alternating_order": true
+  },
+  "measurements": [
+    {
+      "case": "primary_30_True_random",
+      "vertices": 30,
+      "stored_edges": 175,
+      "graph_sha256": "efdd77685f2636bec58e0a9d868fe292520a015c510e2e11e3668b5837c9b517",
+      "counts": {
+        "robust": 900,
+        "index_loop": 1000
+      },
+      "samples": {
+        "robust": [
+          5.956559222222222e-05,
+          5.862888111111112e-05,
+          5.997524222222222e-05,
+          5.9735314444444444e-05,
+          6.473893e-05,
+          5.858107666666667e-05,
+          6.172914e-05,
+          6.618171333333334e-05
+        ],
+        "index_loop": [
+          5.3653159000000004e-05,
+          5.1020504e-05,
+          5.2652872e-05,
+          5.2215333000000005e-05,
+          5.2002884000000006e-05,
+          6.345829900000001e-05,
+          5.5256094000000005e-05,
+          5.384545e-05
+        ]
+      },
+      "seconds": {
+        "robust": 5.985527833333333e-05,
+        "index_loop": 5.31530155e-05
+      },
+      "speedup": 1.1260937459575238
+    },
+    {
+      "case": "primary_30_True_star",
+      "vertices": 30,
+      "stored_edges": 58,
+      "graph_sha256": "128ca5cb5fa0de52b9e4242b52a8ba602661140ae1bfb50fbaa3e89ceddc97fa",
+      "counts": {
+        "robust": 2000,
+        "index_loop": 2000
+      },
+      "samples": {
+        "robust": [
+          4.1178799000000004e-05,
+          4.0448699e-05,
+          4.0750624e-05,
+          4.7113108e-05,
+          4.0120094500000004e-05,
+          4.0868827000000005e-05,
+          4.2177258500000003e-05,
+          4.08362425e-05
+        ],
+        "index_loop": [
+          3.45777805e-05,
+          3.42635625e-05,
+          3.4621171e-05,
+          3.43038235e-05,
+          3.489515350000001e-05,
+          3.46411165e-05,
+          3.44468035e-05,
+          3.39069605e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.085253475e-05,
+        "index_loop": 3.4512292e-05
+      },
+      "speedup": 1.1837096982721402
+    },
+    {
+      "case": "primary_30_False_random",
+      "vertices": 30,
+      "stored_edges": 175,
+      "graph_sha256": "efdd77685f2636bec58e0a9d868fe292520a015c510e2e11e3668b5837c9b517",
+      "counts": {
+        "robust": 800,
+        "index_loop": 1000
+      },
+      "samples": {
+        "robust": [
+          6.550865375e-05,
+          6.304999875e-05,
+          6.1304545e-05,
+          6.378361625e-05,
+          6.174952875000001e-05,
+          6.485537e-05,
+          6.134105000000001e-05,
+          6.251351625e-05
+        ],
+        "index_loop": [
+          5.4941e-05,
+          6.4413157e-05,
+          5.4601078e-05,
+          5.3828734e-05,
+          5.4834889e-05,
+          5.4967109e-05,
+          5.6378806000000006e-05,
+          5.3444806000000003e-05
+        ]
+      },
+      "seconds": {
+        "robust": 6.27817575e-05,
+        "index_loop": 5.48879445e-05
+      },
+      "speedup": 1.1438168813189935
+    },
+    {
+      "case": "primary_30_False_star",
+      "vertices": 30,
+      "stored_edges": 58,
+      "graph_sha256": "128ca5cb5fa0de52b9e4242b52a8ba602661140ae1bfb50fbaa3e89ceddc97fa",
+      "counts": {
+        "robust": 2000,
+        "index_loop": 2000
+      },
+      "samples": {
+        "robust": [
+          4.6137413500000003e-05,
+          4.5926981000000004e-05,
+          4.4204712e-05,
+          4.407374e-05,
+          4.41189025e-05,
+          4.51045725e-05,
+          4.5228895e-05,
+          4.467472e-05
+        ],
+        "index_loop": [
+          3.7428820000000005e-05,
+          3.7268218500000004e-05,
+          3.7573343e-05,
+          3.79307265e-05,
+          3.7925999e-05,
+          3.8274709500000004e-05,
+          3.792902400000001e-05,
+          3.7281543e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.488964625e-05,
+        "index_loop": 3.7749670999999996e-05
+      },
+      "speedup": 1.1891400656180555
+    },
+    {
+      "case": "primary_300_True_random",
+      "vertices": 300,
+      "stored_edges": 17936,
+      "graph_sha256": "9ba944c83dc0a482c995428d87532304d3098b3199e6f3804949dc3ae4b5ac34",
+      "counts": {
+        "robust": 300,
+        "index_loop": 300
+      },
+      "samples": {
+        "robust": [
+          0.00018763240333333333,
+          0.00018265243333333333,
+          0.00018199020333333334,
+          0.00018752935,
+          0.0001884830166666667,
+          0.00018337445666666668,
+          0.00018183103333333335,
+          0.00018200809666666667
+        ],
+        "index_loop": [
+          0.00017810588666666667,
+          0.00017864853666666667,
+          0.00018479433000000002,
+          0.00018625362666666669,
+          0.00018248855666666667,
+          0.00017755205,
+          0.00017848125333333334,
+          0.00017839799333333335
+        ]
+      },
+      "seconds": {
+        "robust": 0.000183013445,
+        "index_loop": 0.000178564895
+      },
+      "speedup": 1.0249127915092158
+    },
+    {
+      "case": "primary_300_True_star",
+      "vertices": 300,
+      "stored_edges": 598,
+      "graph_sha256": "41a340bf34f4f2d00abf5ad1ca430f26ab0ca7caa525ee4a5f420f49ef84803e",
+      "counts": {
+        "robust": 900,
+        "index_loop": 1000
+      },
+      "samples": {
+        "robust": [
+          5.837679111111112e-05,
+          5.687199111111111e-05,
+          5.6532834444444444e-05,
+          5.8817064444444447e-05,
+          5.7714115555555566e-05,
+          5.6300608888888894e-05,
+          5.634138000000001e-05,
+          5.565531333333334e-05
+        ],
+        "index_loop": [
+          5.239208e-05,
+          4.9916862000000006e-05,
+          5.0157554e-05,
+          5.1131031e-05,
+          5.0694432e-05,
+          5.044729000000001e-05,
+          4.9739914000000006e-05,
+          4.8201508000000005e-05
+        ]
+      },
+      "seconds": {
+        "robust": 5.670241277777778e-05,
+        "index_loop": 5.0302422e-05
+      },
+      "speedup": 1.1272302708958581
+    },
+    {
+      "case": "primary_300_False_random",
+      "vertices": 300,
+      "stored_edges": 17936,
+      "graph_sha256": "9ba944c83dc0a482c995428d87532304d3098b3199e6f3804949dc3ae4b5ac34",
+      "counts": {
+        "robust": 200,
+        "index_loop": 200
+      },
+      "samples": {
+        "robust": [
+          0.00029138207,
+          0.00029105257000000003,
+          0.00029458669500000004,
+          0.00030302626,
+          0.00028347285500000005,
+          0.000280700175,
+          0.00027711538000000003,
+          0.000278211025
+        ],
+        "index_loop": [
+          0.000291147265,
+          0.00028853248,
+          0.00028142807500000004,
+          0.00030029865,
+          0.00027387535,
+          0.00027577100500000005,
+          0.000276841515,
+          0.00027419627500000003
+        ]
+      },
+      "seconds": {
+        "robust": 0.0002872627125,
+        "index_loop": 0.000279134795
+      },
+      "speedup": 1.0291182527065463
+    },
+    {
+      "case": "primary_300_False_star",
+      "vertices": 300,
+      "stored_edges": 598,
+      "graph_sha256": "41a340bf34f4f2d00abf5ad1ca430f26ab0ca7caa525ee4a5f420f49ef84803e",
+      "counts": {
+        "robust": 500,
+        "index_loop": 600
+      },
+      "samples": {
+        "robust": [
+          9.991103800000001e-05,
+          9.992091200000001e-05,
+          9.997970000000001e-05,
+          0.00010242182,
+          0.00010125025600000002,
+          9.989327e-05,
+          0.000100220424,
+          0.00010000479800000001
+        ],
+        "index_loop": [
+          9.357815833333333e-05,
+          9.3542855e-05,
+          0.00010066207833333333,
+          9.313500666666667e-05,
+          9.258057166666667e-05,
+          9.274794166666667e-05,
+          9.271454e-05,
+          9.266600166666668e-05
+        ]
+      },
+      "seconds": {
+        "robust": 9.999224900000001e-05,
+        "index_loop": 9.294147416666667e-05
+      },
+      "speedup": 1.0758625242019466
+    },
+    {
+      "case": "primary_900_True_random",
+      "vertices": 900,
+      "stored_edges": 161829,
+      "graph_sha256": "af11a64dd49813fc14d8a13e0647bfb541d975b245a7543651bb5139a0385024",
+      "counts": {
+        "robust": 50,
+        "index_loop": 50
+      },
+      "samples": {
+        "robust": [
+          0.00113271002,
+          0.00111666344,
+          0.0011287753,
+          0.00113334056,
+          0.00111745164,
+          0.0011170925,
+          0.0011153430600000002,
+          0.0011147796200000001
+        ],
+        "index_loop": [
+          0.0011251528200000001,
+          0.0011243079800000002,
+          0.00113191402,
+          0.00114854308,
+          0.0011461963200000002,
+          0.0011419585600000001,
+          0.00113011432,
+          0.00113122658
+        ]
+      },
+      "seconds": {
+        "robust": 0.00111727207,
+        "index_loop": 0.0011315703
+      },
+      "speedup": 0.9873642583231461
+    },
+    {
+      "case": "primary_900_True_star",
+      "vertices": 900,
+      "stored_edges": 1798,
+      "graph_sha256": "a25e5afc596f2b08bdb9385a1a3e5a91ad1457836fe927a06a146c456eda3d82",
+      "counts": {
+        "robust": 700,
+        "index_loop": 700
+      },
+      "samples": {
+        "robust": [
+          8.208360142857143e-05,
+          8.163278000000001e-05,
+          8.188887857142858e-05,
+          8.085091571428572e-05,
+          8.088486714285715e-05,
+          8.144292000000001e-05,
+          8.133212714285714e-05,
+          8.165775857142858e-05
+        ],
+        "index_loop": [
+          7.589613857142858e-05,
+          7.560168e-05,
+          7.826198857142858e-05,
+          7.664400714285714e-05,
+          7.525391285714286e-05,
+          7.566051285714285e-05,
+          8.272080285714286e-05,
+          7.554931571428572e-05
+        ]
+      },
+      "seconds": {
+        "robust": 8.153785000000001e-05,
+        "index_loop": 7.577832571428571e-05
+      },
+      "speedup": 1.0760049028719636
+    },
+    {
+      "case": "primary_900_False_random",
+      "vertices": 900,
+      "stored_edges": 161829,
+      "graph_sha256": "af11a64dd49813fc14d8a13e0647bfb541d975b245a7543651bb5139a0385024",
+      "counts": {
+        "robust": 20,
+        "index_loop": 20
+      },
+      "samples": {
+        "robust": [
+          0.0028618664000000004,
+          0.00299018265,
+          0.0028549274000000003,
+          0.00292325535,
+          0.0028956838000000003,
+          0.0028699766,
+          0.0028404411,
+          0.0028848024000000002
+        ],
+        "index_loop": [
+          0.0028561458000000003,
+          0.00287059705,
+          0.0028484602,
+          0.0028639475,
+          0.0028947755,
+          0.00287721495,
+          0.0028467876500000004,
+          0.0028552349
+        ]
+      },
+      "seconds": {
+        "robust": 0.0028773895,
+        "index_loop": 0.00286004665
+      },
+      "speedup": 1.0060638346580815
+    },
+    {
+      "case": "primary_900_False_star",
+      "vertices": 900,
+      "stored_edges": 1798,
+      "graph_sha256": "a25e5afc596f2b08bdb9385a1a3e5a91ad1457836fe927a06a146c456eda3d82",
+      "counts": {
+        "robust": 200,
+        "index_loop": 200
+      },
+      "samples": {
+        "robust": [
+          0.00048584794,
+          0.000478316245,
+          0.000480055715,
+          0.00047686410500000003,
+          0.00048062328000000003,
+          0.00047396585000000004,
+          0.000492706235,
+          0.0004866816550000001
+        ],
+        "index_loop": [
+          0.000477127005,
+          0.00047051054,
+          0.000468678375,
+          0.00047571728000000003,
+          0.00046983948500000007,
+          0.000489232545,
+          0.000484606635,
+          0.00048410292
+        ]
+      },
+      "seconds": {
+        "robust": 0.00048033949750000006,
+        "index_loop": 0.0004764221425
+      },
+      "speedup": 1.008222445286535
+    },
+    {
+      "case": "all_pairs_control",
+      "vertices": 30,
+      "stored_edges": 58,
+      "graph_sha256": "d8a0c7c40950713c42f2c41058e9fdb36ffed1d40846b16c210166184eed4a14",
+      "counts": {
+        "robust": 2000,
+        "index_loop": 2000
+      },
+      "samples": {
+        "robust": [
+          4.5681076e-05,
+          4.7037319e-05,
+          4.7356850000000004e-05,
+          4.55214555e-05,
+          4.7746382000000005e-05,
+          4.5345250000000004e-05,
+          4.71241245e-05,
+          4.66194645e-05
+        ],
+        "index_loop": [
+          4.54617855e-05,
+          4.652943900000001e-05,
+          4.6323188000000005e-05,
+          4.53833325e-05,
+          4.607281100000001e-05,
+          4.6156642000000006e-05,
+          4.6119406e-05,
+          4.7228552e-05
+        ]
+      },
+      "seconds": {
+        "robust": 4.682839175e-05,
+        "index_loop": 4.6138024000000003e-05
+      },
+      "speedup": 1.0149630974659858
+    },
+    {
+      "case": "million_positive_indices",
+      "vertices": 10,
+      "stored_edges": 10,
+      "graph_sha256": "032788f150bd7c52cd20b26d1870c9d9d68a2fb68519ad47662b9902ee4c3ad9",
+      "counts": {
+        "robust": 40,
+        "index_loop": 30
+      },
+      "samples": {
+        "robust": [
+          0.001503310175,
+          0.0015459857,
+          0.00153584845,
+          0.0015466529750000001,
+          0.0015203518500000002,
+          0.0015235426500000001,
+          0.0015392020000000001,
+          0.001525409475
+        ],
+        "index_loop": [
+          0.0017905267333333333,
+          0.00179227,
+          0.0018067234666666668,
+          0.0017931046000000002,
+          0.0017864799666666667,
+          0.0017692176333333335,
+          0.0018515426,
+          0.0021835441
+        ]
+      },
+      "seconds": {
+        "robust": 0.0015306289624999999,
+        "index_loop": 0.0017926873000000002
+      },
+      "speedup": 0.8538181547333993
+    },
+    {
+      "case": "million_mixed_indices",
+      "vertices": 10,
+      "stored_edges": 10,
+      "graph_sha256": "e082a1774d1f35075c02be3516f74a508761d253591c522acf8099472620ed33",
+      "counts": {
+        "robust": 7,
+        "index_loop": 30
+      },
+      "samples": {
+        "robust": [
+          0.0076407464285714296,
+          0.0071551034285714295,
+          0.0071894552857142855,
+          0.0067416048571428576,
+          0.006737844857142857,
+          0.006795023857142858,
+          0.006757926571428571,
+          0.006776463142857144
+        ],
+        "index_loop": [
+          0.0019809271666666665,
+          0.0019129264666666668,
+          0.001860120566666667,
+          0.0018197744666666668,
+          0.0018406222000000002,
+          0.001830866466666667,
+          0.0018921124333333335,
+          0.0018324432
+        ]
+      },
+      "seconds": {
+        "robust": 0.006785743500000001,
+        "index_loop": 0.0018503713833333336
+      },
+      "speedup": 3.667233270639913
+    }
+  ],
+  "limitations": [
+    "One host, isolated extension, focused API cases; test-only normalization probe is absent from the production patch."
+  ]
+}

@@ -1,0 +1,37 @@
+Binary SHA-256: c8281f3cfba2486d57565e34372ccf79f91a0e34d8c34646f9145b3ab4caee3e
+Command: objdump -d --disassemble=_ZL58__pyx_pw_21dijkstra_index_reduce_13_experimental_normalizeP7_objectPKS0_lS0_ /workspace/scratch/0c12673a9383/builds-index-reduce/dijkstra_index_reduce.cpython-312-x86_64-linux-gnu.so
+
+...
+   51575:	f3 41 0f 6f 16       	movdqu (%r14),%xmm2
+   5157a:	66 0f 6f c4          	movdqa %xmm4,%xmm0
+   5157e:	66 0f 6f cd          	movdqa %xmm5,%xmm1
+   51582:	49 83 c6 10          	add    $0x10,%r14
+   51586:	66 0f 66 c2          	pcmpgtd %xmm2,%xmm0
+   5158a:	66 0f fe ca          	paddd  %xmm2,%xmm1
+   5158e:	66 0f db c8          	pand   %xmm0,%xmm1
+   51592:	66 0f df c2          	pandn  %xmm2,%xmm0
+   51596:	66 0f 6f d4          	movdqa %xmm4,%xmm2
+   5159a:	66 0f eb c1          	por    %xmm1,%xmm0
+   5159e:	66 0f 6f cd          	movdqa %xmm5,%xmm1
+   515a2:	66 0f 66 c8          	pcmpgtd %xmm0,%xmm1
+   515a6:	66 0f 66 d0          	pcmpgtd %xmm0,%xmm2
+   515aa:	41 0f 11 46 f0       	movups %xmm0,-0x10(%r14)
+   515af:	66 0f 76 cc          	pcmpeqd %xmm4,%xmm1
+   515b3:	66 0f eb ca          	por    %xmm2,%xmm1
+   515b7:	66 0f 6f c1          	movdqa %xmm1,%xmm0
+   515bb:	66 0f db c6          	pand   %xmm6,%xmm0
+   515bf:	66 0f eb d8          	por    %xmm0,%xmm3
+   515c3:	4c 39 f0             	cmp    %r14,%rax
+   515c6:	75 ad                	jne    51575 <_ZL58__pyx_pw_21dijkstra_index_reduce_13_experimental_normalizeP7_objectPKS0_lS0_+0x845>
+   515c8:	66 0f 6f c3          	movdqa %xmm3,%xmm0
+   515cc:	4c 89 ee             	mov    %r13,%rsi
+   515cf:	66 0f 73 d8 08       	psrldq $0x8,%xmm0
+   515d4:	48 83 e6 fc          	and    $0xfffffffffffffffc,%rsi
+   515d8:	66 0f eb d8          	por    %xmm0,%xmm3
+   515dc:	66 0f 6f c3          	movdqa %xmm3,%xmm0
+   515e0:	66 0f 73 d8 04       	psrldq $0x4,%xmm0
+   515e5:	66 0f eb d8          	por    %xmm0,%xmm3
+   515e9:	66 41 0f 7e de       	movd   %xmm3,%r14d
+   515ee:	41 f6 c5 03          	test   $0x3,%r13b
+   515f2:	0f 84 91 00 00 00    	je     51689 <_ZL58__pyx_pw_21dijkstra_index_reduce_13_experimental_normalizeP7_objectPKS0_lS0_+0x959>
+   515f8:	48 8b 95 e8 fd ff ff 	mov    -0x218(%rbp),%rdx

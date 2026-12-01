@@ -44,8 +44,14 @@ differential cases. The 8.731x aggregate above belongs to the preceding
 robust checkpoint; this next change still requires its complete matched run.
 The additional ASV coverage brings the next complete suite to 88 cases,
 including the unchanged 24 primary cases.
+The branch also includes a full-loop reduction for explicit-source
+normalization. It preserves coercion and large-dimension behavior while
+avoiding temporary masks; the first scalar attempt was rejected after a
+large-source regression. The combined source passes 1,624 csgraph tests,
+58 optional skips, and 6,000 differential cases.
 ([Dense crossover](experiments/dense-crossover.md),
-[accepted policy](experiments/component-policy.md))
+[accepted policy](experiments/component-policy.md),
+[normalization evidence](experiments/index-normalization.md))
 
 Read [REPORT.md](REPORT.md) for all 24 primary results, mathematical arguments,
 exact provenance, slower controls, and support/platform limitations. Earlier
@@ -188,6 +194,7 @@ not precise attribution of each stage's incremental contribution.
 | 9 | Combined candidate with independent-row forest traversal | 76 | 8.337x | [release-all.json](results/release-all.json) |
 | Robust | Earlier binary selection and native binary reuse, on AMD | 76 | 8.731x | [robust-all.json](results/robust-all.json) |
 | Active components | Shrinking scans and bounded unlimited-query dispatch | 54 focused cases | Full primary pending | [component-policy.md](experiments/component-policy.md) |
+| Source normalization | Full-loop integer reduction; scalar attempt rejected | 15 focused cases | Full primary pending | [index-normalization.md](experiments/index-normalization.md) |
 
 The stage-5 validation record contains 1,495 passing csgraph tests, 58 skips
 for optional `pydata/sparse`, and 5,200 differential cases. Its timing and

@@ -645,9 +645,14 @@ def dijkstra(csgraph, directed=True, indices=None,
         else:
             return_shape = indices.shape + (N,)
         indices = np.atleast_1d(indices).reshape(-1)
-        indices[indices < 0] += N
-        if np.any(indices < 0) or np.any(indices >= N):
-            raise ValueError("indices out of range 0...N")
+        if N <= INT_MAX:
+            if not _dijkstra_normalize_indices(indices, N):
+                raise ValueError("indices out of range 0...N")
+        else:
+            # Preserve NumPy's conversion behavior when N does not fit int32.
+            indices[indices < 0] += N
+            if np.any(indices < 0) or np.any(indices >= N):
+                raise ValueError("indices out of range 0...N")
 
     cdef DTYPE_t limitf = limit
     if limitf < 0:
@@ -777,6 +782,22 @@ def dijkstra(csgraph, directed=True, indices=None,
                     predecessor_matrix.reshape(return_shape))
     else:
         return dist_matrix.reshape(return_shape)
+
+
+@cython.boundscheck(False)
+cdef bint _dijkstra_normalize_indices(int[::1] indices, int n) noexcept:
+    cdef Py_ssize_t i
+    cdef int value, invalid = 0
+    # The caller supplies an owned copy. Checking every value with an OR
+    # reduction lets the compiler vectorize normalization and bounds checking.
+    with nogil:
+        for i in range(indices.shape[0]):
+            value = indices[i]
+            if value < 0:
+                value += n
+            indices[i] = value
+            invalid |= (value < 0) | (value >= n)
+    return invalid == 0
 
 
 ctypedef unsigned int uint_t
