@@ -1,74 +1,89 @@
 # Dijkstra optimization experiment
 
-## Current status
+## Delivery result
 
-**The complete robust checkpoint improves all 24 original primary cases, with
-an 8.731x geometric mean, a 1.393x minimum, and a 2,624.002x maximum.** Seven of
-24 cases reach 10x and four reach 100x. The requested 10x primary target remains
-unmet both as an aggregate and as a requirement on every case.
-([Results](results/robust-all.json))
+**All 24 original primary cases improve. Their geometric-mean speedup is
+10.771x, with a 1.382x minimum and a 3,242.435x maximum. The 10x target is met
+as a primary geometric mean; a 10x minimum for every primary case is not met.**
+Eight primary cases reach 10x and five reach 100x. The complete 88-case run has
+finished, with every planned case present and verified.
+([Results](results/delivery-all.json),
+[measurement verification](results/delivery-benchmark-verification.json))
 
-All 76 cases are complete: 24 original primary cases and 52 separately
-reported additional cases. Suitable additional workloads exceed 100x,
-including the 100,000-vertex repeated-source star with unit weights
-(1,927.508x) or varying positive weights (156.587x). Three additional medians
-are slower: wide-key single source adds 2.20% time, its 16-source counterpart
-adds 1.89%, and the large cycle control adds 14.26%. The small wide-key
-differences are point estimates, not statistically established percent-level
-regressions. The additional-suite geometric mean is 5.035x; no uniform
-improvement across arbitrary weighted graphs is claimed.
+The 64 separately reported additional cases have a 4.549600208x geometric
+mean; the complete 88-case geometric mean is 5.755059268x. Suitable large
+workloads exceed 100x: on a 100,000-vertex star with 199,998 stored arcs, one
+aggregated `min_only=True` call containing 20,000 source entries, two distinct
+vertices each repeated 10,000 times, improves by 2,034.589x with unit weights
+and 162.580x with varying positive weights. These are repeated seeds in a
+single call, not independent source rows. The 1,000-vertex, 20,982-arc all-pairs
+controls improve by 2,703.741x with one zero-cost component and 2,111.278x with
+two zero-cost components joined by positive edges.
 
-The current run used an **AMD EPYC 9V74**, while historical `release-*` results
-used an **Intel Xeon Platinum 8573C**. Current baseline and candidate builds
-were paired on the AMD host. The change from the historical 8.337x aggregate
-to 8.731x cannot be attributed solely to the implementation change. Earlier
-results remain intact, with their original provenance.
+All six slower added medians are retained:
 
-The measured source is frozen in commit
-`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. Its source, header, and binary hashes
-match the validation and differential records: **1,615 passing tests, 58
-optional-dependency skips, and 6,000 differential cases**, including 1,200
-zero-component and 800 forest cases. The matching queue-header sanitizer
-runs cover 262,116 extractions and 53 queue-reuse runs each in native and
-forced portable modes.
-([Validation](results/robust-validation.json),
-[differential checks](results/robust-fuzz.json),
-[sanitizers](experiments/robust-sanitizers.json),
-[benchmark verification](results/robust-benchmark-verification.json))
+| Added case | Speedup | Additional elapsed time |
+| --- | ---: | ---: |
+| Wide keys, 100,062 vertices, one source | 0.971836x | 2.90% |
+| Cycle, 100,000 vertices, 16 source rows | 0.857069x | 16.68% |
+| Component policy, positive, n=384, limit=0.5 | 0.855036x | 16.95% |
+| Component policy, sparser, n=384, limit=0.5 | 0.968416x | 3.26% |
+| Component policy, disconnected, n=384, limit=0.5 | 0.949581x | 5.31% |
+| Component policy, duplicates, n=384, limit=0.5 | 0.984564x | 1.57% |
 
-The branch now also includes a separately validated active-component scan
-and a narrower dense policy: at most two adjacency elements per stored edge
-for unlimited calls, retaining the previous bound for finite limits. It
-passes 54 paired controls, 1,618 csgraph tests with 58 skips, and 6,000
-differential cases. The 8.731x aggregate above belongs to the preceding
-robust checkpoint; this next change still requires its complete matched run.
-The additional ASV coverage brings the next complete suite to 88 cases,
-including the unchanged 24 primary cases.
-The branch also includes a full-loop reduction for explicit-source
-normalization. It preserves coercion and large-dimension behavior while
-avoiding temporary masks; the first scalar attempt was rejected after a
-large-source regression. The combined source passes 1,624 csgraph tests,
-58 optional skips, and 6,000 differential cases.
-([Dense crossover](experiments/dense-crossover.md),
-[accepted policy](experiments/component-policy.md),
-[normalization evidence](experiments/index-normalization.md))
+All four finite-limit component-policy cases retain the sparse queue route;
+the new unlimited-query dense selection does not execute on them. Small
+percent-level differences remain point estimates, with no confidence bounds
+claimed. [REPORT.md](REPORT.md#every-slower-added-case) gives the unrounded
+medians and ratios, all 24 primary rows, mathematical arguments, exact
+provenance, and platform limitations.
 
-The final source also defers the independent-row infinity fill until the
-component shortcuts have been excluded. Those shortcuts overwrite every
-element, so this removes one complete output write. The frozen combined
-source passes the full gate above and a separate Cython 3.2.0 compilation
-and csgraph runtime gate. Its complete 88-case upstream measurement is in
-progress; the displayed 8.731x result still refers to the earlier checkpoint.
-([Initialization proof and controls](experiments/output-initialization.md),
-[delivery validation](results/delivery-validation.json),
-[minimum Cython](results/delivery-cython32-validation.json))
+The final production source is frozen in
+`d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee`. Its source and header hashes match
+the timed candidate and validation artifacts: **1,624 passing csgraph tests,
+58 optional-dependency skips, and 6,000 differential cases**, including 1,200
+zero-component and 800 forest cases. The same source compiles with Cython
+3.2.0 and passes the same test count, reusing six support extensions compiled
+with Cython 3.3.2. The matching queue-header sanitizer runs cover 262,116
+extractions and 53 queue-reuse runs each in native and forced portable modes.
+These are focused source-build checks; no complete Meson SciPy build or
+cross-platform performance result is claimed.
+([Validation](results/delivery-validation.json),
+[differential checks](results/delivery-fuzz.json),
+[minimum-Cython gate](results/delivery-cython32-validation.json),
+[sanitizers](experiments/robust-sanitizers.json))
 
-Read [REPORT.md](REPORT.md) for all 24 primary results, mathematical arguments,
-exact provenance, slower controls, and support/platform limitations. Earlier
-`release-*` files preserve stage 9 on Intel; `final-*` files preserve stage 5
-and its documented timing/validation hash distinction. This is a complete
-measured checkpoint, not a claim of final target achievement or upstream
-acceptance. No upstream PR description or submission is included.
+The recorded build and measurement Git HEAD is the earlier
+`a7492e781cc636e3dcd6442cb10530b6dbbbc525`, when the final source was still a
+working-tree change. That metadata remains intact. Source SHA-256
+`c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1`, header SHA-256
+`ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede`, and measured
+candidate binary SHA-256
+`623878802e172e8ac07c71eeb101d3b3755447450476c47c95606f7b877d881d` establish the
+match to the final source commit and correctness gate.
+
+The delivery and preceding robust runs used an **AMD EPYC 9V74**. Historical
+`release-*` results used an **Intel Xeon Platinum 8573C**. Each baseline and
+candidate pair was built and measured on its own host, but a change between
+Intel and AMD aggregates cannot be attributed solely to the implementation.
+Earlier `release-*`, `robust-*`, and stage-5 `final-*` records remain intact.
+
+## Deliverables
+
+- [Production patch](scipy-dijkstra.patch) and [blob/hash manifest](scipy-dijkstra.json).
+  The patch contains the implementation, private queue header, regression tests,
+  and ASV additions. The experiment dossier is separate.
+- [Complete report](REPORT.md), [88-case raw evidence](results/delivery-all.json),
+  and [measurement/provenance verification](results/delivery-benchmark-verification.json).
+- [Primary plot PNG](results/delivery-primary.png) and
+  [SVG](results/delivery-primary.svg), generated from the final JSON.
+- [Successful SciPy lint](results/delivery-lint.txt) and
+  [patch export verification](results/delivery-patch-export-verification.json).
+
+The patch was checked against the measured baseline and
+`b23c958d40f0433ba13a3c1151efae657f72c7ab`, with identical resulting production
+blobs. This verifies applicability, not a full build of that second base.
+No upstream PR description, submission, or acceptance is claimed.
 
 ## Contract fixed before optimization
 
@@ -92,9 +107,9 @@ times, raw samples, and the geometric mean of all 24 speedup ratios. Assess
 the 10x target both per case and in aggregate. Report new workloads separately;
 their inclusion does not redefine the primary benchmark. The added suite grew
 from 39 to 46 cases by stage 5, then to 48 with the discovered wide-key
-adversary's single- and multiple-source cases. Four forest/control cases now
-bring the robust additional suite to 52. Ten component-policy controls and
-two source-normalization controls now bring it to 64. Earlier stage totals
+adversary's single- and multiple-source cases. Four forest/control cases brought the robust additional suite to 52. Ten
+component-policy controls and two source-normalization controls bring the
+delivery additional suite to 64. Earlier stage totals
 remain unchanged.
 
 Both implementations use the same machine, build settings, Cython version,
@@ -106,19 +121,19 @@ timing.
 
 Working branch: `perf/dijkstra-20261130` in `ZelinZhu-Richard/scipy`.
 The implementation, private queue header, regression tests, and ASV additions
-form the prospective upstream patch. This directory contains the separate
+form the exported production patch. This directory contains the separate
 experiment, reproduction scripts, and evidence history.
 
-## Reproduce the current checkout
+## Reproduce the delivery
 
-The recorded environment used Python 3.12.14, NumPy 2.3.5, support SciPy 1.17.0,
+The recorded AMD/Linux environment used Python 3.12.14, NumPy 2.3.5, support SciPy 1.17.0,
 Cython 3.3.2, and GNU g++ 14.2.0. The scripts additionally need setuptools,
 pytest, and ASV's Python support package; plotting needs Matplotlib.
 A C++17 compiler is required. Review `build.json` when comparing a different
 environment rather than assuming the recorded timings transfer.
 
 To reproduce this checkpoint's source, use a clean checkout of
-`645de0ca07a2fd2f59f832c1787dc6aa436a7282`. Running the same commands from a later
+`d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee`. Running the same commands from a later
 checkout measures that later source. From the chosen repository root:
 
 ```sh
@@ -184,11 +199,34 @@ installed sparse containers and other dependencies. The test runner bypasses
 root pytest plugins. Neither this setup nor the recorded header sanitizers
 replace a complete SciPy platform build and CI.
 
+### Export the production patch
+
+From the dossier checkout, whose four production files match the frozen source,
+run:
+
+```sh
+python benchmarks/dijkstra_optimization/export_patch.py \
+    --code-ref d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee \
+    --verify-ref b23c958d40f0433ba13a3c1151efae657f72c7ab \
+    --output-dir /tmp/scipy-dijkstra-export
+```
+
+The baseline defaults to
+`9b093b82af8ffbc0ef8256af5ef57482c46e8926`. The script creates
+`scipy-dijkstra.patch` and `scipy-dijkstra.json`, applies the patch in temporary
+Git indexes for both target commits, and checks the changed paths, modes, Git
+blobs, and SHA-256 bytes against the chosen source commit. The user's index,
+checkout, and branch references are untouched. Existing export files are
+retained until all target checks succeed. The final patch has 92,518 bytes and
+SHA-256 `25ae2d322ac4e3392e48f11f11379bb98bcda75e31ee68677f857115f4f0b22f`.
+([Manifest](scipy-dijkstra.json),
+[export verification](results/delivery-patch-export-verification.json))
+
 ## Recorded stages
 
 Primary statistics below always refer to the original 24 cases. Separate
-runs may have different transient machine conditions, and the robust run
-uses AMD while the earlier stages used Intel. These are recorded observations,
+runs may have different transient machine conditions. The robust and delivery
+runs use AMD while the earlier stages used Intel. These are recorded observations,
 not precise attribution of each stage's incremental contribution.
 
 | Stage | Change | Measured case count | Primary geometric mean | Evidence |
@@ -203,78 +241,87 @@ not precise attribution of each stage's incremental contribution.
 | 8 | Occupancy mask and explicit method-D dispatch | Focused small cases | Full primary not rerun | [streamlined-tiny.json](results/streamlined-tiny.json) |
 | 9 | Combined candidate with independent-row forest traversal | 76 | 8.337x | [release-all.json](results/release-all.json) |
 | Robust | Earlier binary selection and native binary reuse, on AMD | 76 | 8.731x | [robust-all.json](results/robust-all.json) |
-| Active components | Shrinking scans and bounded unlimited-query dispatch | 54 focused cases | Full primary pending | [component-policy.md](experiments/component-policy.md) |
-| Source normalization | Full-loop integer reduction; scalar attempt rejected | 15 focused cases | Full primary pending | [index-normalization.md](experiments/index-normalization.md) |
-| Output initialization | Remove a complete write before component shortcuts | 16 focused cases | Full primary pending | [output-initialization.md](experiments/output-initialization.md) |
+| Active components | Shrinking scans and bounded unlimited-query dispatch | 54 focused cases | Focused comparison only | [component-policy.md](experiments/component-policy.md) |
+| Source normalization | Full-loop integer reduction; scalar attempt rejected | 15 focused cases | Focused comparison only | [index-normalization.md](experiments/index-normalization.md) |
+| Output initialization | Remove a complete write before component shortcuts | 16 focused cases | Focused comparison only | [output-initialization.md](experiments/output-initialization.md) |
+| Delivery | Combined frozen source, all controls retained | 88 | 10.771x | [delivery-all.json](results/delivery-all.json) |
 
-The stage-5 validation record contains 1,495 passing csgraph tests, 58 skips
-for optional `pydata/sparse`, and 5,200 differential cases. Its timing and
-validation identify different candidate hashes, as documented in the report.
-Subsequent bounded-queue and component records contain 1,496 and 1,508 passing
-tests respectively, each with 58 optional-dependency skips. These historical
-snapshots are separate evidence, not additional tests to add to stage 9.
+The stage-5 timing and validation records identify different candidate hashes
+around the transpose dimension-boundary change, as documented in the report.
+Later stage-9, robust, and delivery measurements each have their own matched
+source, binary, test, and differential evidence. Historical counts and focused
+candidate-to-candidate ratios are not added to the final test count or multiplied
+into the final upstream speedup.
 
-The complete robust run uses the same candidate binary as its 1,615-test
-validation and 6,000-case differential record. Its target queue header matches
-the native and portable sanitizer experiment. A separate verification record
-checks all 76 case identities, original class ASTs, raw samples, medians,
-ratios, aggregates, and preservation of the historical release result.
+## Implementation and proof guide
 
-The [implementation arguments](REPORT.md#optimizations-and-correctness-arguments)
-cover why component compression preserves positive-edge addition order, why
-the dense adjacency allocation is limited by the input edge count, why
-redistribution work is bounded by 16 credits per successful insertion, and
-why the occupancy mask selects the same minimum bucket. The dispatch change
-retains Dijkstra's own validation and documented warnings while removing a
-discarded validation/copy; it does not promise duplicate conversion-warning
-count parity.
+The [correctness arguments](REPORT.md#optimizations-and-correctness-arguments)
+cover the combined delivery implementation:
 
-Earlier fallback for persistently small frontiers or two poorly splitting
-rebases preserves the queued multiset and retains the 16-credit bound.
-Borrowing the owned native binary heap after a drained source row removes
-redundant wrapper work while preserving its lifetime and truthful state.
-The [robustness note](experiments/robust.md) includes the proof, fresh paired
-controls, delayed-branch tradeoff, and remaining focused regressions.
+- FIFO traversal for explicit unweighted queries and exact unit weights, with
+  marking at discovery, bounded queue storage, and early completion.
+- Duplicate-source suppression for aggregated weighted queries, keeping the
+  same source set and valid predecessor/source ownership.
+- Ordered nonnegative binary64 radix keys, a 64-bit occupancy mask, bounded
+  empty-bucket retention, and total redistribution work `R <= 16*P` for `P`
+  successful radix insertions before multiset-preserving binary migration. Earlier fallback
+  and native binary reuse retain those bounds and queue ownership.
+- Undirected zero-cost component row reuse, disjoint-set discovery, and
+  quotient graphs with minimum crossing edges. Mapping and lifting walks
+  preserves minimum rounded labels. Active dense scans use at most `E`
+  adjacency elements for finite limits and `2*E` for unlimited calls.
+- Direct transposition of validated CSR arrays, with duplicate/value
+  preservation, input immutability, and the large-dimension fallback.
+- Explicit method-D dispatch that retains Dijkstra's own validation and
+  documented warnings while removing the wrapper's discarded validation/copy.
+- Shared discovery and two ordered passes for multiple independent rows on
+  eligible undirected forests, with cycle rejection before output writes and
+  source-to-target floating addition order retained.
+- Full-loop source-index normalization in an owned copy, retaining coercion,
+  bounds errors, and the large-dimension fallback without temporary masks.
+- Deferred infinity initialization only where complete-write component
+  shortcuts would overwrite it, with every other route initialized before use.
 
-The forest route applies only to multiple independent, unlimited, weighted
-queries on sufficiently sparse undirected graphs with nonnegative weights.
-It discovers source-queried components once, merges parallel and opposite
-edges by their minimum weight, and rejects a queried cycle before changing
-outputs. Reverse and forward passes over each component follow the unique
-source-to-target path in its original floating-point addition order.
-Component ranges keep queries on small disconnected trees from scanning the
-whole graph per source. The report gives the dispatch guards, correctness
-argument, work bound, and focused regression controls.
+The [robustness controls](experiments/robust.md),
+[dense crossover](experiments/dense-crossover.md),
+[accepted component policy](experiments/component-policy.md),
+[index-normalization study](experiments/index-normalization.md), and
+[output-initialization study](experiments/output-initialization.md) retain
+both accepted and rejected experiments. None is presented as a substitute for
+the completed upstream comparison. The six slower added medians remain part
+of the delivery evidence and need consideration in review.
 
 ## Evidence map
 
 | Evidence | Location |
 | --- | --- |
-| Interpretation, full primary table, and correctness arguments | [REPORT.md](REPORT.md) |
+| Production patch and file/hash manifest | [scipy-dijkstra.patch](scipy-dijkstra.patch), [scipy-dijkstra.json](scipy-dijkstra.json) |
+| Export checks and failure-preservation verification | [delivery-patch-export-verification.json](results/delivery-patch-export-verification.json) |
+| Interpretation, complete primary table, and correctness arguments | [REPORT.md](REPORT.md) |
 | Fixed original-class verification | [primary-benchmark-integrity.txt](results/primary-benchmark-integrity.txt) |
-| Complete robust paired medians and raw samples | [robust-all.json](results/robust-all.json) |
-| Robust benchmark and provenance checks | [robust-benchmark-verification.json](results/robust-benchmark-verification.json) |
-| Matched robust test/build manifest | [robust-validation.json](results/robust-validation.json) |
-| Matched robust differential checks | [robust-fuzz.json](results/robust-fuzz.json) |
-| Robust queue proof and focused controls | [robust.md](experiments/robust.md) |
-| Matched robust header sanitizers | [robust-sanitizers.json](experiments/robust-sanitizers.json) |
+| Complete delivery medians and raw samples | [delivery-all.json](results/delivery-all.json) |
+| Delivery benchmark, provenance, and preserved-history checks | [delivery-benchmark-verification.json](results/delivery-benchmark-verification.json) |
+| Matched delivery test/build manifest | [delivery-validation.json](results/delivery-validation.json) |
+| Matched delivery differential checks | [delivery-fuzz.json](results/delivery-fuzz.json) |
+| Minimum Cython compilation and runtime gate | [delivery-cython32-validation.json](results/delivery-cython32-validation.json) |
+| Successful SciPy lint | [delivery-lint.txt](results/delivery-lint.txt) |
+| Final primary figures | [PNG](results/delivery-primary.png), [SVG](results/delivery-primary.svg) |
+| Queue proof and fresh focused controls | [robust.md](experiments/robust.md) |
+| Matching queue-header sanitizers | [robust-sanitizers.json](experiments/robust-sanitizers.json) |
 | Dense-selection crossover with adverse controls | [dense-crossover.md](experiments/dense-crossover.md) |
-| Accepted active-component policy and validation | [component-policy.md](experiments/component-policy.md) |
-| Historical stage-9 paired medians and raw samples | [release-all.json](results/release-all.json) |
-| Matched stage-9 test/build manifest | [release-validation.json](results/release-validation.json) |
-| Matched stage-9 exact-distance differential checks | [release-fuzz.json](results/release-fuzz.json) |
-| Stage-5 paired medians and raw samples | [final-all.json](results/final-all.json) |
-| Stage-5 test/build manifest | [final-validation.json](results/final-validation.json) |
-| Stage-5 exact-distance differential checks | [final-fuzz.json](results/final-fuzz.json) |
+| Accepted active-component policy | [component-policy.md](experiments/component-policy.md) |
+| Index reduction and rejected scalar loop | [index-normalization.md](experiments/index-normalization.md) |
+| Complete-write output initialization | [output-initialization.md](experiments/output-initialization.md) |
+| Historical robust timing and verification | [robust-all.json](results/robust-all.json), [verification](results/robust-benchmark-verification.json) |
+| Historical stage-9 timing, tests, and fuzzing | [release-all.json](results/release-all.json), [validation](results/release-validation.json), [fuzzing](results/release-fuzz.json) |
+| Stage-5 timing and its distinct validation snapshot | [final-all.json](results/final-all.json), [validation](results/final-validation.json), [fuzzing](results/final-fuzz.json) |
 | Header sanitizer and ordinary memory experiments | [experiments/README.md](experiments/README.md) |
-| Newly discovered uncapped radix failure | [radix-adversarial-uncapped.json](experiments/radix-adversarial-uncapped.json) |
+| Discovered uncapped radix failure | [radix-adversarial-uncapped.json](experiments/radix-adversarial-uncapped.json) |
 | Capacity cap and adaptive fallback | [radix-adaptive.md](experiments/radix-adaptive.md) |
 | Nonempty-bucket occupancy mask | [radix-masked.md](experiments/radix-masked.md) |
-| Component implementation checks | [components-validation.json](results/components-validation.json) |
 | Direct transpose investigation | [transpose.md](experiments/transpose.md) |
-| Small-case overhead and redundant explicit-D validation | [small-case-profile.md](experiments/small-case-profile.md) |
-| Forest proof, reproduction, and rejected broad dispatch | [forest.md](experiments/forest.md) |
-| Forest traversal, incremental timings, and cycle controls | [forest-components.json](experiments/forest-components.json) |
+| Small-case overhead and explicit-D validation | [small-case-profile.md](experiments/small-case-profile.md) |
+| Forest proof, controls, and rejected broad dispatch | [forest.md](experiments/forest.md) |
 | Forest focused correctness checks | [forest-components-final-verification.json](experiments/forest-components-final-verification.json) |
 | Rejected combined weight classifier | [weight-classification.md](experiments/weight-classification.md) |
 
@@ -282,4 +329,5 @@ This work uses AI assistance. SciPy's policy requires a human to understand
 and review the code, submit it themselves, disclose the assistance, and write
 their own explanation and maintainer communication. These files retain the
 engineering evidence; they are not an AI-generated upstream PR description.
+Full SciPy CI and supported-platform review remain necessary before merge.
 ([SciPy AI policy](../../doc/source/dev/conduct/ai_policy.rst))
