@@ -17,6 +17,13 @@ the final queue name cannot attribute all elapsed time to the queue. If needed,
 H1/H3 use a 2x2 targeted comparison on the two fixed endpoints and their controls.
 Do not silently change the fixed public operation to a preprocessed kernel.
 
+Release-object inspection before timing found no standalone adjacency-scanner
+symbol: the scanner is already inlined. An explanation based on an extra
+out-of-line scanner call is therefore unsupported. This does not establish
+whether exception checks, aliasing or surrounding code generation matter;
+those remain unmeasured hypotheses. The object hash, exact command and symbol
+observations are in `results/scanner-inlining-inspection.json`.
+
 ## Headroom and numerical constraints
 
 The original cycle produces 16 independent rows of 100,000 binary64 distances,

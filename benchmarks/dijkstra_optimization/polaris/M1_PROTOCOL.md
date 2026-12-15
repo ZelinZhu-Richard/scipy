@@ -27,9 +27,33 @@ Dependency setup and compilation count toward the batch. Historical results
 are immutable. Public new records live in this directory; no private study
 data belongs here.
 
+Resource accounting amendment: the first default-all runs had separate
+sampled ceilings of 4 GiB and 1.25 GiB. Explicit tool cancellation terminated
+their monitors before a final peak record was written; their combined peak
+is unknown, so compliance with the aggregate target is not established for
+that interval. The resumed candidate/baseline builds have sampled ceilings
+of 1.5/2.5 GiB and one/two compiler jobs, respectively. Report the sum of
+their sampled peaks as a conservative overlap bound. Sampling at 0.2 seconds
+does not impose a hard cap against transient unsampled spikes. Preserve any
+observed aggregate-target deviation. The root campaign ceiling permits this
+M1 qualification to continue beyond the first batch, until 01:42 UTC on
+2026-12-16, without weakening any evidence gate.
+
+Build-route amendment, authorized before resumption: current Meson creates
+two HiGHS archives. The second, `subprojects/highs/highs/libhighs.a`, is neither
+installed nor consumed by any target except the phony `all` target. Use the
+full dependency closure of every installed target, retaining the other
+default ancillary archive, followed by ordinary `meson install --no-rebuild`.
+Both builds have 111 installed targets and 116 installed outputs. Their
+selected closures contain 1,039 commands; the only omitted 237 commands
+build that unused second HiGHS archive. Keep exact inventories, dependency
+queries and command lists. This is a full-package build through ordinary
+Meson/Ninja targets, not literal completion of the default Ninja-all target.
+
 ## Required gates
 
-1. Two ordinary supported Meson builds and installations, identical options,
+1. Two ordinary supported Meson full-package builds and installations using
+   the verified installed-target closure above, identical options,
    dependencies, compiler and full-source baseline/current candidate.
 2. Verify actual package/extension imports, source and binary hashes, build
    configuration, tool versions, affinity and thread limits. No replacement
@@ -76,6 +100,11 @@ bootstrap sensitivity interval. An interval wider than the precision target
 is inconclusive, not a pass. Failures are retained; infrastructure interruption
 invalidates only the entire interrupted process block, with a recorded reason.
 No observation is excluded for being slow.
+
+The descriptive per-case speedup is the ratio of median process mean call
+times. The inferential point estimate is the geometric mean of the paired
+process time ratios. Label these different estimands explicitly; attach the
+regression confidence bound only to the paired-log-ratio estimate.
 
 The final 88-case campaign retains at least three independent process pairs
 and at least three samples per pair, with a 0.05-second batch target and the

@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-15T23:01:39.714185+00:00",
+  "command": [
+    "nm",
+    "-S",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/meson-generated__shortest_path.cpp.o"
+  ],
+  "object_sha256": "52a6f73760361285aa79d3f50be3f35b0130d607019375d1afaf86f16fe6bea9",
+  "source_sha256": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+  "selected_symbols": [
+    "0000000000025d40 0000000000001591 t __pyx_fuse_0__pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run(std::priority_queue<std::pair<double, unsigned int>, std::vector<std::pair<double, unsigned int>, std::allocator<std::pair<double, unsigned int> > >, std::less<std::pair<double, unsigned int> > >&, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, double, __pyx_fuse_0__pyx_opt_args_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run*) [clone .isra.0]",
+    "0000000000003fb8 00000000000000e7 t __pyx_fuse_0__pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run(std::priority_queue<std::pair<double, unsigned int>, std::vector<std::pair<double, unsigned int>, std::allocator<std::pair<double, unsigned int> > >, std::less<std::pair<double, unsigned int> > >&, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, double, __pyx_fuse_0__pyx_opt_args_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run*) [clone .isra.0] [clone .cold]",
+    "00000000000272e0 00000000000024d8 t __pyx_fuse_1__pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run(scipy::sparse::csgraph::DijkstraRadixHeap&, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, double, __pyx_fuse_1__pyx_opt_args_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run*) [clone .isra.0]",
+    "000000000000409f 00000000000001a1 t __pyx_fuse_1__pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run(scipy::sparse::csgraph::DijkstraRadixHeap&, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, double, __pyx_fuse_1__pyx_opt_args_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_run*) [clone .isra.0] [clone .cold]"
+  ],
+  "observation": "No standalone _dijkstra_scan_heap symbol is emitted in this release object. A separate out-of-line scanner call is not supported as the cause of the regression. Exception checks and surrounding code generation remain unmeasured hypotheses.",
+  "scope": "object-symbol inspection, not causal timing"
+}

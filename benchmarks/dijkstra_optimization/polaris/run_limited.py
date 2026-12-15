@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import resource
 import signal
 import subprocess
 import time
@@ -42,27 +43,33 @@ def main():
         parser.error('refusing to overwrite existing evidence')
     started = datetime.now(timezone.utc).isoformat()
     before = time.monotonic()
+    child_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     peak = 0
     reason = None
     with args.log.open('w') as log:
         process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                    start_new_session=True)
-        while process.poll() is None:
-            rss = group_rss(process.pid)
-            peak = max(peak, rss)
-            if rss > args.max_rss_gib * 1024**3:
-                reason = 'aggregate process-group RSS exceeded ceiling'
-            elif time.monotonic() - before > args.timeout_seconds:
-                reason = 'wall-time ceiling exceeded'
-            if reason is not None:
-                os.killpg(process.pid, signal.SIGTERM)
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    os.killpg(process.pid, signal.SIGKILL)
-                break
-            time.sleep(0.2)
+        try:
+            while process.poll() is None:
+                rss = group_rss(process.pid)
+                peak = max(peak, rss)
+                if rss > args.max_rss_gib * 1024**3:
+                    reason = 'aggregate process-group RSS exceeded ceiling'
+                elif time.monotonic() - before > args.timeout_seconds:
+                    reason = 'wall-time ceiling exceeded'
+                if reason is not None:
+                    break
+                time.sleep(0.2)
+        except KeyboardInterrupt:
+            reason = 'explicit interruption'
+        if reason is not None and process.poll() is None:
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
         code = process.wait()
+    child_after = resource.getrusage(resource.RUSAGE_CHILDREN)
     record = {
         'command': command, 'cwd': os.getcwd(), 'started_utc': started,
         'finished_utc': datetime.now(timezone.utc).isoformat(),
@@ -71,6 +78,8 @@ def main():
         'rss_sample_period_seconds': 0.2,
         'rss_limit_bytes': int(args.max_rss_gib * 1024**3),
         'timeout_seconds': args.timeout_seconds, 'termination_reason': reason,
+        'child_user_cpu_seconds': child_after.ru_utime - child_before.ru_utime,
+        'child_system_cpu_seconds': child_after.ru_stime - child_before.ru_stime,
         'affinity': sorted(os.sched_getaffinity(0)),
         'log': str(args.log.resolve()),
     }

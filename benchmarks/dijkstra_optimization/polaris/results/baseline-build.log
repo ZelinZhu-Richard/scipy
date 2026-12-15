@@ -1,0 +1,512 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-baseline'
+[1/1276] Generating scipy/_cyutility.c with a custom command
+[2/1276] Compiling C object scipy/_cyutility.cpython-312-x86_64-linux-gnu.so.p/meson-generated_..__cyutility.c.o
+[3/1276] Copying file scipy/optimize/cython_optimize/__init__.py
+[4/1276] Copying file scipy/__init__.py
+[5/1276] Linking target scipy/_cyutility.cpython-312-x86_64-linux-gnu.so
+[6/1276] Generating scipy/_build_utils/blas_lapack_wrappers_lp64 with a custom command
+[7/1276] Copying file scipy/_lib/__init__.py
+[8/1276] Copying file scipy/_lib/_ccallback_c.pxd
+[9/1276] Copying file scipy/_lib/ccallback.pxd
+[10/1276] Copying file scipy/_lib/messagestream.pxd
+[11/1276] Copying file scipy/linalg/__init__.py
+[12/1276] Copying file scipy/linalg/_cythonized_array_utils.pxd
+[13/1276] Copying file scipy/linalg/__init__.pxd
+[14/1276] Generating scipy/linalg/cython_linalg with a custom command
+[15/1276] Generating scipy/linalg/_decomp_update with a custom command
+[16/1276] Copying file scipy/special/__init__.py
+[17/1276] Copying file scipy/special/_cdflib_wrappers.pxd
+[18/1276] Copying file scipy/special/_complexstuff.pxd
+[19/1276] Copying file scipy/special/_ellip_harm.pxd
+[20/1276] Copying file scipy/special/_ellip_harm_2.pxd
+[21/1276] Copying file scipy/special/_legacy.pxd
+[22/1276] Copying file scipy/special/sf_error.pxd
+[23/1276] Copying file scipy/special/_ufuncs_extra_code.pxi
+[24/1276] Copying file scipy/special/_ufuncs_extra_code_common.pxi
+[25/1276] Generating scipy/special/cython_special with a custom command
+[26/1276] Copying file scipy/special/cython_special.pxd
+[27/1276] Copying file scipy/special/__init__.pxd
+[28/1276] Generating scipy/sparse/_csparsetools_pyx with a custom command
+[29/1276] Copying file scipy/sparse/csgraph/parameters.pxi
+[30/1276] Copying file scipy/stats/__init__.py
+[31/1276] Copying file scipy/stats/_stats.pxd
+[32/1276] Copying file scipy/stats/_biasedurn.pxd
+[33/1276] Copying file scipy/stats/_unuran/__init__.py
+[34/1276] Copying file scipy/stats/_unuran/unuran.pxd
+[35/1276] Copying file scipy/optimize/__init__.py
+[36/1276] Copying file scipy/optimize/cython_optimize.pxd
+[37/1276] Copying file scipy/optimize/__init__.pxd
+[38/1276] Copying file scipy/optimize/cython_optimize/c_zeros.pxd
+[39/1276] Copying file scipy/optimize/cython_optimize/_zeros.pxd
+[40/1276] Generating scipy/optimize/cython_optimize/_zeros_pyx with a custom command
+[41/1276] Copying file subprojects/highs/highs/HConfig.h
+[42/1276] Copying file scipy/spatial/_qhull.pxd
+[43/1276] Copying file scipy/spatial/setlist.pxd
+[44/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_geom2_r.c.o
+[45/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_geom_r.c.o
+[46/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_global_r.c.o
+[47/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_io_r.c.o
+[48/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_libqhull_r.c.o
+[49/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_mem_r.c.o
+[50/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_merge_r.c.o
+[51/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_poly2_r.c.o
+[52/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_poly_r.c.o
+[53/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_qset_r.c.o
+[54/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_random_r.c.o
+[55/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_rboxlib_r.c.o
+[56/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_stat_r.c.o
+[57/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_user_r.c.o
+[58/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_usermem_r.c.o
+[59/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_userprintf_r.c.o
+[60/1276] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_userprintf_rbox_r.c.o
+[61/1276] Compiling C object scipy/libdummy_g77_abi_wrappers.a.p/_build_utils_src_wrap_dummy_g77_abi.c.o
+[62/1276] Compiling C object scipy/_build_utils/libblas_lapack_wrapper_lib_lp64.a.p/meson-generated_.._blas_lapack_wrappers_lp64.c.o
+[63/1276] Generating scipy/_build_utils/blas_lapack_wrappers_ilp64 with a custom command
+[64/1276] Generating 'scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so.p/_ccallback_c.c'
+[65/1276] Generating 'scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so.p/_test_deprecation_call.c'
+[66/1276] Generating 'scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so.p/_test_deprecation_def.c'
+[67/1276] Generating 'scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so.p/messagestream.c'
+[68/1276] Generating 'scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so.p/_decomp_interpolative.c'
+[69/1276] Generating 'scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so.p/_solve_toeplitz.c'
+[70/1276] Generating 'scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so.p/_matfuncs_sqrtm_triu.c'
+[71/1276] Generating 'scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so.p/cython_blas.c'
+[72/1276] Generating 'scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so.p/cython_lapack.c'
+[73/1276] Generating 'scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so.p/_decomp_update.c'
+[74/1276] Generating 'scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so.p/_cythonized_array_utils.c'
+[75/1276] Generating 'scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so.p/_linalg_pythran.cpp'
+[76/1276] Compiling C object scipy/special/libcdflib.a.p/cdflib.c.o
+[77/1276] Generating 'scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so.p/_specfun.cpp'
+[78/1276] Generating 'scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_ufuncs.c'
+[79/1276] Generating 'scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/_ufuncs_cxx.cpp'
+[80/1276] Generating 'scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/_ellip_harm_2.c'
+[81/1276] Generating 'scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/cython_special.c'
+[82/1276] Generating 'scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so.p/_csparsetools.c'
+[83/1276] Generating scipy/sparse/sparsetools/_sparsetools_headers with a custom command
+[84/1276] Generating 'scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so.p/_flow.c'
+[85/1276] Generating 'scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so.p/_matching.c'
+[86/1276] Generating 'scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so.p/_min_spanning_tree.c'
+[87/1276] Generating 'scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so.p/_reordering.c'
+[88/1276] Generating 'scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so.p/_tools.c'
+[89/1276] Generating 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp'
+[90/1276] Generating 'scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so.p/_traversal.cpp'
+[91/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccolumn_bmod.c.o
+[92/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccolumn_dfs.c.o
+[93/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccopy_to_ucol.c.o
+[94/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cdiagonal.c.o
+[95/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgscon.c.o
+[96/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsequ.c.o
+[97/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsisx.c.o
+[98/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsitrf.c.o
+[99/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsrfs.c.o
+[100/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgssv.c.o
+[101/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgssvx.c.o
+[102/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgstrf.c.o
+[103/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgstrs.c.o
+[104/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_clacon2.c.o
+[105/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_clangs.c.o
+[106/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_claqgs.c.o
+[107/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cldperm.c.o
+[108/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cmemory.c.o
+[109/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cmyblas2.c.o
+[110/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_colamd.c.o
+[111/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpanel_bmod.c.o
+[112/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpanel_dfs.c.o
+[113/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpivotL.c.o
+[114/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpivotgrowth.c.o
+[115/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpruneL.c.o
+[116/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadMM.c.o
+[117/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadhb.c.o
+[118/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadrb.c.o
+[119/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadtriple.c.o
+[120/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csnode_bmod.c.o
+[121/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csnode_dfs.c.o
+[122/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csp_blas2.c.o
+[123/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csp_blas3.c.o
+[124/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cutil.c.o
+[125/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dGetDiagU.c.o
+[126/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcolumn_bmod.c.o
+[127/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcolumn_dfs.c.o
+[128/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcomplex.c.o
+[129/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcopy_to_ucol.c.o
+[130/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ddiagonal.c.o
+[131/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgscon.c.o
+[132/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsequ.c.o
+[133/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsisx.c.o
+[134/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsitrf.c.o
+[135/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsrfs.c.o
+[136/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgssv.c.o
+[137/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgssvx.c.o
+[138/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgstrf.c.o
+[139/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgstrs.c.o
+[140/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlacon2.c.o
+[141/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlangs.c.o
+[142/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlaqgs.c.o
+[143/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dldperm.c.o
+[144/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmach.c.o
+[145/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmemory.c.o
+[146/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmyblas2.c.o
+[147/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpanel_bmod.c.o
+[148/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpanel_dfs.c.o
+[149/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpivotL.c.o
+[150/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpivotgrowth.c.o
+[151/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpruneL.c.o
+[152/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadMM.c.o
+[153/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadhb.c.o
+[154/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadrb.c.o
+[155/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadtriple.c.o
+[156/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsnode_bmod.c.o
+[157/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsnode_dfs.c.o
+[158/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsp_blas2.c.o
+[159/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsp_blas3.c.o
+[160/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dutil.c.o
+[161/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dzsum1.c.o
+[162/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_get_perm_c.c.o
+[163/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_heap_relax_snode.c.o
+[164/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_icmax1.c.o
+[165/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ccolumn_dfs.c.o
+[166/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ccopy_to_ucol.c.o
+[167/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cdrop_row.c.o
+[168/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cpanel_dfs.c.o
+[169/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cpivotL.c.o
+[170/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_csnode_dfs.c.o
+[171/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dcolumn_dfs.c.o
+[172/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dcopy_to_ucol.c.o
+[173/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ddrop_row.c.o
+[174/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dpanel_dfs.c.o
+[175/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dpivotL.c.o
+[176/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dsnode_dfs.c.o
+[177/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_heap_relax_snode.c.o
+[178/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_relax_snode.c.o
+[179/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_scolumn_dfs.c.o
+[180/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_scopy_to_ucol.c.o
+[181/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_sdrop_row.c.o
+[182/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_spanel_dfs.c.o
+[183/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_spivotL.c.o
+[184/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ssnode_dfs.c.o
+[185/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zcolumn_dfs.c.o
+[186/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zcopy_to_ucol.c.o
+[187/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zdrop_row.c.o
+[188/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zpanel_dfs.c.o
+[189/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zpivotL.c.o
+[190/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zsnode_dfs.c.o
+[191/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_input_error.c.o
+[192/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_izmax1.c.o
+[193/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_mark_relax.c.o
+[194/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_memory.c.o
+[195/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_mmd.c.o
+[196/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_qselect.c.o
+[197/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_relax_snode.c.o
+[198/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scolumn_bmod.c.o
+[199/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scolumn_dfs.c.o
+[200/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scomplex.c.o
+[201/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scopy_to_ucol.c.o
+[202/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scsum1.c.o
+[203/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sdiagonal.c.o
+[204/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgscon.c.o
+[205/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsequ.c.o
+[206/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsisx.c.o
+[207/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsitrf.c.o
+[208/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsrfs.c.o
+[209/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgssv.c.o
+[210/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgssvx.c.o
+[211/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgstrf.c.o
+[212/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgstrs.c.o
+[213/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slacon2.c.o
+[214/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slangs.c.o
+[215/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slaqgs.c.o
+[216/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sldperm.c.o
+[217/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smach.c.o
+[218/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smemory.c.o
+[219/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smyblas2.c.o
+[220/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_coletree.c.o
+[221/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_ienv.c.o
+[222/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_preorder.c.o
+[223/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spanel_bmod.c.o
+[224/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spanel_dfs.c.o
+[225/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spivotL.c.o
+[226/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spivotgrowth.c.o
+[227/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spruneL.c.o
+[228/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadMM.c.o
+[229/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadhb.c.o
+[230/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadrb.c.o
+[231/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadtriple.c.o
+[232/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssnode_bmod.c.o
+[233/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssnode_dfs.c.o
+[234/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssp_blas2.c.o
+[235/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssp_blas3.c.o
+[236/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_superlu_timer.c.o
+[237/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sutil.c.o
+[238/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_util.c.o
+[239/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcolumn_bmod.c.o
+[240/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcolumn_dfs.c.o
+[241/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcopy_to_ucol.c.o
+[242/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zdiagonal.c.o
+[243/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgscon.c.o
+[244/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsequ.c.o
+[245/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsisx.c.o
+[246/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsitrf.c.o
+[247/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsrfs.c.o
+[248/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgssv.c.o
+[249/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgssvx.c.o
+[250/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgstrf.c.o
+[251/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgstrs.c.o
+[252/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlacon2.c.o
+[253/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlangs.c.o
+[254/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlaqgs.c.o
+[255/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zldperm.c.o
+[256/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zmemory.c.o
+[257/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zmyblas2.c.o
+[258/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpanel_bmod.c.o
+[259/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpanel_dfs.c.o
+[260/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpivotL.c.o
+[261/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpivotgrowth.c.o
+[262/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpruneL.c.o
+[263/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadMM.c.o
+[264/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadhb.c.o
+[265/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadrb.c.o
+[266/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadtriple.c.o
+[267/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsnode_bmod.c.o
+[268/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsnode_dfs.c.o
+[269/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsp_blas2.c.o
+[270/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsp_blas3.c.o
+[271/1276] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zutil.c.o
+[272/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_single.c.o
+[273/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_double.c.o
+[274/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_single_complex.c.o
+[275/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_double_complex.c.o
+[276/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_s_single.c.o
+[277/1276] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_s_double.c.o
+[278/1276] Generating 'scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so.p/_stats.c'
+[279/1276] Generating 'scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so.p/_ansari_swilk_statistics.c'
+[280/1276] Generating 'scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so.p/_sobol.c'
+[281/1276] Generating 'scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so.p/_qmc_cy.cpp'
+[282/1276] Generating 'scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/_biasedurn.cpp'
+[283/1276] Generating 'scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so.p/_stats_pythran.cpp'
+[284/1276] Generating 'scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so.p/_qmvnt_cy.cpp'
+[285/1276] Compiling C object scipy/stats/_levy_stable/lib_levyst.a.p/c_src_levyst.c.o
+[286/1276] Generating 'scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so.p/levyst.c'
+[287/1276] Generating 'scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/unuran_wrapper.c'
+[288/1276] Generating 'scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/rcont.c'
+[289/1276] Copying file scipy/fft/_duccfft/pyduccfft.cxx
+[290/1276] Generating 'scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so.p/_streams.c'
+[291/1276] Generating 'scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so.p/_mio_utils.c'
+[292/1276] Generating 'scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so.p/_mio5_utils.c'
+[293/1276] Compiling C++ object scipy/optimize/librectangular_lsap.a.p/rectangular_lsap_rectangular_lsap.cpp.o
+[294/1276] Compiling C object scipy/optimize/librootfind.a.p/Zeros_bisect.c.o
+[295/1276] Compiling C object scipy/optimize/librootfind.a.p/Zeros_brenth.c.o
+[296/1276] Compiling C object scipy/optimize/librootfind.a.p/Zeros_brentq.c.o
+[297/1276] Compiling C object scipy/optimize/librootfind.a.p/Zeros_ridder.c.o
+[298/1276] Generating 'scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so.p/_moduleTNC.c'
+[299/1276] Generating 'scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so.p/_group_columns.cpp'
+[300/1276] Generating 'scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so.p/_bglu_dense.c'
+[301/1276] Generating 'scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so.p/givens_elimination.c'
+[302/1276] Generating 'scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/_trlib.c'
+[303/1276] Generating 'scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so.p/_zeros.c'
+[304/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_HighsExternalApi.cpp.o
+[305/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_HighsExternalDeps.cpp.o
+[306/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_interfaces_highs_c_api.cpp.o
+[307/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_Filereader.cpp.o
+[308/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_FilereaderLp.cpp.o
+[309/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_FilereaderMps.cpp.o
+[310/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HMPSIO.cpp.o
+[311/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HMpsFF.cpp.o
+[312/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HighsIO.cpp.o
+[313/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_LoadOptions.cpp.o
+[314/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_LpReader.cpp.o
+[315/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_IpxWrapper.cpp.o
+[316/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_Highs.cpp.o
+[317/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsCallback.cpp.o
+[318/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsDebug.cpp.o
+[319/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsIis.cpp.o
+[320/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsDeprecated.cpp.o
+[321/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInfo.cpp.o
+[322/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInfoDebug.cpp.o
+[323/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInterface.cpp.o
+[324/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsLp.cpp.o
+[325/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsLpUtils.cpp.o
+[326/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsModelUtils.cpp.o
+[327/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsOptions.cpp.o
+[328/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsRanging.cpp.o
+[329/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsRunData.cpp.o
+[330/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolution.cpp.o
+[331/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolutionDebug.cpp.o
+[332/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolve.cpp.o
+[333/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsStatus.cpp.o
+[334/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCliqueTable.cpp.o
+[335/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsConflictPool.cpp.o
+[336/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCutGeneration.cpp.o
+[337/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCutPool.cpp.o
+[338/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDebugSol.cpp.o
+[339/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDomain.cpp.o
+[340/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDynamicRowMatrix.cpp.o
+[341/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsFeasibilityJump.cpp.o
+[342/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsGFkSolve.cpp.o
+[343/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsImplications.cpp.o
+[344/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsLpAggregator.cpp.o
+[345/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsLpRelaxation.cpp.o
+[346/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMachineSchedSeparator.cpp.o
+[347/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipSolver.cpp.o
+[348/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipSolverData.cpp.o
+[349/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipWorker.cpp.o
+[350/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsModkSeparator.cpp.o
+[351/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsNodeQueue.cpp.o
+[352/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsObjectiveFunction.cpp.o
+[353/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPathSeparator.cpp.o
+[354/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPrimalHeuristics.cpp.o
+[355/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPseudocost.cpp.o
+[356/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsRedcostFixing.cpp.o
+[357/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSearch.cpp.o
+[358/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSeparation.cpp.o
+[359/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSeparator.cpp.o
+[360/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsTableauSeparator.cpp.o
+[361/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsTransformedLp.cpp.o
+[362/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsHessian.cpp.o
+[363/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsHessianUtils.cpp.o
+[364/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsModel.cpp.o
+[365/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_parallel_HighsTaskExecutor.cpp.o
+[366/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_CupdlpWrapper.cpp.o
+[367/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_HiPdlpWrapper.cpp.o
+[368/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_linalg.cc.o
+[369/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_logger.cc.o
+[370/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_pdhg.cc.o
+[371/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_restart.cc.o
+[372/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_scaling.cc.o
+[373/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolve.cpp.o
+[374/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveAggregator.cpp.o
+[375/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveAnalysis.cpp.o
+[376/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveCliqueTable.cpp.o
+[377/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveColStuffing.cpp.o
+[378/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDependent.cpp.o
+[379/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDominatedCols.cpp.o
+[380/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDualFixing.cpp.o
+[381/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveEnumeration.cpp.o
+[382/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveFourierMotzkin.cpp.o
+[383/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveImpliedInts.cpp.o
+[384/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveInitialSweep.cpp.o
+[385/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveParallelRowsAndCols.cpp.o
+[386/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveProbing.cpp.o
+[387/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveProbingUtil.cpp.o
+[388/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveSparsify.cpp.o
+[389/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveStrengthenIneq.cpp.o
+[390/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveUtils.cpp.o
+[391/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveVarBndAggregation.cpp.o
+[392/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveZeroCostSingleton.cpp.o
+[393/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveTest.cpp.o
+[394/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HighsPostsolveStack.cpp.o
+[395/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HighsSymmetry.cpp.o
+[396/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrash.cpp.o
+[397/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrashUtil.cpp.o
+[398/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrashX.cpp.o
+[399/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_PresolveComponent.cpp.o
+[400/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_a_asm.cpp.o
+[401/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_a_quass.cpp.o
+[402/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_basis.cpp.o
+[403/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_QpAsmWrapper.cpp.o
+[404/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_quass.cpp.o
+[405/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_ratiotest.cpp.o
+[406/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_scaling.cpp.o
+[407/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkk.cpp.o
+[408/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkControl.cpp.o
+[409/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDebug.cpp.o
+[410/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDual.cpp.o
+[411/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualMulti.cpp.o
+[412/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualRHS.cpp.o
+[413/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualRow.cpp.o
+[414/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkInterface.cpp.o
+[415/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkPrimal.cpp.o
+[416/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplex.cpp.o
+[417/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexDebug.cpp.o
+[418/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNla.cpp.o
+[419/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaDebug.cpp.o
+[420/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaFreeze.cpp.o
+[421/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaProductForm.cpp.o
+[422/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexReport.cpp.o
+[423/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HighsSimplexAnalysis.cpp.o
+[424/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactor.cpp.o
+[425/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorDebug.cpp.o
+[426/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorExtend.cpp.o
+[427/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorRefactor.cpp.o
+[428/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorUtils.cpp.o
+[429/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HSet.cpp.o
+[430/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HVectorBase.cpp.o
+[431/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsAvailableMemory.cpp.o
+[432/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsDynamicLibrary.cpp.o
+[433/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsHash.cpp.o
+[434/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsLinearSumBounds.cpp.o
+[435/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsMatrixPic.cpp.o
+[436/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsMatrixUtils.cpp.o
+[437/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSolverSelect.cpp.o
+[438/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSort.cpp.o
+[439/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSparseMatrix.cpp.o
+[440/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsUtils.cpp.o
+[441/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_stringutil.cpp.o
+[442/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_linalg.c.o
+[443/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_proj.c.o
+[444/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_restart.c.o
+[445/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_scaling.c.o
+[446/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_solver.c.o
+[447/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_step.c.o
+[448/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_utils.c.o
+[449/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_factorize.c.o
+[450/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_get_factors.c.o
+[451/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_initialize.c.o
+[452/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_object.c.o
+[453/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_dense.c.o
+[454/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_for_update.c.o
+[455/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_sparse.c.o
+[456/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_update.c.o
+[457/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_build_factors.c.o
+[458/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_condest.c.o
+[459/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_dfs.c.o
+[460/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_factorize_bump.c.o
+[461/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_file.c.o
+[462/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_garbage_perm.c.o
+[463/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_initialize.c.o
+[464/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_internal.c.o
+[465/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_markowitz.c.o
+[466/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_matrix_norm.c.o
+[467/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_pivot.c.o
+[468/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_residual_test.c.o
+[469/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_setup_bump.c.o
+[470/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_singletons.c.o
+[471/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_dense.c.o
+[472/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_for_update.c.o
+[473/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_sparse.c.o
+[474/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_symbolic.c.o
+[475/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_triangular.c.o
+[476/1276] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_update.c.o
+[477/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basiclu_kernel.cc.o
+[478/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basiclu_wrapper.cc.o
+[479/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basis.cc.o
+[480/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_conjugate_residuals.cc.o
+[481/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_control.cc.o
+[482/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_crossover.cc.o
+[483/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_diagonal_precond.cc.o
+[484/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_forrest_tomlin.cc.o
+[485/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_guess_basis.cc.o
+[486/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_indexed_vector.cc.o
+[487/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_info.cc.o
+[488/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_ipm.cc.o
+[489/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_ipx_c.cc.o
+[490/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_iterate.cc.o
+[491/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver.cc.o
+[492/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver_basis.cc.o
+[493/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver_diag.cc.o
+[494/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_linear_operator.cc.o
+[495/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lp_solver.cc.o
+[496/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lu_factorization.cc.o
+[497/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lu_update.cc.o
+[498/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_maxvolume.cc.o
+[499/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_model.cc.o
+[500/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_normal_matrix.cc.o
+[501/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_sparse_matrix.cc.o
+[502/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_sparse_utils.cc.o
+[503/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_splitted_normal_matrix.cc.o
+[504/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_starting_basis.cc.o
+[505/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_symbolic_invert.cc.o
+[506/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_timer.cc.o
+[507/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_utils.cc.o
+[508/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_IpmData.cpp.o
+[509/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_FactorHighsSolver.cpp.o
+[510/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Control.cpp.o
+[511/1276] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Iterate.cpp.o

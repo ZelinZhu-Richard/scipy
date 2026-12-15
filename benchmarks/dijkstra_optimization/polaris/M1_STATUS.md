@@ -1,6 +1,6 @@
 # POLARIS-M1 checkpoint
 
-Updated 2026-12-15, during the first full-build batch. Owner: inherited
+Updated 2026-12-15 at 23:00 UTC, during the full-build batch. Owner: inherited
 GPT-6 Astra Pro authoring agent; provider API revision not exposed.
 
 ## Verified state
@@ -10,7 +10,9 @@ GPT-6 Astra Pro authoring agent; provider API revision not exposed.
   Only the four intended production paths and the historical dossier differ.
 - All four production paths remain unchanged in the M1 worktree.
 - Both ordinary Meson configurations passed with the same release options,
-  GCC/G++ 14.2, Python 3.12.16, NumPy 2.3.5, Cython 3.3.2 and scoped OpenBLAS.
+  GCC/G++ 14.2, Python 3.12.16, Cython 3.3.2 and scoped OpenBLAS. Meson selected
+  NumPy 2.2.4 C headers through system pkg-config; both runtimes use NumPy
+  2.3.5. These are distinct version fields in the final manifests.
   Current SciPy source requires C/C++/Cython; no Fortran compiler is required.
 - The historical primary class ASTs agree between old baseline and old
   candidate. Current primary class ASTs agree between current baseline and
@@ -31,25 +33,42 @@ GPT-6 Astra Pro authoring agent; provider API revision not exposed.
 
 Candidate source: `/workspace/scratch/0c12673a9383/scipy-m1`, branch
 `polaris/m1-20261215`. Candidate build: `../m1-build-candidate`; install target:
-`../m1-install-candidate`. Full compilation is active in tool session 65363,
-two jobs, CPU affinity 4-7. Its raw log is `results/candidate-build.log`.
+`../m1-install-candidate`. Complete installed-target compilation is active
+in tool session 89304, one job, CPU affinity 4-7. Its raw log is
+`results/candidate-installed-build-v2.log`.
 
 Baseline source: `/workspace/scratch/0c12673a9383/scipy-m1-baseline`, detached
 at the matched upstream parent. Baseline build: `../m1-build-baseline`;
-install target: `../m1-install-baseline`. Full compilation is active in tool
-session 5040, one job, CPU affinity 4-7. Its raw log is
-`results/baseline-build.log`. The three-job combined ceiling is retained.
-Each monitor records aggregate process-group RSS. The sum of recorded peaks
-will give a conservative bound for overlapping builds; no stronger unsampled
-memory guarantee is claimed.
+install target: `../m1-install-baseline`. Complete installed-target compilation
+is active in tool session 14253, two jobs, CPU affinity 4-7. Its raw log is
+`results/baseline-installed-build.log`. The three-job combined ceiling is
+retained. New per-group sampled stop thresholds are 1.5 GiB for candidate
+and 2.5 GiB for baseline. The sum of their final sampled peaks will give a
+conservative overlap bound; sampling cannot bound unsampled transient spikes.
 
-The initial batch started at 21:47:51 UTC and is limited to two hours. Source
+The original default-all sessions 65363/5040 were deliberately canceled after
+inspection found a second unused, uninstalled HiGHS archive. Tool cancellation
+ended the monitoring processes before their final RSS records were written.
+Their aggregate peak is unknown, so the original interval cannot establish
+compliance with the 4 GiB aggregate target. Original raw logs remain intact.
+
+The approved replacement selects all 111 installed targets, 116 installed
+outputs and their complete dependencies. It also retains the other default
+ancillary archive. The only omitted 237 commands build the unused second
+HiGHS archive; dependency queries show its sole consumer is phony `all`.
+Exact inventories and compressed command lists are retained. This is a full
+package build, not literal default Ninja-all completion. A first closure
+guard attempt rejected omission of the ancillary ILP64 archive before any
+compilation; its failure is retained, and the corrected selection includes it.
+
+The initial batch started at 21:47:51 UTC. The root campaign ceiling allows a
+concrete qualification extension until 01:42 UTC on 2026-12-16. Source
 changes, causal timings, full suite, full differential gate and final timing
 campaign are pending. No new optimization or speedup is claimed.
 
 ## Next action and gates
 
-Wait for each full compilation, then run its ordinary `meson install` into its
+Wait for each full compilation, then run ordinary `meson install --no-rebuild` into its
 separate prefix. Verify package and extension imports with
 `full_build_manifest.py`, run the complete installed csgraph suite including
 optional sparse coverage, and compare historical input hashes. Notify all

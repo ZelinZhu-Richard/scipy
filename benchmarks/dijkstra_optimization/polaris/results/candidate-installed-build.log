@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/compile_installed.py", line 83, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/compile_installed.py", line 49, in main
+    raise RuntimeError('Omission is not limited to the unused second HiGHS archive')
+RuntimeError: Omission is not limited to the unused second HiGHS archive

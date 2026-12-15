@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-12-15T22:59:51.830316+00:00",
+  "scope": "argument and raw-evidence validation; no performance inference",
+  "runner_sha256": "b14685024edda828a368e3eec1899151fd137d6538396da4700409c0ed7b38cd",
+  "analyzer_sha256": "4a5a66c2ca6c8feb2141dc72dd3753327b99ee1aa29d4cf0f4e86352c4fcd86a",
+  "initial_diagnostic_failure": {
+    "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+    "exit_code": 1,
+    "reason": "SciPy source-tree import guard; rerun from /tmp without changing analysis or production source"
+  },
+  "checks": [
+    {
+      "case": "existing valid timing record",
+      "status": "accepted"
+    },
+    {
+      "case": "empty blocks",
+      "status": "rejected",
+      "reason": "Process-block count differs from the protocol"
+    },
+    {
+      "case": "truncated block count",
+      "status": "rejected",
+      "reason": "Process-block count differs from the protocol"
+    },
+    {
+      "case": "empty case inventory",
+      "status": "rejected",
+      "reason": "Measured case inventory differs from the protocol"
+    },
+    {
+      "case": "missing sample",
+      "status": "rejected",
+      "reason": "Sample count differs from the protocol"
+    },
+    {
+      "case": "nonpositive sample",
+      "status": "rejected",
+      "reason": "Timing samples must be finite and positive"
+    },
+    {
+      "case": "nonfinite sample",
+      "status": "rejected",
+      "reason": "Timing samples must be finite and positive"
+    },
+    {
+      "case": "inconsistent elapsed",
+      "status": "rejected",
+      "reason": "Inconsistent elapsed and per-call timing"
+    },
+    {
+      "case": "duplicate sample implementation",
+      "status": "rejected",
+      "reason": "Sample order or implementation inventory differs"
+    },
+    {
+      "case": "--blocks 0",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--blocks -1",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--repeats 0",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--sample-time 0",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--sample-time nan",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--sample-time inf",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "--warmups -1",
+      "status": "rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "empty regex selection",
+      "status": "rejected without completion",
+      "exit_code": 1
+    }
+  ],
+  "status": "passed"
+}

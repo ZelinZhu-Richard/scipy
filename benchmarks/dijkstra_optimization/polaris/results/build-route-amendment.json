@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-12-15T23:01:26.810414+00:00",
+  "scope": "approved complete installed-target closure; not literal default Ninja all",
+  "authorization": "root approved identical installed-target closure after proving second HiGHS archive is uninstalled and has no installed-target consumers",
+  "source_changes": "none in the four production paths",
+  "initial_default_all_runs": [
+    {
+      "variant": "candidate",
+      "session": 65363,
+      "jobs": 2,
+      "per_group_stop_bytes": 4294967296,
+      "exit_code": 130,
+      "final_rss_record_available": false,
+      "log": "candidate-build.log"
+    },
+    {
+      "variant": "baseline",
+      "session": 5040,
+      "jobs": 1,
+      "per_group_stop_bytes": 1342177280,
+      "exit_code": 130,
+      "final_rss_record_available": false,
+      "log": "baseline-build.log"
+    }
+  ],
+  "initial_combined_peak": "unknown; tool cancellation ended monitors before final records",
+  "resumed_runs": [
+    {
+      "variant": "candidate",
+      "session": 89304,
+      "jobs": 1,
+      "per_group_stop_bytes": 1610612736,
+      "log": "candidate-installed-build-v2.log",
+      "final_record": "candidate-installed-build-v2.json"
+    },
+    {
+      "variant": "baseline",
+      "session": 14253,
+      "jobs": 2,
+      "per_group_stop_bytes": 2684354560,
+      "log": "baseline-installed-build.log",
+      "final_record": "baseline-installed-build.json"
+    }
+  ],
+  "rss_sample_period_seconds": 0.2,
+  "sum_resumed_sampled_stop_thresholds_bytes": 4294967296,
+  "joint_hard_cap_enforced": false,
+  "unsampled_spikes": "not bounded",
+  "retained_ancillary_archive": "scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a",
+  "only_omitted_archive": "subprojects/highs/highs/libhighs.a",
+  "omitted_commands_per_build": 237,
+  "selected_commands_per_build": 1039,
+  "installed_targets_per_build": 111,
+  "installed_outputs_per_build": 116,
+  "source_sha256": {
+    "compile_installed.py": "36ef75ea5f08318e26d61e370347ccdab27f087e33541b86634820da2f65d5db",
+    "run_limited.py": "605ecc2e0962683e0823367af7e8eae5500f9de5e6b8a3976c0c262e46b8593a"
+  }
+}

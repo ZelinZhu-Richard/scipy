@@ -1,0 +1,13 @@
+{
+  "initial_monitor_source_commit": "d9cfef0b457ddfbc0fece82c3380763875fa682a",
+  "initial_monitor_source_sha256": "8d069c597673f39e7d40ece764cb606db0fdf69fb55b6f9ab457d9e417435426",
+  "candidate_tool_session": 65363,
+  "baseline_tool_session": 5040,
+  "candidate_jobs": 2,
+  "baseline_jobs": 1,
+  "candidate_sampled_rss_stop_bytes": 4294967296,
+  "baseline_sampled_rss_stop_bytes": 1342177280,
+  "joint_hard_cap_enforced": false,
+  "authorized_aggregate_target_bytes": 4294967296,
+  "accounting": "After completion compare the sum of each build process-group sampled peak to the aggregate target; declare any excess. Monitor samples every0.2 seconds and cannot bound unsampled spikes."
+}

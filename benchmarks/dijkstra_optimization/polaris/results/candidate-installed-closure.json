@@ -1,0 +1,1379 @@
+{
+  "scope": "complete installed SciPy targets and their dependency closure; not default Ninja all",
+  "build_dir": "/workspace/scratch/0c12673a9383/m1-build-candidate",
+  "jobs": 1,
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/ninja",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "-j",
+    "1",
+    "scipy/_cyutility.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so",
+    "scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so",
+    "scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so",
+    "scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so",
+    "scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so",
+    "scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so",
+    "scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so",
+    "scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so",
+    "scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so",
+    "scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so",
+    "scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so",
+    "scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so",
+    "scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so",
+    "scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so",
+    "scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_blas_subroutines.h",
+    "scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_lapack_subroutines.h",
+    "scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/cython_blas.pxd",
+    "scipy/linalg/cython_blas.pyx",
+    "scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/linalg/cython_lapack.pxd",
+    "scipy/linalg/cython_lapack.pyx",
+    "scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so",
+    "scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so",
+    "scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so",
+    "scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so",
+    "scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so",
+    "scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so",
+    "scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so",
+    "scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so",
+    "scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/boost.npz",
+    "scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so",
+    "scipy/special/gsl.npz",
+    "scipy/special/local.npz",
+    "scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so",
+    "scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so",
+    "scipy/version.py",
+    "scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a"
+  ],
+  "target_inventory_sha256": "d199094aa616268240b4995b75aa1625edeca14f7d4015a6139e167797d5083c",
+  "installed_target_count": 111,
+  "installed_output_count": 116,
+  "retained_ancillary_targets": [
+    "scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a"
+  ],
+  "installed_targets": [
+    {
+      "name": "generate-version",
+      "id": "b917806@@generate-version@cus",
+      "type": "custom",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/version.py"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/version.py"
+      ]
+    },
+    {
+      "name": "_cyutility.cpython-312-x86_64-linux-gnu",
+      "id": "b917806@@_cyutility.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_cyutility.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_cyutility.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ccallback_c.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@_ccallback_c.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_test_ccallback.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@_test_ccallback.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_fpumode.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@_fpumode.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_test_deprecation_call.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@_test_deprecation_call.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_test_deprecation_def.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@_test_deprecation_def.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "messagestream.cpython-312-x86_64-linux-gnu",
+      "id": "12d0cdf@@messagestream.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_uarray.cpython-312-x86_64-linux-gnu",
+      "id": "9adb75d@@_uarray.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "cython_linalg",
+      "id": "b4ac6f0@@cython_linalg@cus",
+      "type": "custom",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_blas.pyx",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_lapack.pyx",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_blas.pxd",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_lapack.pxd",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_blas_subroutines.h",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_lapack_subroutines.h"
+      ],
+      "install_filename": [
+        null,
+        null,
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/cython_blas.pxd",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/cython_lapack.pxd",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "_fblas.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_fblas.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_flapack.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_flapack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_decomp_interpolative.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_decomp_interpolative.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_batched_linalg.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_batched_linalg.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_solve_toeplitz.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_solve_toeplitz.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "cython_blas.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@cython_blas.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "cython_lapack.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@cython_lapack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_decomp_update.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_decomp_update.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_internal_matfuncs.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_internal_matfuncs.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_cythonized_array_utils.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_linalg_pythran.cpython-312-x86_64-linux-gnu",
+      "id": "b4ac6f0@@_linalg_pythran.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_special_ufuncs.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_special_ufuncs.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_gufuncs.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_gufuncs.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_specfun.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_specfun.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ufuncs.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_ufuncs.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ufuncs_cxx.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ellip_harm_2.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@_ellip_harm_2.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "cython_special.cpython-312-x86_64-linux-gnu",
+      "id": "2b7445d@@cython_special.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_data_boost",
+      "id": "2b7445d@@_data_boost@cus",
+      "type": "custom",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/boost.npz"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/tests/data/boost.npz"
+      ]
+    },
+    {
+      "name": "_data_gsl",
+      "id": "2b7445d@@_data_gsl@cus",
+      "type": "custom",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/gsl.npz"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/tests/data/gsl.npz"
+      ]
+    },
+    {
+      "name": "_data_local",
+      "id": "2b7445d@@_data_local@cus",
+      "type": "custom",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/special/local.npz"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/special/tests/data/local.npz"
+      ]
+    },
+    {
+      "name": "_csparsetools.cpython-312-x86_64-linux-gnu",
+      "id": "f5a47e1@@_csparsetools.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_sparsetools.cpython-312-x86_64-linux-gnu",
+      "id": "c534037@@_sparsetools.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/_sparsetools.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_flow.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_flow.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_matching.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_matching.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_min_spanning_tree.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_min_spanning_tree.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_reordering.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_reordering.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_tools.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_tools.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_shortest_path.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_shortest_path.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_traversal.cpython-312-x86_64-linux-gnu",
+      "id": "4d7916c@@_traversal.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_propack.cpython-312-x86_64-linux-gnu",
+      "id": "3ea1edd@@_propack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/linalg/_propack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_superlu.cpython-312-x86_64-linux-gnu",
+      "id": "2449d94@@_superlu.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_arpacklib.cpython-312-x86_64-linux-gnu",
+      "id": "ea3051f@@_arpacklib.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_stats.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_stats.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_sobol.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_sobol.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_qmc_cy.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_qmc_cy.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_biasedurn.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_biasedurn.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_stats_pythran.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_stats_pythran.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_qmvnt_cy.cpython-312-x86_64-linux-gnu",
+      "id": "a8234ed@@_qmvnt_cy.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "levyst.cpython-312-x86_64-linux-gnu",
+      "id": "c7b8244@@levyst.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "unuran_wrapper.cpython-312-x86_64-linux-gnu",
+      "id": "a915d02@@unuran_wrapper.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "rcont.cpython-312-x86_64-linux-gnu",
+      "id": "b039961@@rcont.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "pyduccfft.cpython-312-x86_64-linux-gnu",
+      "id": "e39300a@@pyduccfft.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_streams.cpython-312-x86_64-linux-gnu",
+      "id": "69c5c95@@_streams.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_mio_utils.cpython-312-x86_64-linux-gnu",
+      "id": "69c5c95@@_mio_utils.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_mio5_utils.cpython-312-x86_64-linux-gnu",
+      "id": "69c5c95@@_mio5_utils.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_fmm_core.cpython-312-x86_64-linux-gnu",
+      "id": "7c5c9e0@@_fmm_core.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_direct.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_direct.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_minpack.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_minpack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_lsap.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_lsap.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_zeros.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_zeros.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_lbfgsb.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_lbfgsb.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_moduleTNC.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_moduleTNC.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_pava_pybind.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_pava_pybind.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_biteopt.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_biteopt.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_group_columns.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_group_columns.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_bglu_dense.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_bglu_dense.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_slsqplib.cpython-312-x86_64-linux-gnu",
+      "id": "d67b088@@_slsqplib.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "givens_elimination.cpython-312-x86_64-linux-gnu",
+      "id": "8c4d8e7@@givens_elimination.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_trlib.cpython-312-x86_64-linux-gnu",
+      "id": "1975649@@_trlib.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_zeros.cpython-312-x86_64-linux-gnu",
+      "id": "d4db36c@@_zeros.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_core.cpython-312-x86_64-linux-gnu",
+      "id": "3a1f419@@_core.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_highs_options.cpython-312-x86_64-linux-gnu",
+      "id": "3a1f419@@_highs_options.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_qhull.cpython-312-x86_64-linux-gnu",
+      "id": "6f8945f@@_qhull.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ckdtree.cpython-312-x86_64-linux-gnu",
+      "id": "6f8945f@@_ckdtree.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_voronoi.cpython-312-x86_64-linux-gnu",
+      "id": "6f8945f@@_voronoi.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_distance_wrap.cpython-312-x86_64-linux-gnu",
+      "id": "c23b9db@@_distance_wrap.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_distance_pybind.cpython-312-x86_64-linux-gnu",
+      "id": "c23b9db@@_distance_pybind.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_hausdorff.cpython-312-x86_64-linux-gnu",
+      "id": "c23b9db@@_hausdorff.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rotation_cy.cpython-312-x86_64-linux-gnu",
+      "id": "c5dec40@@_rotation_cy.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rigid_transform_cy.cpython-312-x86_64-linux-gnu",
+      "id": "c5dec40@@_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_hierarchy.cpython-312-x86_64-linux-gnu",
+      "id": "daf3e02@@_hierarchy.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu",
+      "id": "daf3e02@@_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_vq.cpython-312-x86_64-linux-gnu",
+      "id": "1cd4c71@@_vq.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "convolve.cpython-312-x86_64-linux-gnu",
+      "id": "4fe46e9@@convolve.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_quadpack.cpython-312-x86_64-linux-gnu",
+      "id": "c56b1b6@@_quadpack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_odepack.cpython-312-x86_64-linux-gnu",
+      "id": "c56b1b6@@_odepack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_vode.cpython-312-x86_64-linux-gnu",
+      "id": "c56b1b6@@_vode.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_dop.cpython-312-x86_64-linux-gnu",
+      "id": "c56b1b6@@_dop.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_test_multivariate.cpython-312-x86_64-linux-gnu",
+      "id": "c56b1b6@@_test_multivariate.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_sigtools.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_sigtools.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_max_len_seq_inner.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_peak_finding_utils.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_peak_finding_utils.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_sosfilt.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_sosfilt.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_upfirdn_apply.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_upfirdn_apply.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_spline.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_spline.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_fftconv.cpython-312-x86_64-linux-gnu",
+      "id": "fcd24e1@@_fftconv.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_interpnd.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_interpnd.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ppoly.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_ppoly.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rgi_cython.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_rgi_cython.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_dierckx.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_dierckx.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_fitpack.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_fitpack.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rbfinterp_pythran.cpython-312-x86_64-linux-gnu",
+      "id": "1894a5f@@_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu",
+      "id": "86279b4@@_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_nd_image.cpython-312-x86_64-linux-gnu",
+      "id": "69f5f79@@_nd_image.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ni_label.cpython-312-x86_64-linux-gnu",
+      "id": "69f5f79@@_ni_label.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_rank_filter_1d.cpython-312-x86_64-linux-gnu",
+      "id": "69f5f79@@_rank_filter_1d.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_ctest.cpython-312-x86_64-linux-gnu",
+      "id": "69f5f79@@_ctest.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so"
+      ]
+    },
+    {
+      "name": "_cytest.cpython-312-x86_64-linux-gnu",
+      "id": "69f5f79@@_cytest.cpython-312-x86_64-linux-gnu.so@sha",
+      "type": "shared module",
+      "filename": [
+        "/workspace/scratch/0c12673a9383/m1-build-candidate/scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "install_filename": [
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so"
+      ]
+    }
+  ],
+  "closure_command_count": 1039,
+  "closure_commands_sha256": "079a5095619c12f4f8790f9f2b5ff86309b2e17caa8bd7651337ad0b8de8c2cd",
+  "closure_commands_file": "benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure.commands.txt.gz",
+  "omitted_command_count": 237,
+  "omitted_archive": "subprojects/highs/highs/libhighs.a",
+  "omitted_archive_installed": false,
+  "omitted_archive_consumers": [
+    "all"
+  ],
+  "omitted_commands_file": "benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure.omitted-commands.txt.gz",
+  "status": "running"
+}

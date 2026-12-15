@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python",
+    "-c",
+    "import time; time.sleep(5)"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T22:33:07.147646+00:00",
+  "finished_utc": "2026-12-15T22:33:07.792307+00:00",
+  "wall_seconds": 0.644669753000926,
+  "exit_code": -15,
+  "peak_sampled_aggregate_rss_bytes": 5767168,
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 4294967296,
+  "timeout_seconds": 0.5,
+  "termination_reason": "wall-time ceiling exceeded",
+  "child_user_cpu_seconds": 0.023943,
+  "child_system_cpu_seconds": 0.03572,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/monitor-timeout-smoke.log"
+}

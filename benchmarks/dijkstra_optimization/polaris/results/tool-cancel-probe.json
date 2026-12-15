@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-15T22:37:30.180197+00:00",
+  "tool_session": 26903,
+  "cancellation_exit_code": 130,
+  "child_used_new_session": true,
+  "child_marker_present_after_delay": false,
+  "monitor_final_record_present": false,
+  "scope": "Observed tool cancellation behavior in this runtime; not a guarantee for arbitrary external process supervisors"
+}

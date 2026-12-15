@@ -7,11 +7,59 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import statistics
 
 import numpy as np
 import scipy
 from scipy.stats import t
+
+
+def validate_record(raw):
+    """Reject truncated or malformed timing evidence before computing effects."""
+    if raw.get('run_complete') is not True:
+        raise ValueError('Incomplete benchmark run')
+    arguments = raw['arguments']
+    if arguments.get('inventory_only'):
+        raise ValueError('An input inventory is not timing evidence')
+    count, repeats = arguments['blocks'], arguments['repeats']
+    if type(count) is not int or count < 1 or type(repeats) is not int or repeats < 1:
+        raise ValueError('Expected positive block and sample counts')
+    blocks = raw['blocks']
+    if len(blocks) != count:
+        raise ValueError('Process-block count differs from the protocol')
+    pattern = re.compile(arguments['case_regex']) if arguments.get('case_regex') else None
+    inventory = blocks[0]['metadata']['baseline']['inventory']
+    expected = [case for case in inventory if pattern is None or pattern.search(case)]
+    if not expected or len(set(expected)) != len(expected):
+        raise ValueError('Expected a nonempty, unique case inventory')
+    names = set(blocks[0]['metadata'])
+    if not {'baseline', 'candidate'} <= names or names - {'baseline', 'candidate', 'previous'}:
+        raise ValueError('Unexpected implementation inventory')
+    for index, block in enumerate(blocks):
+        if block['index'] != index or set(block['metadata']) != names:
+            raise ValueError('Process-block implementation inventory differs')
+        if any(value['inventory'] != inventory for value in block['metadata'].values()):
+            raise ValueError('Worker case inventories differ')
+        if [row['case'] for row in block['cases']] != expected:
+            raise ValueError('Measured case inventory differs from the protocol')
+        for row in block['cases']:
+            if len(row['samples']) != repeats:
+                raise ValueError('Sample count differs from the protocol')
+            for repeat, pair in enumerate(row['samples']):
+                if pair['repeat'] != repeat or sorted(pair['order']) != sorted(names):
+                    raise ValueError('Sample order or implementation inventory differs')
+                for name in names:
+                    sample = pair[name]
+                    number = sample['number']
+                    if type(number) is not int or number < 1:
+                        raise ValueError('Invalid timed-call count')
+                    elapsed, per_call = sample['elapsed_seconds'], sample['seconds_per_call']
+                    if not (math.isfinite(elapsed) and elapsed > 0 and
+                            math.isfinite(per_call) and per_call > 0):
+                        raise ValueError('Timing samples must be finite and positive')
+                    if not math.isclose(elapsed / number, per_call, rel_tol=1e-12):
+                        raise ValueError('Inconsistent elapsed and per-call timing')
 
 
 def interval(values):
@@ -38,8 +86,9 @@ def main():
     if args.output.exists():
         parser.error('refusing to overwrite evidence')
     raw = json.loads(args.input.read_text())
-    if not raw.get('run_complete'):
-        raise RuntimeError('Incomplete benchmark run')
+    validate_record(raw)
+    if args.pilot and len(raw['blocks']) != 4:
+        raise ValueError('The preregistered precision pilot requires four process pairs')
     effects = {}
     for block in raw['blocks']:
         for row in block['cases']:
@@ -55,6 +104,7 @@ def main():
               'raw_sha256': hashlib.sha256(args.input.read_bytes()).hexdigest(),
               'analysis_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'analysis_dependencies': {'numpy': np.__version__, 'scipy': scipy.__version__},
+              'point_estimator': 'geometric mean of paired process-mean candidate/reference time ratios',
               'interval_method': 'one-sided 95% Student-t on process-pair mean log time ratios',
               'bootstrap': '10000 process-pair resamples; seed 20261215; sensitivity only',
               'familywise_claim': False,

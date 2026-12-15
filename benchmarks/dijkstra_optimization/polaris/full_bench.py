@@ -286,7 +286,11 @@ def summarize(record):
                 if all(key in row for row in selected):
                     groups[group]['geometric_mean_' + key] = math.exp(
                         statistics.mean(math.log(row[key]) for row in selected))
-    return {'per_case': per_case, 'groups': groups}
+    return {
+        'per_case_estimator': 'ratio of median process mean call times',
+        'aggregate_estimator': 'equally weighted geometric mean of per-case speedups',
+        'per_case': per_case, 'groups': groups,
+    }
 
 
 def main():
@@ -313,6 +317,16 @@ def main():
     args = parser.parse_args()
     if args.worker:
         return worker_main(args)
+    if args.blocks < 1 or args.repeats < 1:
+        parser.error('--blocks and --repeats must be positive')
+    if not math.isfinite(args.sample_time) or args.sample_time <= 0:
+        parser.error('--sample-time must be finite and positive')
+    if args.warmups < 0:
+        parser.error('--warmups must be nonnegative')
+    try:
+        pattern = re.compile(args.case_regex) if args.case_regex else None
+    except re.error as error:
+        parser.error(f'invalid --case-regex: {error}')
     if args.output is None:
         parser.error('--output is required')
     if args.output.exists():
@@ -344,7 +358,6 @@ def main():
         if path:
             record['build_manifests'][name] = json.loads(path.read_text())
     atomic_json(args.output, record)
-    pattern = re.compile(args.case_regex) if args.case_regex else None
     for block_index in range(1 if args.inventory_only else args.blocks):
         names = ('baseline',) if args.inventory_only else ('baseline', 'candidate')
         if args.previous_site and not args.inventory_only:
@@ -361,13 +374,15 @@ def main():
                 if metadata[name]['extension_path'] != expected['extension_path']:
                     raise AssertionError(f'{name} imported extension path changed')
             cases = metadata['baseline']['inventory']
-            if not args.inventory_only and cases != metadata['candidate']['inventory']:
+            if any(value['inventory'] != cases for value in metadata.values()):
                 raise AssertionError('Case inventories differ')
+            selected = [(index, label) for index, label in enumerate(cases)
+                        if pattern is None or pattern.search(label)]
+            if not selected:
+                raise ValueError('--case-regex selected no benchmark cases')
             block = {'index': block_index, 'metadata': metadata, 'cases': []}
             record['blocks'].append(block)
-            for index, label in enumerate(cases):
-                if pattern and not pattern.search(label):
-                    continue
+            for index, label in selected:
                 setup = {name: worker.call('setup', index=index,
                                           check=not args.inventory_only)
                          for name, worker in workers.items()}
