@@ -103,11 +103,19 @@ memory behavior. Reject a hypothesis if the ablation removes no relevant
 cost, violates semantics, or causes an adverse neighboring regression.
 No production source change occurs before baseline/pilot evidence.
 
-Required targets are approximately 10x primary aggregate reproduction and
-the material regression bound. Existing 100x/1000x structural gains are
+The required primary target is at least 10x geometric-mean speedup across all
+24 equally weighted primary cases. A result below 10x does not pass, including
+a near miss. Report process-block uncertainty separately and keep an interval
+that crosses the threshold visible. The material regression bound is also a
+required target. Existing 100x/1000x structural gains are
 reproduction targets, not new discoveries. New positive-weight 10x or primary
 25-50x gains are stretch hypotheses requiring measured headroom. Required
 output is 8kn logical bytes for k rows and n vertices; physical bandwidth
 arguments must include the actual materialization endpoint and state their
 assumptions. Stop optional tuning after this finite campaign or the batch
 ceiling, preserve an exact resumable checkpoint and do not weaken gates.
+
+Source file and binary SHA-256 values are authoritative evidence identities.
+Publication may create different Git commit metadata; a published commit must
+resolve to the same assessed source tree and source hashes before its gates
+are reused. A commit label alone never proves that a measured binary matches.
