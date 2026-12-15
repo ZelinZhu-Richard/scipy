@@ -472,6 +472,9 @@ scipy-doctest = ">=2.2"
 linkify-it-py = "*"
 make = "*"
 
+[feature.docs.target.unix.dependencies]
+zip = "*"
+
 
 [feature.docs.tasks.docs]
 cmd = "spin docs --no-build"
@@ -508,7 +511,6 @@ description = "Launch IPython"
 [feature.ipython-cpu-task.tasks.ipython-cpu]
 cmd = "spin ipython --build-dir=build-cpu --no-build"
 depends-on = "build-cpu"
-env.SCIPY_ARRAY_API = "1"
 description = "Launch IPython (array-api-cpu env)"
 
 
