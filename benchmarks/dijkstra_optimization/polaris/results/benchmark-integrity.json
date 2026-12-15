@@ -1,0 +1,46 @@
+{
+  "snapshots": {
+    "historical_baseline": {
+      "revision": "9b093b82af8ffbc0ef8256af5ef57482c46e8926",
+      "module_sha256": "87e66fe3fa68180996e273d08221ef6c1a6ad595d377f2f453d14e718c3187ec",
+      "primary_class_sha256": {
+        "Dijkstra": "634fb88dc785cf7ffa3b21caaa034a3e6a4b8d7c1f6d515e8bac8c6c723dcbb5",
+        "DijkstraDensity": "b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94"
+      }
+    },
+    "historical_candidate": {
+      "revision": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+      "module_sha256": "60cc40a45a940da8ca9010dc6e15f0ce6d3cb34a8ba7027c2127340d8fe8b07f",
+      "primary_class_sha256": {
+        "Dijkstra": "634fb88dc785cf7ffa3b21caaa034a3e6a4b8d7c1f6d515e8bac8c6c723dcbb5",
+        "DijkstraDensity": "b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94"
+      }
+    },
+    "current_baseline": {
+      "revision": "18418aeb2af9430bf4ef8c644202b8bb48d5f73e",
+      "module_sha256": "e56803811df645ffd185c0c41bfd8a1608cb610a98a8c7e5b55b5df7526f266d",
+      "primary_class_sha256": {
+        "Dijkstra": "af9a2e1193a26fd9f89bde0db7fe948dd489621a0c3b50a765c1f14ce16db26d",
+        "DijkstraDensity": "b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94"
+      }
+    },
+    "current_candidate": {
+      "revision": "7c5b12b5315e94d0c35f8b79400e0ff2d51a1659",
+      "module_sha256": "dc45f966925efa63b043b47d6dd277d668ad2cf5c9a58582cd98dc6cbfd661f2",
+      "primary_class_sha256": {
+        "Dijkstra": "af9a2e1193a26fd9f89bde0db7fe948dd489621a0c3b50a765c1f14ce16db26d",
+        "DijkstraDensity": "b1d29eca5dfc4d9a6d6a66afc39e986f113ebf8b732a215e9251fcfa4aa71e94"
+      }
+    }
+  },
+  "historical_primary_equal": true,
+  "current_primary_equal": true,
+  "historical_vs_current_primary_equal": false,
+  "difference": "Dijkstra.setup random_state=42 -> rng=42; different RNG families",
+  "qualification_generator": "historical_candidate",
+  "required_case_counts": {
+    "primary": 24,
+    "additional": 64,
+    "all": 88
+  }
+}

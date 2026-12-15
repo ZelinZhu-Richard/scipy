@@ -1,0 +1,4084 @@
+{
+  "started_utc": "2026-12-15T21:55:35.423061+00:00",
+  "driver_sha256": "7ed3addeb46d03ebc7f0597266d2a07f0d0d0f078d2ede2c2976342d11085391",
+  "arguments": {
+    "worker": false,
+    "site": null,
+    "baseline_site": null,
+    "candidate_site": null,
+    "benchmark_ref": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+    "output": "benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117-v2.json",
+    "blocks": 3,
+    "repeats": 3,
+    "sample_time": 0.05,
+    "warmups": 2,
+    "cpu": 6,
+    "case_regex": null,
+    "inventory_only": true
+  },
+  "run_complete": true,
+  "blocks": [
+    {
+      "index": 0,
+      "metadata": {
+        "baseline": {
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+          "executable": "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+          "scipy_version": "1.17.0",
+          "scipy_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/__init__.py",
+          "extension_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+          "extension_sha256": "c4ea24c7e0e9814b3a599db9b1a0bdae83dda19e650684ec619ccecc2f7f8495",
+          "benchmark_ref": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+          "benchmark_sha256": "60cc40a45a940da8ca9010dc6e15f0ce6d3cb34a8ba7027c2127340d8fe8b07f",
+          "driver_sha256": "7ed3addeb46d03ebc7f0597266d2a07f0d0d0f078d2ede2c2976342d11085391",
+          "packages": {
+            "numpy": "2.3.5",
+            "Cython": "3.3.2",
+            "meson": "1.12.1",
+            "meson-python": "0.22.1",
+            "pybind11": "3.1.0",
+            "pythran": "0.19.0",
+            "scipy-openblas32": "0.3.34.481.6",
+            "sparse": "0.19.3",
+            "numba": "0.68.1"
+          },
+          "affinity": [
+            6
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          },
+          "inventory": [
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+            "DijkstraSparse.time_min_only(kind='random', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+            "DijkstraSparse.time_single_source(kind='random', weights='random')",
+            "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_min_only(kind='star', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+            "DijkstraSparse.time_single_source(kind='star', weights='random')",
+            "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+            "DijkstraDuplicateSources.time_min_only(repeats=1)",
+            "DijkstraDuplicateSources.time_min_only(repeats=16)",
+            "DijkstraDuplicateSources.time_min_only(repeats=256)",
+            "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+            "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+            "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+            "DijkstraUnitFrontier.time_multiple_sources(degree=2048)",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='connected')",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='disconnected')",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='positive')",
+            "DijkstraWideKeys.time_multiple_sources(dominant_leaves=100000)",
+            "DijkstraWideKeys.time_single_source(dominant_leaves=100000)",
+            "DijkstraForests.time_multiple_sources(kind='chain')",
+            "DijkstraForests.time_multiple_sources(kind='random_tree')",
+            "DijkstraForests.time_multiple_sources(kind='disconnected')",
+            "DijkstraForests.time_multiple_sources(kind='cycle')",
+            "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=inf)",
+            "DijkstraIndexNormalization.time_min_only(kind='nonnegative')",
+            "DijkstraIndexNormalization.time_min_only(kind='mixed')"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "bool",
+                    "sha256": "5637cafabd46e6c5b12c9e68bb80556abebe5304de9a7da2571753c782f83933"
+                  },
+                  "indices": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8e2852acf854a3ca107330eebb190aa0a414da3153e43cd2d76f0d81310d36"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8bf264c9d210c66657fcdea906eb06e3dbba0db13cdaa999eaea256f4757ff"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "12d73bbb9f3f851f19a082a3bcf02a417a710ab68e650b2c9c5968d54da8a4de"
+                  },
+                  "indices": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "9d3a1407cc23ec73ebd55c00e6cdf9413230fd8fc53ba28ffbbbb5de1bbc9b33"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int64",
+                    "sha256": "b45fc9d15351334c6f5446e62991af012b126ec52b610ed10102120df76b6126"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "bool",
+                    "sha256": "5637cafabd46e6c5b12c9e68bb80556abebe5304de9a7da2571753c782f83933"
+                  },
+                  "indices": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8e2852acf854a3ca107330eebb190aa0a414da3153e43cd2d76f0d81310d36"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8bf264c9d210c66657fcdea906eb06e3dbba0db13cdaa999eaea256f4757ff"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "12d73bbb9f3f851f19a082a3bcf02a417a710ab68e650b2c9c5968d54da8a4de"
+                  },
+                  "indices": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "9d3a1407cc23ec73ebd55c00e6cdf9413230fd8fc53ba28ffbbbb5de1bbc9b33"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int64",
+                    "sha256": "b45fc9d15351334c6f5446e62991af012b126ec52b610ed10102120df76b6126"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "bool",
+                    "sha256": "36b16d9dd4ce776a6905244a89003d58b511b4fa2041b1163577bd0cccf7cefd"
+                  },
+                  "indices": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e2b682e2222d242f16acb77c5b4666a17dcf823a4924f39ddef167ec98067431"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d961c52527b015f7754256f2777ea2aeab6935b503e327f341298ad400b9814d"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "2ae8f7596961bd262bd69084a9824f65e228772e25d0ba38502e6380be8af926"
+                  },
+                  "indices": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "6d69bdc6b42f47c2a57b5673c68aed247234b7c60d89eb7ab1ce7894a9f27d48"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int64",
+                    "sha256": "f4c7001ff1e6e70d948c0240c04904d828178eb6beb52342639291319c7be804"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "bool",
+                    "sha256": "36b16d9dd4ce776a6905244a89003d58b511b4fa2041b1163577bd0cccf7cefd"
+                  },
+                  "indices": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e2b682e2222d242f16acb77c5b4666a17dcf823a4924f39ddef167ec98067431"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d961c52527b015f7754256f2777ea2aeab6935b503e327f341298ad400b9814d"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "2ae8f7596961bd262bd69084a9824f65e228772e25d0ba38502e6380be8af926"
+                  },
+                  "indices": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "6d69bdc6b42f47c2a57b5673c68aed247234b7c60d89eb7ab1ce7894a9f27d48"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int64",
+                    "sha256": "f4c7001ff1e6e70d948c0240c04904d828178eb6beb52342639291319c7be804"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "bool",
+                    "sha256": "3b5f3f85d6439a5f2413a4cf15f94ba18da40a47dea843ecf0970d0422924f8e"
+                  },
+                  "indices": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1b28ff792b82ab4162748ad216d46a6aff5926eeb0c8af2016be04d60bfe3c0c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a5fe67621603e083ae3aefb61879d910982c664dff95cdf4fcadf971d2f5fca"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "4aeb1a1938211945fbc18903c031100b180e6dd83c98e80bf859ee94897b0ab5"
+                  },
+                  "indices": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "357118d93a3475639b4eab90c20f66521af2b6c776a99ceaad78e58778b0ca17"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int64",
+                    "sha256": "739a8de3d7e09a173b2806ea7d33f27c0a432bb4ec2978ff17bc365c0bd06490"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "bool",
+                    "sha256": "3b5f3f85d6439a5f2413a4cf15f94ba18da40a47dea843ecf0970d0422924f8e"
+                  },
+                  "indices": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1b28ff792b82ab4162748ad216d46a6aff5926eeb0c8af2016be04d60bfe3c0c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a5fe67621603e083ae3aefb61879d910982c664dff95cdf4fcadf971d2f5fca"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "4aeb1a1938211945fbc18903c031100b180e6dd83c98e80bf859ee94897b0ab5"
+                  },
+                  "indices": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "357118d93a3475639b4eab90c20f66521af2b6c776a99ceaad78e58778b0ca17"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int64",
+                    "sha256": "739a8de3d7e09a173b2806ea7d33f27c0a432bb4ec2978ff17bc365c0bd06490"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      10
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5ef37d71ca77e64915e504d163ec42b31055122d52e67948b778e26ab1887b3"
+                  },
+                  "indices": {
+                    "shape": [
+                      10
+                    ],
+                    "dtype": "int32",
+                    "sha256": "679c93646ec53290d61254060a3a51f319f0d8257f54caa70bdc6b9e273a2d77"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "07cfa439e66a5be05ac655873de93c6aea2d0f7c422ba5520ccc11b0953eb3c2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      30
+                    ],
+                    "dtype": "float64",
+                    "sha256": "1f960bf9720c39496fb957892ca98321bb4a4ce8f1e63602072c65f91f899d37"
+                  },
+                  "indices": {
+                    "shape": [
+                      30
+                    ],
+                    "dtype": "int32",
+                    "sha256": "88f02cd7f161d3ac2f4c9294c6b99a2c91a3f61bdd6f7084553e14c366c27221"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "6fe469f47acd32fe7cf6fe6549e51d3d6c110ab505af3bd52436817ce5bb558c"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      50
+                    ],
+                    "dtype": "float64",
+                    "sha256": "31935e47abc7aa62756338ba81a4918ad7975b665c509d26fd84151f5e5a1272"
+                  },
+                  "indices": {
+                    "shape": [
+                      50
+                    ],
+                    "dtype": "int32",
+                    "sha256": "2ad6f9b2a8751de77ae459b18669a03dadf97869012ef36a45f52ac864ad3a9d"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0b0f223f59df67d76a1f42c43d56bc6cea89b09fd129d24675c5eb95a009ba8d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      90
+                    ],
+                    "dtype": "float64",
+                    "sha256": "46c8ac7dfef801eee84454e5738b162e7e3a6f61a3e36661cef652e146ceebbc"
+                  },
+                  "indices": {
+                    "shape": [
+                      90
+                    ],
+                    "dtype": "int32",
+                    "sha256": "4cbb1aaf5f78789c65dd2f395829e18049ef872a04f00230416c894e71f6b124"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3e7b3773b2d67ea3ec9b180cfd6d3a756721ab1c926df263f2f048e16343f527"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      1000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f2a2a9d34619bb867b83ad4ce173a6171af065110379776536ba3aa6343e31f3"
+                  },
+                  "indices": {
+                    "shape": [
+                      1000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "963067e0656d3d8887e4aa5843778be8b8998c2af37f6ba35aab61be70c38524"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "19e20173b4b8bad87ff69f1caf0ea7688e918f7ada7ced27e9f63777b381dd93"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      3000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "c9f4467a2bb3ce0a9bcfdaa09259ad6c54b938abdc924b1a887faab466bc55df"
+                  },
+                  "indices": {
+                    "shape": [
+                      3000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3f953515c34c6e1fd7ed1cf24f5913cca19a4aea181306b260d38eda2e709b89"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ce0ef105610686f60a594f68b9270925c3a111df436b433181fd2d9df1dcc442"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      5000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "4dfbcec6305368f19657129ea8ccda357b4b2e74abe03457649e085f789df295"
+                  },
+                  "indices": {
+                    "shape": [
+                      5000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d63042b3201093ee096eed5bf68b83ac5460c3e2d172dbffb79f65d270f67a4a"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f6172ecde98829a9c2bbb691e86135425c96c1329ba80aa56ea26851aebf17fb"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      9000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8b5408837b53897a48a732ae1267e50bd6bd1bbfc577d27aef8793ab386f3b18"
+                  },
+                  "indices": {
+                    "shape": [
+                      9000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "87925372956cf4815c8febf59b9ae89c9f8f44300bf1d2f326239424a277277b"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1e05971354a02b3332e27b4ed4bc9f3be1854459c1999d1245e2f1445cd3de87"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "5e793d082ca857d6465233d2f9fecae51808cf54f725a7b4082b5d56fb8d0529"
+                  },
+                  "indices": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f128848dce6d4e8e18bc3fee020ee459a03949f64defb76284b10696a979402d"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "570738f97592055779e4d8dfe9256fb84057e1a600d53702b32b1417a762099f"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      300000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "4126c0f5ec622f537a881c7f8e7d7858642e2cd8c5b9b82092c47e87ff9b9ad5"
+                  },
+                  "indices": {
+                    "shape": [
+                      300000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "92cdbd76e437c57f9994cd0ac2fd50c8286f7bdd9ae9a546d7890b2dbbb9aac9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "31edc9537ae8b38cf47d66bb7af1a55f3867d80436134e598ebf1ff3c121c795"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      500000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8987fd3ad489a96be514460c11d3417f0a68403dcaab5d7038f9e46d538ee559"
+                  },
+                  "indices": {
+                    "shape": [
+                      500000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "b2e61b52617252a29f93f65bbd58dedb8686d991ec1b45dc5a7b1a6297228390"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "02ff0076b15ddffa2356e26ad13a0ecdc66af2d3ba3d82eeabb0a1f73f737e75"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      900000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "1f3af38574149f0b6807b7cb47dd7cf5c707ccb7103f33df4689a535beb7e95c"
+                  },
+                  "indices": {
+                    "shape": [
+                      900000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a6899b810fe3180b8a477d36adf06f17532a300e1d735548b210e265ffe6393"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3068cfb5cf9f92b884ca197340d9cbd884ca646b141a9760b96074d6e47fde6f"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    2
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b7c79f6ac5648bd25585ee498949c3983cfdb5be1d7dcd36ad51678b7c4e9b32"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=16)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=16)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    32
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fa4bc0ea84cc8ef18d5026627a63ed8ea53142e73e4b3ddfcd2992b8e3a18a69"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=256)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=256)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    512
+                  ],
+                  "dtype": "int32",
+                  "sha256": "29f03338599dd8cd8525320cf5be0206d5de9d9e06ac483df89aa1abdfe71d79"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    20000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fff38e356f5b955eb7f8fc8b9f08a7306bcd6d887cc822d0e6b9a80cd26b9b9f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    20000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fff38e356f5b955eb7f8fc8b9f08a7306bcd6d887cc822d0e6b9a80cd26b9b9f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    20000,
+                    20000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      10110493
+                    ],
+                    "dtype": "float64",
+                    "sha256": "3a5cfcb02c775aedc14b1674bdc0f9d79e82c6f4295b7dcd5ed234a740508403"
+                  },
+                  "indices": {
+                    "shape": [
+                      10110493
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5337567bce4535e378238f521bdb1e9369fc1330a5db3cb2c3d3490f60a87286"
+                  },
+                  "indptr": {
+                    "shape": [
+                      20001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e36794bd9c475a7ac0c389d2b7f9ece741ecfaf7e873714ab810703d8c14b27f"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    64
+                  ],
+                  "dtype": "int32",
+                  "sha256": "890146f248531947c9399191e10339c24dd1b78b7ec63336f76406d448ab514f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraUnitFrontier.time_multiple_sources(degree=2048)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraUnitFrontier.time_multiple_sources(degree=2048)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    20000,
+                    20000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      38937624
+                    ],
+                    "dtype": "float64",
+                    "sha256": "e0983f0100c51bfaf06ad1b25609544a482a9fc99e05b5a8041e4cbc2bb43a63"
+                  },
+                  "indices": {
+                    "shape": [
+                      38937624
+                    ],
+                    "dtype": "int32",
+                    "sha256": "dd3870bb07cc6d623f5086ca19e16f8cf727f865680449ef0aae744377906a23"
+                  },
+                  "indptr": {
+                    "shape": [
+                      20001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ff817b8d8c29bd6b9463c5d998bdfc510c5c366432fdcfe22807423203aa8315"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    64
+                  ],
+                  "dtype": "int32",
+                  "sha256": "890146f248531947c9399191e10339c24dd1b78b7ec63336f76406d448ab514f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='connected')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='connected')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "float64",
+                    "sha256": "4dd4571209b595de75c6eb8dcc6f9017672ed3654695a1c3173d1d66df8a01d6"
+                  },
+                  "indices": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "int32",
+                    "sha256": "68a25d2b6bc2d4eee99a2d08f2ca23088aa91600a94310df8529a4136b4f87de"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "cbce8d1777840b9043f98781aac2504b224e9c5635a0d6178483e7ca454c9734"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='disconnected')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='disconnected')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "float64",
+                    "sha256": "87a72e59c6bb602d63876c4d4da2ec964ad97b5ef5b54452c8c739992f31b480"
+                  },
+                  "indices": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "int32",
+                    "sha256": "68a25d2b6bc2d4eee99a2d08f2ca23088aa91600a94310df8529a4136b4f87de"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "cbce8d1777840b9043f98781aac2504b224e9c5635a0d6178483e7ca454c9734"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='positive')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraZeroWeightConnectivity.time_all_pairs(kind='positive')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "float64",
+                    "sha256": "c691b30fc1dbbeaa36ea86cd0dae96c88d547a5bad40ad07eca05e9209b8910a"
+                  },
+                  "indices": {
+                    "shape": [
+                      20982
+                    ],
+                    "dtype": "int32",
+                    "sha256": "68a25d2b6bc2d4eee99a2d08f2ca23088aa91600a94310df8529a4136b4f87de"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "cbce8d1777840b9043f98781aac2504b224e9c5635a0d6178483e7ca454c9734"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraWideKeys.time_multiple_sources(dominant_leaves=100000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraWideKeys.time_multiple_sources(dominant_leaves=100000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100062,
+                    100062
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      100061
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8dc3d6def0ac8db7cc9f82c11262e87e2991b7c625d7b422c992e9ebc42cfc1f"
+                  },
+                  "indices": {
+                    "shape": [
+                      100061
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f931c1d8c7b67578ffc71cd61252f4bce592f69899eab1befb3dc2374baee0ad"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100063
+                    ],
+                    "dtype": "int32",
+                    "sha256": "c9c08d21b41d9cc69787b751705aa0ba274b599a702488a5a6108c4d88a92ef9"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraWideKeys.time_single_source(dominant_leaves=100000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraWideKeys.time_single_source(dominant_leaves=100000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100062,
+                    100062
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      100061
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8dc3d6def0ac8db7cc9f82c11262e87e2991b7c625d7b422c992e9ebc42cfc1f"
+                  },
+                  "indices": {
+                    "shape": [
+                      100061
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f931c1d8c7b67578ffc71cd61252f4bce592f69899eab1befb3dc2374baee0ad"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100063
+                    ],
+                    "dtype": "int32",
+                    "sha256": "c9c08d21b41d9cc69787b751705aa0ba274b599a702488a5a6108c4d88a92ef9"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraForests.time_multiple_sources(kind='chain')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraForests.time_multiple_sources(kind='chain')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      99999
+                    ],
+                    "dtype": "float64",
+                    "sha256": "14757f67731ee8b42e9ee8aba1109ab7596960033d48d9d565e0cc03efb8e209"
+                  },
+                  "indices": {
+                    "shape": [
+                      99999
+                    ],
+                    "dtype": "int32",
+                    "sha256": "45412b9edb81f2a67a0a98e707a12bc656b9777c45845bd0bb71e958bf262070"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "6015eaee355da2d1edb788dfd10669e08a3702cd737f6de0eaab9044490113b9"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraForests.time_multiple_sources(kind='random_tree')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraForests.time_multiple_sources(kind='random_tree')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      99999
+                    ],
+                    "dtype": "float64",
+                    "sha256": "e54ec01fd9253a9dab2c81be149bc4965b3cc1e566e8872e55ac00e61d9fa677"
+                  },
+                  "indices": {
+                    "shape": [
+                      99999
+                    ],
+                    "dtype": "int32",
+                    "sha256": "c0c4fbf5b485c9d246532b966b7f7c0a3b285e16aa93392ca76167867ef92f0b"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "6ac0c228a6146c1fa0b270a20d3c207aec781611bdb877f0acdf34cca05edbb0"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraForests.time_multiple_sources(kind='disconnected')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraForests.time_multiple_sources(kind='disconnected')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      90000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "0270b44a5d5633c25b544f18ef6c49feaf6446cbeb8eb2043f39beb90e9ae1b9"
+                  },
+                  "indices": {
+                    "shape": [
+                      90000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e8439d214cb10f4a18632a51d9e1034dd346fcc9f13133bffcfa9a8c2b89bb3f"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3054c521c7c84e3566412ec2605a208b3413c5a9c43db9b1bf0d1df7c61ed5cc"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraForests.time_multiple_sources(kind='cycle')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraForests.time_multiple_sources(kind='cycle')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f31fd8eb0576b40010a55f9ffaedded74223dc2f4f92d10e70dd853bc0216a03"
+                  },
+                  "indices": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "52d6b74693bd290d4dfd8212164eba1d2883d9562d92ededadb269227ce1d534"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5180fc16eb333882ee9d52122b8bfe3d110d4110923143fa1abbfee0b2d575b7"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f46ae944789f543534abdfb00c934087028b60e6e5134eae32a34d25e31b4605"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e723b6a760ab2edadeb9f6db9b384d2bdfd3bc7c31ea1e6d56832cc50468d1b9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ab7ac8164c7784db7e3df6dd56478d73e97da422a5316e0691a9b92cb47bcb30"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f46ae944789f543534abdfb00c934087028b60e6e5134eae32a34d25e31b4605"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e723b6a760ab2edadeb9f6db9b384d2bdfd3bc7c31ea1e6d56832cc50468d1b9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ab7ac8164c7784db7e3df6dd56478d73e97da422a5316e0691a9b92cb47bcb30"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      36864
+                    ],
+                    "dtype": "float64",
+                    "sha256": "aa2bd7090aaf81fba4bfc8c0237429e774289a95c4cab894b141ebd19c862707"
+                  },
+                  "indices": {
+                    "shape": [
+                      36864
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ce2cf21913a4dd42e0a2a8812e368d4e90573e670327436b817e69cb5e6aa54c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "878102868594d632d0a6afed12fb101b77e2630d8f909386d15affd2f2c14303"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      36864
+                    ],
+                    "dtype": "float64",
+                    "sha256": "aa2bd7090aaf81fba4bfc8c0237429e774289a95c4cab894b141ebd19c862707"
+                  },
+                  "indices": {
+                    "shape": [
+                      36864
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ce2cf21913a4dd42e0a2a8812e368d4e90573e670327436b817e69cb5e6aa54c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "878102868594d632d0a6afed12fb101b77e2630d8f909386d15affd2f2c14303"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "57e3bb6e52ecda3f1643fdb72f40e9762b7cfc606eb40b005baa2c140e1b7792"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1c5ad99269fcf643f7e45f89981746689caff9609e69ba165cb4e9364c7ec7d7"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "4722bf68a8970103a99d2550565cde5ae67f1729dc47f32c7e4fc951a46fc183"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "57e3bb6e52ecda3f1643fdb72f40e9762b7cfc606eb40b005baa2c140e1b7792"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1c5ad99269fcf643f7e45f89981746689caff9609e69ba165cb4e9364c7ec7d7"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "4722bf68a8970103a99d2550565cde5ae67f1729dc47f32c7e4fc951a46fc183"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "78163c3e7747fdbede756729dc977bfee2674d9ce5c4c1b75848be3880cdb153"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e38696c355f8c53eefdbceeebacb5c2c911c81e98f8e0d07761fce00b907cf30"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e3b78119cf79fba1c24d018e3e4e6fab25fd7a1b7c7bf7d14f74cbdd2b0dafe7"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "78163c3e7747fdbede756729dc977bfee2674d9ce5c4c1b75848be3880cdb153"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e38696c355f8c53eefdbceeebacb5c2c911c81e98f8e0d07761fce00b907cf30"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e3b78119cf79fba1c24d018e3e4e6fab25fd7a1b7c7bf7d14f74cbdd2b0dafe7"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "0bc2b2e437507250e416ebe073108f5de998f3fdf3f53a6a8c6d5c9815b1e637"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e723b6a760ab2edadeb9f6db9b384d2bdfd3bc7c31ea1e6d56832cc50468d1b9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ab7ac8164c7784db7e3df6dd56478d73e97da422a5316e0691a9b92cb47bcb30"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    384,
+                    384
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "float64",
+                    "sha256": "0bc2b2e437507250e416ebe073108f5de998f3fdf3f53a6a8c6d5c9815b1e637"
+                  },
+                  "indices": {
+                    "shape": [
+                      73728
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e723b6a760ab2edadeb9f6db9b384d2bdfd3bc7c31ea1e6d56832cc50468d1b9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      385
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ab7ac8164c7784db7e3df6dd56478d73e97da422a5316e0691a9b92cb47bcb30"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraIndexNormalization.time_min_only(kind='nonnegative')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraIndexNormalization.time_min_only(kind='nonnegative')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      0
+                    ],
+                    "dtype": "float64",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  "indices": {
+                    "shape": [
+                      0
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "85759b3811ff7dc47b03792ac85317be51431a3f9e01dcafce317ed736a391b0"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    1000000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "a14e03d6ebd19754a4a0ac2980bdee4b2530e643216c3152254d148a3271d445"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraIndexNormalization.time_min_only(kind='mixed')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraIndexNormalization.time_min_only(kind='mixed')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      0
+                    ],
+                    "dtype": "float64",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  "indices": {
+                    "shape": [
+                      0
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "85759b3811ff7dc47b03792ac85317be51431a3f9e01dcafce317ed736a391b0"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    1000000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "dd99f7fa16d688f0375c8b8ff7d04682cbe1e0fa2e98198e119d153b00dd5d79"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-15T21:55:51.758351+00:00"
+}

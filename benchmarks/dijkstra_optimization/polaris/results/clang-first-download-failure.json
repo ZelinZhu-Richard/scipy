@@ -1,0 +1,8 @@
+{
+  "tool_session": 22392,
+  "exit_code": 127,
+  "status": "failed",
+  "failure": "http.client.IncompleteRead: 13038921 bytes read, 152227 more expected while downloading libclang-cpp19; subsequent clang version check lacked libclang-cpp.so.19.1",
+  "next_attempt": "bounded retry succeeded; see clang-downloads.json",
+  "scope": "observed setup failure, not a compiler or SciPy failure"
+}

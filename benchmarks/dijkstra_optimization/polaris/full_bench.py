@@ -17,6 +17,7 @@ import math
 import os
 from pathlib import Path
 import re
+import resource
 import statistics
 import subprocess
 import sys
@@ -197,6 +198,10 @@ def worker_main(args):
             elapsed = batch(method, parameters, request['number'])
             answer = {'elapsed_seconds': elapsed, 'number': request['number'],
                       'seconds_per_call': elapsed / request['number']}
+        elif command == 'usage':
+            answer = {'peak_process_rss_bytes':
+                      resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+                      'scope': 'worker lifetime including graph setup and checks'}
         elif command == 'quit':
             return
         else:
@@ -250,16 +255,21 @@ def summarize(record):
     rows = {}
     for block in record['blocks']:
         for row in block['cases']:
-            target = rows.setdefault(row['case'], {'baseline': [], 'candidate': []})
+            implementations = list(block['metadata'])
+            target = rows.setdefault(row['case'], {name: [] for name in implementations})
             for name in target:
                 target[name].append(statistics.mean(
                     pair[name]['seconds_per_call'] for pair in row['samples']))
     per_case = []
     for case, values in rows.items():
         medians = {name: statistics.median(times) for name, times in values.items()}
-        per_case.append({'case': case, 'process_means': values,
-                         'median_process_mean': medians,
-                         'speedup': medians['baseline'] / medians['candidate']})
+        result = {'case': case, 'process_means': values,
+                  'median_process_mean': medians,
+                  'speedup': medians['baseline'] / medians['candidate']}
+        if 'previous' in medians:
+            result['incremental_speedup'] = medians['previous'] / medians['candidate']
+            result['previous_speedup'] = medians['baseline'] / medians['previous']
+        per_case.append(result)
     groups = {}
     for group in ('primary', 'additional', 'all'):
         selected = [r for r in per_case if group == 'all' or
@@ -272,6 +282,10 @@ def summarize(record):
                              'median_speedup': statistics.median(ratios),
                              'minimum_speedup': min(ratios),
                              'maximum_speedup': max(ratios)}
+            for key in ('incremental_speedup', 'previous_speedup'):
+                if all(key in row for row in selected):
+                    groups[group]['geometric_mean_' + key] = math.exp(
+                        statistics.mean(math.log(row[key]) for row in selected))
     return {'per_case': per_case, 'groups': groups}
 
 
@@ -281,6 +295,7 @@ def main():
     parser.add_argument('--site', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--baseline-site', type=Path)
     parser.add_argument('--candidate-site', type=Path)
+    parser.add_argument('--previous-site', type=Path)
     parser.add_argument('--benchmark-ref', default=HISTORICAL)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--blocks', type=int, default=3)
@@ -290,6 +305,11 @@ def main():
     parser.add_argument('--cpu', type=int, default=2)
     parser.add_argument('--case-regex')
     parser.add_argument('--inventory-only', action='store_true')
+    parser.add_argument('--baseline-manifest', type=Path)
+    parser.add_argument('--candidate-manifest', type=Path)
+    parser.add_argument('--previous-manifest', type=Path)
+    parser.add_argument('--expected-inputs', type=Path,
+                        help='prior inventory whose generated input hashes must match')
     args = parser.parse_args()
     if args.worker:
         return worker_main(args)
@@ -306,14 +326,40 @@ def main():
                   k: str(v) if isinstance(v, Path) else v
                   for k, v in vars(args).items()},
               'run_complete': False, 'blocks': []}
+    record['platform'] = list(os.uname())
+    record['cpu_model'] = next((line.partition(':')[2].strip()
+                               for line in Path('/proc/cpuinfo').read_text().splitlines()
+                               if line.startswith('model name')), None)
+    record['build_manifests'] = {}
+    expected_inputs = None
+    if args.expected_inputs:
+        previous = json.loads(args.expected_inputs.read_text())
+        if not previous.get('run_complete'):
+            raise ValueError('Expected input inventory is incomplete')
+        expected_inputs = {row['case']: row['setup']['baseline']['inputs']
+                           for row in previous['blocks'][0]['cases']}
+        record['expected_input_inventory_sha256'] = digest(args.expected_inputs)
+    for name in ('baseline', 'candidate', 'previous'):
+        path = getattr(args, f'{name}_manifest')
+        if path:
+            record['build_manifests'][name] = json.loads(path.read_text())
     atomic_json(args.output, record)
     pattern = re.compile(args.case_regex) if args.case_regex else None
     for block_index in range(1 if args.inventory_only else args.blocks):
         names = ('baseline',) if args.inventory_only else ('baseline', 'candidate')
+        if args.previous_site and not args.inventory_only:
+            names = ('baseline', 'previous', 'candidate')
         workers = {name: Worker(args, name, getattr(args, f'{name}_site'), block_index)
                    for name in names}
         try:
             metadata = {name: worker.call('metadata') for name, worker in workers.items()}
+            if len({value['benchmark_sha256'] for value in metadata.values()}) != 1:
+                raise AssertionError('Workers loaded different benchmark definitions')
+            for name, expected in record['build_manifests'].items():
+                if metadata[name]['extension_sha256'] != expected['extension_sha256']:
+                    raise AssertionError(f'{name} binary differs from its build manifest')
+                if metadata[name]['extension_path'] != expected['extension_path']:
+                    raise AssertionError(f'{name} imported extension path changed')
             cases = metadata['baseline']['inventory']
             if not args.inventory_only and cases != metadata['candidate']['inventory']:
                 raise AssertionError('Case inventories differ')
@@ -325,15 +371,20 @@ def main():
                 setup = {name: worker.call('setup', index=index,
                                           check=not args.inventory_only)
                          for name, worker in workers.items()}
+                if expected_inputs is not None:
+                    for name in names:
+                        if setup[name]['inputs'] != expected_inputs[label]:
+                            raise AssertionError(f'{name} historical input mismatch: {label}')
                 row = {'case': label, 'setup': setup}
                 block['cases'].append(row)
                 if args.inventory_only:
                     atomic_json(args.output, record)
                     continue
-                if setup['baseline']['inputs'] != setup['candidate']['inputs']:
-                    raise AssertionError(f'Input mismatch: {label}')
-                if setup['baseline']['output'] != setup['candidate']['output']:
-                    raise AssertionError(f'Exact-distance/shape/dtype mismatch: {label}')
+                for name in names[1:]:
+                    if setup['baseline']['inputs'] != setup[name]['inputs']:
+                        raise AssertionError(f'{name} input mismatch: {label}')
+                    if setup['baseline']['output'] != setup[name]['output']:
+                        raise AssertionError(f'{name} exact-distance/shape/dtype mismatch: {label}')
                 row['correctness'] = 'exact_distance_bytes_and_return_shapes_dtypes'
                 for worker in workers.values():
                     worker.call('warmup', number=args.warmups)
@@ -342,7 +393,10 @@ def main():
                 row['calibration'] = calibration
                 row['samples'] = []
                 for repeat in range(args.repeats):
-                    order = names if (repeat + index + block_index) % 2 == 0 else names[::-1]
+                    offset = (repeat + index + block_index) % len(names)
+                    order = names[offset:] + names[:offset]
+                    if len(names) > 2 and block_index % 2:
+                        order = order[::-1]
                     pair = {'order': list(order), 'repeat': repeat}
                     for name in order:
                         pair[name] = workers[name].call(
@@ -350,6 +404,8 @@ def main():
                     row['samples'].append(pair)
                 atomic_json(args.output, record)
                 print(f'block {block_index + 1}/{args.blocks}: {label}', flush=True)
+            block['resource_usage'] = {name: worker.call('usage')
+                                       for name, worker in workers.items()}
         finally:
             for worker in workers.values():
                 worker.close()
