@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "-c",
+    "import subprocess,sys; subprocess.run([sys.executable,\"-c\",'import os,time; from pathlib import Path; data=bytearray(96*1024*1024); data[::4096]=b\"x\"*len(data[::4096]); print(os.getpid(),os.getpgrp(),len(data),flush=True); time.sleep(3); Path(\\'/tmp/m1-monitor-tree-ahb4yp71/child-survived.txt\\').write_text(\"survived\")'],process_group=0)"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T23:08:53.613549+00:00",
+  "finished_utc": "2026-12-15T23:08:54.285372+00:00",
+  "wall_seconds": 0.671824220000417,
+  "exit_code": -15,
+  "peak_sampled_aggregate_rss_bytes": 68943872,
+  "peak_sample_processes": [
+    {
+      "pid": 6,
+      "parent": 5,
+      "process_group": 6,
+      "session": 6,
+      "rss_bytes": 8126464
+    },
+    {
+      "pid": 7,
+      "parent": 6,
+      "process_group": 7,
+      "session": 6,
+      "rss_bytes": 60817408
+    }
+  ],
+  "root_child_pid": 6,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 53687091,
+  "timeout_seconds": 15.0,
+  "termination_reason": "sampled descendant-tree RSS exceeded ceiling",
+  "child_user_cpu_seconds": 0.056346999999999994,
+  "child_system_cpu_seconds": 0.028034999999999997,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.monitor.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

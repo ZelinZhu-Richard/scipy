@@ -15,6 +15,9 @@ import scipy
 from scipy.stats import t
 
 
+PRIMARY = ('Dijkstra', 'DijkstraDensity')
+
+
 def validate_record(raw):
     """Reject truncated or malformed timing evidence before computing effects."""
     if raw.get('run_complete') is not True:
@@ -68,13 +71,47 @@ def interval(values):
     standard_error = statistics.stdev(values) / math.sqrt(count) if count > 1 else None
     upper = (math.exp(center + t.ppf(.95, count - 1) * standard_error)
              if standard_error is not None else None)
+    two_sided = ([math.exp(center - t.ppf(.975, count - 1) * standard_error),
+                  math.exp(center + t.ppf(.975, count - 1) * standard_error)]
+                 if standard_error is not None else None)
     rng = np.random.default_rng(20261215)
     bootstrap = np.exp(np.mean(rng.choice(values, size=(10000, count), replace=True), axis=1))
     return {'process_blocks': count, 'geometric_mean_extra_time_ratio': math.exp(center),
+            'geometric_mean_speedup': math.exp(-center),
             'standard_error_log_ratio': standard_error,
             'one_sided_95_upper_ratio': upper,
+            'one_sided_95_speedup_lower': 1 / upper if upper is not None else None,
+            'two_sided_95_ratio': two_sided,
+            'two_sided_95_speedup': ([1 / two_sided[1], 1 / two_sided[0]]
+                                   if two_sided is not None else None),
             'bootstrap_one_sided_95_upper_ratio': float(np.quantile(bootstrap, .95)),
             'within_5_percent_target': upper <= 1.05 if upper is not None else None}
+
+
+def aggregate_intervals(effects, inventory):
+    """Preserve within-block dependence while equally weighting case log ratios."""
+    families = sorted({case.split('.')[0] for case in inventory})
+    groups = {}
+    for group in ('primary', 'additional', 'all', *families):
+        if group in families:
+            expected = [case for case in inventory if case.split('.')[0] == group]
+        else:
+            expected = [case for case in inventory if group == 'all' or
+                        (case.split('.')[0] in PRIMARY) == (group == 'primary')]
+        selected = [case for case in expected if case in effects]
+        if not selected:
+            continue
+        result = {'expected_case_count': len(expected),
+                  'measured_case_count': len(selected),
+                  'complete_group_inventory': selected == expected,
+                  'cases': selected, 'comparisons': {}}
+        for reference in ('baseline', 'previous'):
+            values = [effects[case][reference] for case in selected]
+            if values[0]:
+                block_means = [statistics.mean(block) for block in zip(*values, strict=True)]
+                result['comparisons'][reference] = interval(block_means)
+        groups[group] = result
+    return groups
 
 
 def main():
@@ -108,10 +145,17 @@ def main():
               'interval_method': 'one-sided 95% Student-t on process-pair mean log time ratios',
               'bootstrap': '10000 process-pair resamples; seed 20261215; sensitivity only',
               'familywise_claim': False,
+              'aggregate_method': 'equally weighted case log ratios inside each process block, then process-block inference',
+              'regression_decision_scope': [
+                  "DijkstraForests.time_multiple_sources(kind='cycle')",
+                  "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+              ],
               'cases': {}}
     for name, comparisons in effects.items():
         record['cases'][name] = {reference: interval(values)
                                  for reference, values in comparisons.items() if values}
+    record['groups'] = aggregate_intervals(
+        effects, raw['blocks'][0]['metadata']['baseline']['inventory'])
     if args.pilot:
         choices = {}
         for name, comparisons in effects.items():

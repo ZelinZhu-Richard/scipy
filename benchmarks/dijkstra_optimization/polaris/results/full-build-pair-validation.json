@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-12-15T23:37:58.239976+00:00",
+  "scope": "initial current full-package GCC pair; not final optimized confirmation",
+  "baseline_ref": "18418aeb2af9430bf4ef8c644202b8bb48d5f73e",
+  "candidate_initial_ref": "7c5b12b5315e94d0c35f8b79400e0ff2d51a1659",
+  "candidate_production_changes_since_initial": "none",
+  "candidate_source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+    "scipy/sparse/csgraph/_validation.py": "a254e1ae292f41366559f3a11f52a8706179621975c405263b32c9911ddf692f",
+    "scipy/sparse/csgraph/_tools.pyx": "f8ade9f8411269cce323c22e96643303471489e3c8ff525b577e06743d509bcd",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "db08b1feb0a2d17944161664b0da03330f04da53482c7abc78cf0a94402cb79e",
+    "scipy/sparse/_construct.py": "85fa803fcf68f88d985fd278e12cb74fa5e0aed6fc1b07b1c39af2f15c289959",
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "dc45f966925efa63b043b47d6dd277d668ad2cf5c9a58582cd98dc6cbfd661f2",
+    "meson.build": "b4f11616df8cc0829c6a9b5b27f4ec09d82eed661af76800c7382961d04f1555",
+    "meson.options": "dccb7f6871baf7126afff99f5c2867b56c3fceddc4a02eec1c7a2901d29b701e",
+    "scipy/meson.build": "b4c32447e7bd218850301738ede3b7948191e1633807cfaffa237bde8a913264",
+    "scipy/sparse/csgraph/meson.build": "aa712dcb6033383766ca9dad23d95959961998387b1a44e3b97e21f95612cb9f",
+    "pyproject.toml": "730fe1728d8da5ce5641782b324bce2341ace67c29161f85e7857f096a1fc67a"
+  },
+  "baseline_source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "9de066d437bcf42e69729216d2baf7468d9db48ca119e10ebc6a22631d4ddf81",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": null,
+    "scipy/sparse/csgraph/parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+    "scipy/sparse/csgraph/_validation.py": "a254e1ae292f41366559f3a11f52a8706179621975c405263b32c9911ddf692f",
+    "scipy/sparse/csgraph/_tools.pyx": "f8ade9f8411269cce323c22e96643303471489e3c8ff525b577e06743d509bcd",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "716087676ddad7c8c63948338254dd97a9032cd339d62e25f955be690a01b366",
+    "scipy/sparse/_construct.py": "85fa803fcf68f88d985fd278e12cb74fa5e0aed6fc1b07b1c39af2f15c289959",
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "e56803811df645ffd185c0c41bfd8a1608cb610a98a8c7e5b55b5df7526f266d",
+    "meson.build": "b4f11616df8cc0829c6a9b5b27f4ec09d82eed661af76800c7382961d04f1555",
+    "meson.options": "dccb7f6871baf7126afff99f5c2867b56c3fceddc4a02eec1c7a2901d29b701e",
+    "scipy/meson.build": "b4c32447e7bd218850301738ede3b7948191e1633807cfaffa237bde8a913264",
+    "scipy/sparse/csgraph/meson.build": "aa712dcb6033383766ca9dad23d95959961998387b1a44e3b97e21f95612cb9f",
+    "pyproject.toml": "730fe1728d8da5ce5641782b324bce2341ace67c29161f85e7857f096a1fc67a"
+  },
+  "candidate_binary_sha256": "b98ced35a07cdc279737958670983d877601980d7e769692caf6ba7291daa37e",
+  "baseline_binary_sha256": "b39cbd26a98d6fa30ff6a5a64a67fca90a0ce873ebec2bd60458bf8fe8a980e3",
+  "build_scope": "all 111 installed targets and 116 outputs plus full dependencies; unused second HiGHS archive excluded; not literal Ninja-all",
+  "tests": {
+    "candidate": {
+      "collected": 1684,
+      "passed": 1655,
+      "xfailed": 29,
+      "skipped_other": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "baseline": {
+      "collected": 1406,
+      "passed": 1377,
+      "xfailed": 29,
+      "skipped_other": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "candidate_suite_warning": "Initial full run omitted timeout plugin; affected test separately passed with plugin enabled. Final full run will enable it.",
+  "differential_cases_passed": 6000,
+  "independent_oracle_cases_passed": 3216,
+  "historical_inputs_matched": 88,
+  "pilot_complete": true,
+  "pilot_final_performance_claim": false,
+  "remaining": [
+    "causal regression diagnosis and repair or visible tradeoff",
+    "final frozen-source correctness and88-case confirmation",
+    "30-pair material-endpoint confirmation",
+    "complete final-source Clang build/install/suite",
+    "external human reproduction",
+    "other architecture"
+  ],
+  "artifacts": {
+    "candidate-installed-closure.json": "ab927a5193bdca86f0f70fcee3b8a310911f50f2be2c71334312d27376f39591",
+    "baseline-installed-closure-v2.json": "86f54f99a8b246d8252ca2f534c2dc09378a20245f6c5af857019393222919dd",
+    "candidate-install.json": "b7424ccd17f7327b84702fb11a84607560820b09ce8f10bae47173b1a9fc14fd",
+    "baseline-install.json": "a63def5a027e4baffba952875e2e16adefc657dd82e03a9e9f095b587e111e5e",
+    "candidate-full-manifest.json": "9e04a481193f3d033090f0ad109edcb23432668dffb3861b483e4400a14b6167",
+    "baseline-full-manifest.json": "e493c6b4521589dc3d187a7fc4c69496c0f3cd54d20b852475c513580c6a9983",
+    "candidate-csgraph-tests-run.json": "0519ebdd33ec42c0657db2d6b317738d1706004823cb2534b2b6e1b1f8d9bfd8",
+    "baseline-csgraph-tests-run.json": "7d7455ea3f35b88f4f1eb26be05b2deb381e58f1c1cd748cc86905efd04d6452",
+    "candidate-csgraph-tests.xml": "3192cfe6d0842b0ded27b582d97fae16bf42ffb6731b1d6235f3d7251d122f05",
+    "baseline-csgraph-tests.xml": "474955353307a39182b94c8009b1caf1ff3526d9942754cb6c382f72292fb5e3",
+    "candidate-timeout-control-run.json": "1f883a819e158ec4cde71ed79bfe24e918c2512530bb37df4a869de173b0c99b",
+    "candidate-numeric-oracle.json": "e016f31a76a402cf4d31f2931cac49f83ce0c8dfcbe3523959627acfd26806d3",
+    "full-pair-fuzz.json": "4185e69ab04b5390ffe7b1d9f8d67a5cb11ddf4e5073afb7bee62b4011599868",
+    "candidate-historical-inputs-v2.json": "b50ca986d889ecc192086d5534ab57107515a3f57be62ac8e5bf6ee446e64667",
+    "full-build-regression-pilot.json": "63fc9596a3bd0aeba2fe658bc92e909d3a2c7de3983a14308914884f62641b97",
+    "full-build-regression-pilot-analysis.json": "9cf4da5c00f4eba2d841637bfcd238cee2eaf5285511e0f6646d051b49156673",
+    "resource-accounting-correction.json": "50ac7daa35d567ca491fb71bbb24d3a8bb48ef5f40c010083b11ec3b91a1ee10"
+  }
+}

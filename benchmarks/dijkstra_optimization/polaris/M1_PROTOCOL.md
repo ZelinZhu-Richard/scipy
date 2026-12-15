@@ -27,17 +27,29 @@ Dependency setup and compilation count toward the batch. Historical results
 are immutable. Public new records live in this directory; no private study
 data belongs here.
 
-Resource accounting amendment: the first default-all runs had separate
+Resource accounting amendments: the first default-all runs had separate
 sampled ceilings of 4 GiB and 1.25 GiB. Explicit tool cancellation terminated
-their monitors before a final peak record was written; their combined peak
-is unknown, so compliance with the aggregate target is not established for
-that interval. The resumed candidate/baseline builds have sampled ceilings
-of 1.5/2.5 GiB and one/two compiler jobs, respectively. Report the sum of
-their sampled peaks as a conservative overlap bound. Sampling at 0.2 seconds
-does not impose a hard cap against transient unsampled spikes. Preserve any
-observed aggregate-target deviation. The root campaign ceiling permits this
-M1 qualification to continue beyond the first batch, until 01:42 UTC on
-2026-12-16, without weakening any evidence gate.
+their monitors before a final peak record was written. The first resumed
+runs used 1.5/2.5 GiB thresholds, but their monitor filtered only the root
+process group. Ninja's separate compiler process groups were omitted. Those
+intervals have unknown aggregate compiler RSS; the completed candidate's
+30 MB group-only value cannot certify the memory gate. Preserve that result
+as build completion with invalid compiler-memory accounting.
+
+The corrected monitor follows the live descendant tree and child session,
+including changed process groups. A controlled child allocating memory in a
+new process group verifies inclusion and termination. The baseline resumed
+with three compiler jobs and a 3.5 GiB sampled ceiling. Concurrent candidate
+install/test commands use a 0.5 GiB ceiling. Report the sum of valid sampled
+peaks as a conservative overlap bound. Sampling at 0.2 seconds does not
+impose a hard cap against transient unsampled spikes. Preserve any observed
+aggregate-target deviation. The root campaign ceiling permits this
+M1 qualification to continue beyond the first batch. On 2026-12-15 the root
+extended the finite local ceiling from 01:42 to 02:30 UTC on 2026-12-16 to
+reserve an actual final-source complete Clang build, installation and suite.
+This addresses an accessible mandatory portability gate, with no paid
+spending and no substitution of a focused-extension check. Other controls
+and evidence gates remain unchanged.
 
 Build-route amendment, authorized before resumption: current Meson creates
 two HiGHS archives. The second, `subprojects/highs/highs/libhighs.a`, is neither
@@ -148,3 +160,7 @@ Source file and binary SHA-256 values are authoritative evidence identities.
 Publication may create different Git commit metadata; a published commit must
 resolve to the same assessed source tree and source hashes before its gates
 are reused. A commit label alone never proves that a measured binary matches.
+
+The four-pair pilot is complete. Its exact analysis selects 30 fresh process
+pairs for both original material endpoints. See `M1_FINAL_PROTOCOL.md` for the
+frozen confirmation count, predicted margins and the unreduced 88-case plan.

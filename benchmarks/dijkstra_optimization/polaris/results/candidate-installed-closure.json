@@ -1375,5 +1375,7 @@
     "all"
   ],
   "omitted_commands_file": "benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure.omitted-commands.txt.gz",
-  "status": "running"
+  "status": "passed",
+  "exit_code": 0,
+  "missing_installed_outputs": []
 }

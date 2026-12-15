@@ -1,0 +1,4514 @@
+{
+  "started_utc": "2026-12-15T23:15:47.656021+00:00",
+  "driver_sha256": "32d8def18a80832f24993425787cd7e592b28d74f199619e48eee53f6237148d",
+  "arguments": {
+    "worker": false,
+    "site": null,
+    "baseline_site": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "candidate_site": null,
+    "previous_site": null,
+    "benchmark_ref": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+    "output": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-historical-inputs.json",
+    "blocks": 3,
+    "repeats": 3,
+    "sample_time": 0.05,
+    "warmups": 2,
+    "cpu": 6,
+    "case_regex": null,
+    "inventory_only": true,
+    "baseline_manifest": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-full-manifest.json",
+    "candidate_manifest": null,
+    "previous_manifest": null,
+    "expected_inputs": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117-v2.json"
+  },
+  "run_complete": false,
+  "blocks": [
+    {
+      "index": 0,
+      "metadata": {
+        "baseline": {
+          "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+          "executable": "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+          "scipy_version": "2.1.0.dev0+git20261215.1b5e06e",
+          "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/__init__.py",
+          "extension_path": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+          "extension_sha256": "b98ced35a07cdc279737958670983d877601980d7e769692caf6ba7291daa37e",
+          "benchmark_ref": "d55149bd3b96a72eaa85b8c0fe542cbf8596e3ee",
+          "benchmark_sha256": "60cc40a45a940da8ca9010dc6e15f0ce6d3cb34a8ba7027c2127340d8fe8b07f",
+          "driver_sha256": "32d8def18a80832f24993425787cd7e592b28d74f199619e48eee53f6237148d",
+          "packages": {
+            "numpy": "2.3.5",
+            "Cython": "3.3.2",
+            "meson": "1.12.1",
+            "meson-python": "0.22.1",
+            "pybind11": "3.1.0",
+            "pythran": "0.19.0",
+            "scipy-openblas32": "0.3.34.481.6",
+            "sparse": "0.19.3",
+            "numba": "0.68.1"
+          },
+          "affinity": [
+            6
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          },
+          "inventory": [
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+            "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+            "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+            "DijkstraSparse.time_min_only(kind='random', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+            "DijkstraSparse.time_single_source(kind='random', weights='random')",
+            "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+            "DijkstraSparse.time_min_only(kind='star', weights='random')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+            "DijkstraSparse.time_single_source(kind='star', weights='random')",
+            "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+            "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+            "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+            "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+            "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+            "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+            "DijkstraDuplicateSources.time_min_only(repeats=1)",
+            "DijkstraDuplicateSources.time_min_only(repeats=16)",
+            "DijkstraDuplicateSources.time_min_only(repeats=256)",
+            "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+            "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+            "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+            "DijkstraUnitFrontier.time_multiple_sources(degree=2048)",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='connected')",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='disconnected')",
+            "DijkstraZeroWeightConnectivity.time_all_pairs(kind='positive')",
+            "DijkstraWideKeys.time_multiple_sources(dominant_leaves=100000)",
+            "DijkstraWideKeys.time_single_source(dominant_leaves=100000)",
+            "DijkstraForests.time_multiple_sources(kind='chain')",
+            "DijkstraForests.time_multiple_sources(kind='random_tree')",
+            "DijkstraForests.time_multiple_sources(kind='disconnected')",
+            "DijkstraForests.time_multiple_sources(kind='cycle')",
+            "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='sparser', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='disconnected', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='duplicates', limit=inf)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=0.5)",
+            "DijkstraComponentPolicy.time_all_pairs(kind='nonfinite', limit=inf)",
+            "DijkstraIndexNormalization.time_min_only(kind='nonnegative')",
+            "DijkstraIndexNormalization.time_min_only(kind='mixed')"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "bool",
+                    "sha256": "5637cafabd46e6c5b12c9e68bb80556abebe5304de9a7da2571753c782f83933"
+                  },
+                  "indices": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8e2852acf854a3ca107330eebb190aa0a414da3153e43cd2d76f0d81310d36"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8bf264c9d210c66657fcdea906eb06e3dbba0db13cdaa999eaea256f4757ff"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "12d73bbb9f3f851f19a082a3bcf02a417a710ab68e650b2c9c5968d54da8a4de"
+                  },
+                  "indices": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "9d3a1407cc23ec73ebd55c00e6cdf9413230fd8fc53ba28ffbbbb5de1bbc9b33"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int64",
+                    "sha256": "b45fc9d15351334c6f5446e62991af012b126ec52b610ed10102120df76b6126"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "bool",
+                    "sha256": "5637cafabd46e6c5b12c9e68bb80556abebe5304de9a7da2571753c782f83933"
+                  },
+                  "indices": {
+                    "shape": [
+                      175
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8e2852acf854a3ca107330eebb190aa0a414da3153e43cd2d76f0d81310d36"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ad8bf264c9d210c66657fcdea906eb06e3dbba0db13cdaa999eaea256f4757ff"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=30, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    30,
+                    30
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "12d73bbb9f3f851f19a082a3bcf02a417a710ab68e650b2c9c5968d54da8a4de"
+                  },
+                  "indices": {
+                    "shape": [
+                      58
+                    ],
+                    "dtype": "int64",
+                    "sha256": "9d3a1407cc23ec73ebd55c00e6cdf9413230fd8fc53ba28ffbbbb5de1bbc9b33"
+                  },
+                  "indptr": {
+                    "shape": [
+                      31
+                    ],
+                    "dtype": "int64",
+                    "sha256": "b45fc9d15351334c6f5446e62991af012b126ec52b610ed10102120df76b6126"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    3
+                  ],
+                  "dtype": "int64",
+                  "sha256": "c8f39704f968c8c89079020d2698fcecb3a5b0a67f1778703a23cf8a42604319"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "bool",
+                    "sha256": "36b16d9dd4ce776a6905244a89003d58b511b4fa2041b1163577bd0cccf7cefd"
+                  },
+                  "indices": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e2b682e2222d242f16acb77c5b4666a17dcf823a4924f39ddef167ec98067431"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d961c52527b015f7754256f2777ea2aeab6935b503e327f341298ad400b9814d"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "2ae8f7596961bd262bd69084a9824f65e228772e25d0ba38502e6380be8af926"
+                  },
+                  "indices": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "6d69bdc6b42f47c2a57b5673c68aed247234b7c60d89eb7ab1ce7894a9f27d48"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int64",
+                    "sha256": "f4c7001ff1e6e70d948c0240c04904d828178eb6beb52342639291319c7be804"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "bool",
+                    "sha256": "36b16d9dd4ce776a6905244a89003d58b511b4fa2041b1163577bd0cccf7cefd"
+                  },
+                  "indices": {
+                    "shape": [
+                      17936
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e2b682e2222d242f16acb77c5b4666a17dcf823a4924f39ddef167ec98067431"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d961c52527b015f7754256f2777ea2aeab6935b503e327f341298ad400b9814d"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=300, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    300,
+                    300
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "2ae8f7596961bd262bd69084a9824f65e228772e25d0ba38502e6380be8af926"
+                  },
+                  "indices": {
+                    "shape": [
+                      598
+                    ],
+                    "dtype": "int64",
+                    "sha256": "6d69bdc6b42f47c2a57b5673c68aed247234b7c60d89eb7ab1ce7894a9f27d48"
+                  },
+                  "indptr": {
+                    "shape": [
+                      301
+                    ],
+                    "dtype": "int64",
+                    "sha256": "f4c7001ff1e6e70d948c0240c04904d828178eb6beb52342639291319c7be804"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    30
+                  ],
+                  "dtype": "int64",
+                  "sha256": "021565e6c40c2dd96739d5d7674035f6e8e9d118a09d4c422475f2860fe8934f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "bool",
+                    "sha256": "3b5f3f85d6439a5f2413a4cf15f94ba18da40a47dea843ecf0970d0422924f8e"
+                  },
+                  "indices": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1b28ff792b82ab4162748ad216d46a6aff5926eeb0c8af2016be04d60bfe3c0c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a5fe67621603e083ae3aefb61879d910982c664dff95cdf4fcadf971d2f5fca"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=True, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "4aeb1a1938211945fbc18903c031100b180e6dd83c98e80bf859ee94897b0ab5"
+                  },
+                  "indices": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "357118d93a3475639b4eab90c20f66521af2b6c776a99ceaad78e58778b0ca17"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int64",
+                    "sha256": "739a8de3d7e09a173b2806ea7d33f27c0a432bb4ec2978ff17bc365c0bd06490"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='random')",
+              "inputs": {
+                "data": {
+                  "type": "lil_matrix",
+                  "format": "lil",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "bool",
+                  "data": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "bool",
+                    "sha256": "3b5f3f85d6439a5f2413a4cf15f94ba18da40a47dea843ecf0970d0422924f8e"
+                  },
+                  "indices": {
+                    "shape": [
+                      161829
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1b28ff792b82ab4162748ad216d46a6aff5926eeb0c8af2016be04d60bfe3c0c"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a5fe67621603e083ae3aefb61879d910982c664dff95cdf4fcadf971d2f5fca"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+          "setup": {
+            "baseline": {
+              "case": "Dijkstra.time_dijkstra_multi(n=900, min_only=False, format='star')",
+              "inputs": {
+                "data": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    900,
+                    900
+                  ],
+                  "dtype": "int64",
+                  "data": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "4aeb1a1938211945fbc18903c031100b180e6dd83c98e80bf859ee94897b0ab5"
+                  },
+                  "indices": {
+                    "shape": [
+                      1798
+                    ],
+                    "dtype": "int64",
+                    "sha256": "357118d93a3475639b4eab90c20f66521af2b6c776a99ceaad78e58778b0ca17"
+                  },
+                  "indptr": {
+                    "shape": [
+                      901
+                    ],
+                    "dtype": "int64",
+                    "sha256": "739a8de3d7e09a173b2806ea7d33f27c0a432bb4ec2978ff17bc365c0bd06490"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    90
+                  ],
+                  "dtype": "int64",
+                  "sha256": "ea876745a8286bce20f3be0a7789f42e3200335f4c31f11606fc43288375eae2"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      10
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5ef37d71ca77e64915e504d163ec42b31055122d52e67948b778e26ab1887b3"
+                  },
+                  "indices": {
+                    "shape": [
+                      10
+                    ],
+                    "dtype": "int32",
+                    "sha256": "679c93646ec53290d61254060a3a51f319f0d8257f54caa70bdc6b9e273a2d77"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "07cfa439e66a5be05ac655873de93c6aea2d0f7c422ba5520ccc11b0953eb3c2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      30
+                    ],
+                    "dtype": "float64",
+                    "sha256": "1f960bf9720c39496fb957892ca98321bb4a4ce8f1e63602072c65f91f899d37"
+                  },
+                  "indices": {
+                    "shape": [
+                      30
+                    ],
+                    "dtype": "int32",
+                    "sha256": "88f02cd7f161d3ac2f4c9294c6b99a2c91a3f61bdd6f7084553e14c366c27221"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "6fe469f47acd32fe7cf6fe6549e51d3d6c110ab505af3bd52436817ce5bb558c"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      50
+                    ],
+                    "dtype": "float64",
+                    "sha256": "31935e47abc7aa62756338ba81a4918ad7975b665c509d26fd84151f5e5a1272"
+                  },
+                  "indices": {
+                    "shape": [
+                      50
+                    ],
+                    "dtype": "int32",
+                    "sha256": "2ad6f9b2a8751de77ae459b18669a03dadf97869012ef36a45f52ac864ad3a9d"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0b0f223f59df67d76a1f42c43d56bc6cea89b09fd129d24675c5eb95a009ba8d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=10, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    10,
+                    10
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      90
+                    ],
+                    "dtype": "float64",
+                    "sha256": "46c8ac7dfef801eee84454e5738b162e7e3a6f61a3e36661cef652e146ceebbc"
+                  },
+                  "indices": {
+                    "shape": [
+                      90
+                    ],
+                    "dtype": "int32",
+                    "sha256": "4cbb1aaf5f78789c65dd2f395829e18049ef872a04f00230416c894e71f6b124"
+                  },
+                  "indptr": {
+                    "shape": [
+                      11
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3e7b3773b2d67ea3ec9b180cfd6d3a756721ab1c926df263f2f048e16343f527"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      1000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f2a2a9d34619bb867b83ad4ce173a6171af065110379776536ba3aa6343e31f3"
+                  },
+                  "indices": {
+                    "shape": [
+                      1000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "963067e0656d3d8887e4aa5843778be8b8998c2af37f6ba35aab61be70c38524"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "19e20173b4b8bad87ff69f1caf0ea7688e918f7ada7ced27e9f63777b381dd93"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      3000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "c9f4467a2bb3ce0a9bcfdaa09259ad6c54b938abdc924b1a887faab466bc55df"
+                  },
+                  "indices": {
+                    "shape": [
+                      3000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3f953515c34c6e1fd7ed1cf24f5913cca19a4aea181306b260d38eda2e709b89"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "ce0ef105610686f60a594f68b9270925c3a111df436b433181fd2d9df1dcc442"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      5000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "4dfbcec6305368f19657129ea8ccda357b4b2e74abe03457649e085f789df295"
+                  },
+                  "indices": {
+                    "shape": [
+                      5000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "d63042b3201093ee096eed5bf68b83ac5460c3e2d172dbffb79f65d270f67a4a"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f6172ecde98829a9c2bbb691e86135425c96c1329ba80aa56ea26851aebf17fb"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=100, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100,
+                    100
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      9000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8b5408837b53897a48a732ae1267e50bd6bd1bbfc577d27aef8793ab386f3b18"
+                  },
+                  "indices": {
+                    "shape": [
+                      9000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "87925372956cf4815c8febf59b9ae89c9f8f44300bf1d2f326239424a277277b"
+                  },
+                  "indptr": {
+                    "shape": [
+                      101
+                    ],
+                    "dtype": "int32",
+                    "sha256": "1e05971354a02b3332e27b4ed4bc9f3be1854459c1999d1245e2f1445cd3de87"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "5e793d082ca857d6465233d2f9fecae51808cf54f725a7b4082b5d56fb8d0529"
+                  },
+                  "indices": {
+                    "shape": [
+                      100000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f128848dce6d4e8e18bc3fee020ee459a03949f64defb76284b10696a979402d"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "570738f97592055779e4d8dfe9256fb84057e1a600d53702b32b1417a762099f"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.3)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      300000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "4126c0f5ec622f537a881c7f8e7d7858642e2cd8c5b9b82092c47e87ff9b9ad5"
+                  },
+                  "indices": {
+                    "shape": [
+                      300000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "92cdbd76e437c57f9994cd0ac2fd50c8286f7bdd9ae9a546d7890b2dbbb9aac9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "31edc9537ae8b38cf47d66bb7af1a55f3867d80436134e598ebf1ff3c121c795"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.5)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      500000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "8987fd3ad489a96be514460c11d3417f0a68403dcaab5d7038f9e46d538ee559"
+                  },
+                  "indices": {
+                    "shape": [
+                      500000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "b2e61b52617252a29f93f65bbd58dedb8686d991ec1b45dc5a7b1a6297228390"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "02ff0076b15ddffa2356e26ad13a0ecdc66af2d3ba3d82eeabb0a1f73f737e75"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDensity.time_test_shortest_path(n=1000, density=0.9)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    1000,
+                    1000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      900000
+                    ],
+                    "dtype": "float64",
+                    "sha256": "1f3af38574149f0b6807b7cb47dd7cf5c707ccb7103f33df4689a535beb7e95c"
+                  },
+                  "indices": {
+                    "shape": [
+                      900000
+                    ],
+                    "dtype": "int32",
+                    "sha256": "0a6899b810fe3180b8a477d36adf06f17532a300e1d735548b210e265ffe6393"
+                  },
+                  "indptr": {
+                    "shape": [
+                      1001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "3068cfb5cf9f92b884ca197340d9cbd884ca646b141a9760b96074d6e47fde6f"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f9176c57892b2ed91512a135029419f5ee0f5c2db3270fc23228bf65975bebd2"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='random', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "float64",
+                    "sha256": "181bd9b9cc52f73b8c387657bfdb135a6b895c87ff8bdaa9349c5709afb8d64a"
+                  },
+                  "indices": {
+                    "shape": [
+                      799973
+                    ],
+                    "dtype": "int32",
+                    "sha256": "f386e5fbd70632c43aaae788a43c998575046e843284745dc9fe255d6e781e57"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5c4bef4152b19ad059d67268580f7b4ee183bf483790478fd8c5ef22a1bead65"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='grid', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='random')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='random')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='unit')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_min_only(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_multiple_sources(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraSparse.time_single_source(kind='star', weights='unweighted')",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    16
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b1ee7089c1e999d550bfa8cc91480909f56503477cd35fd566385e6332678e9c"
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='random', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unit', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "134ff05b55763bffb12f9554f3dee71c7936a34e34669a8f9d534031026a5412"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": false
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=0)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=4)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraLimited.time_dijkstra(weights='unweighted', limit=inf)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "float64",
+                    "sha256": "f5bd026ea4bdc183522b8d7e01ed05160450bebcf6605cdd6b1bcfe8d5582024"
+                  },
+                  "indices": {
+                    "shape": [
+                      398734
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bcd460bc6eddb968351c0b22845c2c4b5695065344bcde81e0df324194ed26"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "05bd9747c4d988bf374d0fc339b5f14551e64e7bed7550337301242990df9bde"
+                  }
+                },
+                "unweighted": true
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=1)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=1)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    2
+                  ],
+                  "dtype": "int32",
+                  "sha256": "b7c79f6ac5648bd25585ee498949c3983cfdb5be1d7dcd36ad51678b7c4e9b32"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=16)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=16)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    32
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fa4bc0ea84cc8ef18d5026627a63ed8ea53142e73e4b3ddfcd2992b8e3a18a69"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraDuplicateSources.time_min_only(repeats=256)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraDuplicateSources.time_min_only(repeats=256)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    512
+                  ],
+                  "dtype": "int32",
+                  "sha256": "29f03338599dd8cd8525320cf5be0206d5de9d9e06ac483df89aa1abdfe71d79"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraRepeatedSources.time_min_only(weights='unit', repeats=10000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "a399571da45691389349a8aef68d877bcfe41b6867bbae1560041b3f54deeb60"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    20000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fff38e356f5b955eb7f8fc8b9f08a7306bcd6d887cc822d0e6b9a80cd26b9b9f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraRepeatedSources.time_min_only(weights='random', repeats=10000)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    100000,
+                    100000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "float64",
+                    "sha256": "786a76596b561cabfdf70592601008cefdddc1e32b4728732470fb7adb995f1a"
+                  },
+                  "indices": {
+                    "shape": [
+                      199998
+                    ],
+                    "dtype": "int32",
+                    "sha256": "84825497e0b4fc7fef2537decaca7f172218a5fee671b3c3970c791bf9f8b7f9"
+                  },
+                  "indptr": {
+                    "shape": [
+                      100001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "da0f8fdfa57b9ce674fd5226f5617736671d05d4b298cc28440e12f167911302"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    20000
+                  ],
+                  "dtype": "int32",
+                  "sha256": "fff38e356f5b955eb7f8fc8b9f08a7306bcd6d887cc822d0e6b9a80cd26b9b9f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "case": "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+          "setup": {
+            "baseline": {
+              "case": "DijkstraUnitFrontier.time_multiple_sources(degree=512)",
+              "inputs": {
+                "graph": {
+                  "type": "csr_array",
+                  "format": "csr",
+                  "shape": [
+                    20000,
+                    20000
+                  ],
+                  "dtype": "float64",
+                  "data": {
+                    "shape": [
+                      10110493
+                    ],
+                    "dtype": "float64",
+                    "sha256": "3a5cfcb02c775aedc14b1674bdc0f9d79e82c6f4295b7dcd5ed234a740508403"
+                  },
+                  "indices": {
+                    "shape": [
+                      10110493
+                    ],
+                    "dtype": "int32",
+                    "sha256": "5337567bce4535e378238f521bdb1e9369fc1330a5db3cb2c3d3490f60a87286"
+                  },
+                  "indptr": {
+                    "shape": [
+                      20001
+                    ],
+                    "dtype": "int32",
+                    "sha256": "e36794bd9c475a7ac0c389d2b7f9ece741ecfaf7e873714ab810703d8c14b27f"
+                  }
+                },
+                "indices": {
+                  "shape": [
+                    64
+                  ],
+                  "dtype": "int32",
+                  "sha256": "890146f248531947c9399191e10339c24dd1b78b7ec63336f76406d448ab514f"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "platform": [
+    "Linux",
+    "f3de60a90500",
+    "6.18.64",
+    "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "x86_64"
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "build_manifests": {
+    "baseline": {
+      "created_utc": "2026-12-15T23:09:59.759183+00:00",
+      "source_dir": "/workspace/scratch/0c12673a9383/scipy-m1",
+      "build_dir": "/workspace/scratch/0c12673a9383/m1-build-candidate",
+      "site": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "executable": "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+      "scipy": "2.1.0.dev0+git20261215.1b5e06e",
+      "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/__init__.py",
+      "numpy": "2.3.5",
+      "source_revision": "1b5e06ec5ac78a11bb7c8df4091db15f93904d22",
+      "source_dirty_status": " M benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure.json\n M benchmarks/dijkstra_optimization/polaris/run_limited.py\n?? benchmarks/dijkstra_optimization/polaris/M1_NUMERICS.md\n?? benchmarks/dijkstra_optimization/polaris/check_monitor_tree.py\n?? benchmarks/dijkstra_optimization/polaris/results/baseline-installed-closure-commands.txt\n?? benchmarks/dijkstra_optimization/polaris/results/baseline-installed-closure-v2.json\n?? benchmarks/dijkstra_optimization/polaris/results/benchmark-transport-smoke117.baseline.block0.stderr.txt\n?? benchmarks/dijkstra_optimization/polaris/results/benchmark-transport-smoke117.candidate.block0.stderr.txt\n?? benchmarks/dijkstra_optimization/polaris/results/candidate-install.json\n?? benchmarks/dijkstra_optimization/polaris/results/candidate-installed-build-v2.json\n?? benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure-commands.txt\n?? benchmarks/dijkstra_optimization/polaris/results/fuzz-transport-smoke.stderr.txt\n?? benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117-v2.baseline.block0.stderr.txt\n?? benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.json\n?? benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.monitor.json\n?? benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check.monitor.json\n",
+      "submodules": "-3d21c58225c09243d5a088b1557654d280925e02 doc/source/_static/scipy-mathjax\n 3c5ac6a458ea1b84e04d7053820b3be725d9032a subprojects/array_api_compat (3c5ac6a)\n 6567d72179da3f0c851088ed4f7b8c7433cf2a20 subprojects/array_api_extra (6567d72)\n 7ff2d2b4dec5a01243c215ba875bae3ba6d9aece subprojects/boost_math/math (7ff2d2b)\n 7e2344e93eb688acc430393c12228419fa130b9b subprojects/unuran (heads/main)\n 92888e60c07b78ee6c6709b1d50a4f6079abf43d subprojects/xsf (heads/main)\n",
+      "source_sha256": {
+        "scipy/sparse/csgraph/_shortest_path.pyx": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+        "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+        "scipy/sparse/csgraph/parameters.pxi": "8cd4bdb208af7c822218cc1f32d16bc809c048c1778bace74b29e51ebb2de3c9",
+        "scipy/sparse/csgraph/_validation.py": "a254e1ae292f41366559f3a11f52a8706179621975c405263b32c9911ddf692f",
+        "scipy/sparse/csgraph/_tools.pyx": "f8ade9f8411269cce323c22e96643303471489e3c8ff525b577e06743d509bcd",
+        "scipy/sparse/csgraph/tests/test_shortest_path.py": "db08b1feb0a2d17944161664b0da03330f04da53482c7abc78cf0a94402cb79e",
+        "scipy/sparse/_construct.py": "85fa803fcf68f88d985fd278e12cb74fa5e0aed6fc1b07b1c39af2f15c289959",
+        "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "dc45f966925efa63b043b47d6dd277d668ad2cf5c9a58582cd98dc6cbfd661f2",
+        "meson.build": "b4f11616df8cc0829c6a9b5b27f4ec09d82eed661af76800c7382961d04f1555",
+        "meson.options": "dccb7f6871baf7126afff99f5c2867b56c3fceddc4a02eec1c7a2901d29b701e",
+        "scipy/meson.build": "b4c32447e7bd218850301738ede3b7948191e1633807cfaffa237bde8a913264",
+        "scipy/sparse/csgraph/meson.build": "aa712dcb6033383766ca9dad23d95959961998387b1a44e3b97e21f95612cb9f",
+        "pyproject.toml": "730fe1728d8da5ce5641782b324bce2341ace67c29161f85e7857f096a1fc67a"
+      },
+      "extension_path": "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "b98ced35a07cdc279737958670983d877601980d7e769692caf6ba7291daa37e",
+      "csgraph_binaries": {
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so": "58afa491629bbb001abe014231aacfbf7772de0de009735807d3aaf2f7a1eb19",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so": "1a576670f6900989b2e94eaa90662346c96d74367a92361209c4246a4bc263b9",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so": "dcfc00c31bb62f0916f57804a50bc195a8dfccd8a2f5b34c3631457029809975",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so": "194b780dc2ba110aaaed59c563215c7e3a6c79e0bd2a023b0dfec698b3c2d56b",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so": "b98ced35a07cdc279737958670983d877601980d7e769692caf6ba7291daa37e",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so": "c931abfd3338460ceed13fd1e53d6629ff65c4c9dbc76f86964507d75787901b",
+        "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so": "87840dfd6d806df96366725f2e798d431a81da7660b7d2656e55a79b7d636716"
+      },
+      "meson": {
+        "intro-buildoptions.json": [
+          {
+            "name": "auto_features",
+            "value": "auto",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "enabled",
+              "disabled",
+              "auto"
+            ],
+            "type": "combo",
+            "description": "Override value of all 'auto' features"
+          },
+          {
+            "name": "backend",
+            "value": "ninja",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "ninja",
+              "vs",
+              "vs2010",
+              "vs2012",
+              "vs2013",
+              "vs2015",
+              "vs2017",
+              "vs2019",
+              "vs2022",
+              "vs2026",
+              "xcode",
+              "none"
+            ],
+            "type": "combo",
+            "description": "Backend to use"
+          },
+          {
+            "name": "genvslite",
+            "value": "vs2022",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "vs2022",
+              "vs2026"
+            ],
+            "type": "combo",
+            "description": "Setup multiple buildtype-suffixed ninja-backend build directories, and a [builddir]_vs containing a Visual Studio meta-backend with multiple configurations that calls into them"
+          },
+          {
+            "name": "buildtype",
+            "value": "release",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "plain",
+              "debug",
+              "debugoptimized",
+              "release",
+              "minsize",
+              "custom"
+            ],
+            "type": "combo",
+            "description": "Build type to use"
+          },
+          {
+            "name": "debug",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Enable debug symbols and other information"
+          },
+          {
+            "name": "default_library",
+            "value": "shared",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "shared",
+              "static",
+              "both"
+            ],
+            "type": "combo",
+            "description": "Default library type"
+          },
+          {
+            "name": "default_both_libraries",
+            "value": "shared",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "shared",
+              "static",
+              "auto"
+            ],
+            "type": "combo",
+            "description": "Default library type for both_libraries"
+          },
+          {
+            "name": "install_umask",
+            "value": 18,
+            "section": "core",
+            "machine": "any",
+            "type": "integer",
+            "description": "Default umask to apply on permissions of installed files"
+          },
+          {
+            "name": "layout",
+            "value": "mirror",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "mirror",
+              "flat"
+            ],
+            "type": "combo",
+            "description": "Build directory layout"
+          },
+          {
+            "name": "optimization",
+            "value": "3",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "plain",
+              "0",
+              "g",
+              "1",
+              "2",
+              "3",
+              "s"
+            ],
+            "type": "combo",
+            "description": "Optimization level"
+          },
+          {
+            "name": "prefer_static",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Whether to try static linking before shared linking"
+          },
+          {
+            "name": "strip",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Strip targets on install"
+          },
+          {
+            "name": "unity",
+            "value": "off",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "on",
+              "off",
+              "subprojects"
+            ],
+            "type": "combo",
+            "description": "Unity build"
+          },
+          {
+            "name": "unity_size",
+            "value": 4,
+            "section": "core",
+            "machine": "any",
+            "type": "integer",
+            "description": "Unity block size"
+          },
+          {
+            "name": "warning_level",
+            "value": "1",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "everything"
+            ],
+            "type": "combo",
+            "description": "Compiler warning level to use"
+          },
+          {
+            "name": "werror",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Treat warnings as errors"
+          },
+          {
+            "name": "wrap_mode",
+            "value": "default",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "default",
+              "nofallback",
+              "nodownload",
+              "forcefallback",
+              "nopromote"
+            ],
+            "type": "combo",
+            "description": "Wrap mode"
+          },
+          {
+            "name": "force_fallback_for",
+            "value": [],
+            "section": "core",
+            "machine": "any",
+            "type": "array",
+            "description": "Force fallback for those subprojects"
+          },
+          {
+            "name": "vsenv",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Activate Visual Studio environment"
+          },
+          {
+            "name": "os2_emxomf",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use OMF format on OS/2"
+          },
+          {
+            "name": "pkgconfig.relocatable",
+            "value": false,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Generate pkgconfig files as relocatable"
+          },
+          {
+            "name": "python.bytecompile",
+            "value": 0,
+            "section": "core",
+            "machine": "any",
+            "type": "integer",
+            "description": "Whether to compile bytecode"
+          },
+          {
+            "name": "python.install_env",
+            "value": "prefix",
+            "section": "core",
+            "machine": "any",
+            "choices": [
+              "auto",
+              "prefix",
+              "system",
+              "venv"
+            ],
+            "type": "combo",
+            "description": "Which python environment to install to"
+          },
+          {
+            "name": "python.platlibdir",
+            "value": "",
+            "section": "core",
+            "machine": "any",
+            "type": "string",
+            "description": "Directory for site-specific, platform-specific files."
+          },
+          {
+            "name": "python.purelibdir",
+            "value": "",
+            "section": "core",
+            "machine": "any",
+            "type": "string",
+            "description": "Directory for site-specific, non-platform-specific files."
+          },
+          {
+            "name": "python.allow_limited_api",
+            "value": true,
+            "section": "core",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Whether to allow use of the Python Limited API"
+          },
+          {
+            "name": "python.build_config",
+            "value": "",
+            "section": "core",
+            "machine": "any",
+            "type": "string",
+            "description": "Config file containing the build details for the target Python installation."
+          },
+          {
+            "name": "pkg_config_path",
+            "value": [
+              "/workspace/scratch/0c12673a9383/m1-config"
+            ],
+            "section": "core",
+            "machine": "host",
+            "type": "array",
+            "description": "List of additional paths for pkg-config to search"
+          },
+          {
+            "name": "cmake_prefix_path",
+            "value": [],
+            "section": "core",
+            "machine": "host",
+            "type": "array",
+            "description": "List of additional prefixes for cmake to search"
+          },
+          {
+            "name": "backend_max_links",
+            "value": 0,
+            "section": "backend",
+            "machine": "any",
+            "type": "integer",
+            "description": "Maximum number of linker processes to run or 0 for no limit"
+          },
+          {
+            "name": "b_lto",
+            "value": false,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use link time optimization"
+          },
+          {
+            "name": "b_lundef",
+            "value": true,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use -Wl,--no-undefined when linking"
+          },
+          {
+            "name": "b_asneeded",
+            "value": true,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use -Wl,--as-needed when linking"
+          },
+          {
+            "name": "b_thinlto_cache",
+            "value": false,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use LLVM ThinLTO caching for faster incremental builds"
+          },
+          {
+            "name": "b_staticpic",
+            "value": true,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Build static libraries as position independent"
+          },
+          {
+            "name": "b_coverage",
+            "value": false,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Enable coverage tracking."
+          },
+          {
+            "name": "b_thinlto_cache_dir",
+            "value": "",
+            "section": "base",
+            "machine": "any",
+            "type": "string",
+            "description": "Directory to store ThinLTO cache objects"
+          },
+          {
+            "name": "b_lto_threads",
+            "value": 0,
+            "section": "base",
+            "machine": "any",
+            "type": "integer",
+            "description": "Use multiple threads for Link Time Optimization"
+          },
+          {
+            "name": "b_colorout",
+            "value": "always",
+            "section": "base",
+            "machine": "any",
+            "choices": [
+              "auto",
+              "always",
+              "never"
+            ],
+            "type": "combo",
+            "description": "Use colored output"
+          },
+          {
+            "name": "b_pch",
+            "value": true,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use precompiled headers"
+          },
+          {
+            "name": "b_sanitize",
+            "value": [],
+            "section": "base",
+            "machine": "any",
+            "type": "array",
+            "description": "Code sanitizer to use"
+          },
+          {
+            "name": "b_pgo",
+            "value": "off",
+            "section": "base",
+            "machine": "any",
+            "choices": [
+              "off",
+              "generate",
+              "use"
+            ],
+            "type": "combo",
+            "description": "Use profile guided optimization"
+          },
+          {
+            "name": "b_pie",
+            "value": false,
+            "section": "base",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Build executables as position independent"
+          },
+          {
+            "name": "b_ndebug",
+            "value": "if-release",
+            "section": "base",
+            "machine": "any",
+            "choices": [
+              "true",
+              "false",
+              "if-release"
+            ],
+            "type": "combo",
+            "description": "Disable asserts"
+          },
+          {
+            "name": "c_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the c compiler"
+          },
+          {
+            "name": "c_link_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the c linker"
+          },
+          {
+            "name": "c_std",
+            "value": "c17",
+            "section": "compiler",
+            "machine": "host",
+            "choices": [
+              "none",
+              "c89",
+              "c99",
+              "c11",
+              "c17",
+              "c18",
+              "c2x",
+              "c23",
+              "gnu89",
+              "gnu99",
+              "gnu11",
+              "gnu17",
+              "gnu18",
+              "gnu2x",
+              "gnu23"
+            ],
+            "type": "combo",
+            "description": "c language standard to use"
+          },
+          {
+            "name": "cpp_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the cpp compiler"
+          },
+          {
+            "name": "cpp_link_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the cpp linker"
+          },
+          {
+            "name": "cpp_std",
+            "value": "c++17",
+            "section": "compiler",
+            "machine": "host",
+            "choices": [
+              "none",
+              "c++98",
+              "c++03",
+              "c++11",
+              "c++14",
+              "c++17",
+              "c++1z",
+              "c++2a",
+              "c++20",
+              "c++23",
+              "c++26",
+              "gnu++98",
+              "gnu++03",
+              "gnu++11",
+              "gnu++14",
+              "gnu++17",
+              "gnu++1z",
+              "gnu++2a",
+              "gnu++20",
+              "gnu++23",
+              "gnu++26"
+            ],
+            "type": "combo",
+            "description": "cpp language standard to use"
+          },
+          {
+            "name": "cpp_eh",
+            "value": "default",
+            "section": "compiler",
+            "machine": "host",
+            "choices": [
+              "none",
+              "default",
+              "a",
+              "s",
+              "sc"
+            ],
+            "type": "combo",
+            "description": "C++ exception handling type."
+          },
+          {
+            "name": "cpp_rtti",
+            "value": true,
+            "section": "compiler",
+            "machine": "host",
+            "type": "boolean",
+            "description": "Enable RTTI"
+          },
+          {
+            "name": "cpp_debugstl",
+            "value": false,
+            "section": "compiler",
+            "machine": "host",
+            "type": "boolean",
+            "description": "STL debug mode"
+          },
+          {
+            "name": "cython_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the cython compiler"
+          },
+          {
+            "name": "cython_link_args",
+            "value": [],
+            "section": "compiler",
+            "machine": "host",
+            "type": "array",
+            "description": "Extra arguments passed to the cython linker"
+          },
+          {
+            "name": "cython_version",
+            "value": "3",
+            "section": "compiler",
+            "machine": "host",
+            "choices": [
+              "2",
+              "3"
+            ],
+            "type": "combo",
+            "description": "Python version to target"
+          },
+          {
+            "name": "cython_language",
+            "value": "c",
+            "section": "compiler",
+            "machine": "host",
+            "choices": [
+              "c",
+              "cpp"
+            ],
+            "type": "combo",
+            "description": "Output C or C++ files"
+          },
+          {
+            "name": "prefix",
+            "value": "/workspace/scratch/0c12673a9383/m1-install-candidate",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Installation prefix"
+          },
+          {
+            "name": "bindir",
+            "value": "bin",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Executable directory"
+          },
+          {
+            "name": "datadir",
+            "value": "share",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Data file directory"
+          },
+          {
+            "name": "includedir",
+            "value": "include",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Header file directory"
+          },
+          {
+            "name": "infodir",
+            "value": "share/info",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Info page directory"
+          },
+          {
+            "name": "libdir",
+            "value": "lib",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Library directory"
+          },
+          {
+            "name": "licensedir",
+            "value": "",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Licenses directory"
+          },
+          {
+            "name": "libexecdir",
+            "value": "libexec",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Library executable directory"
+          },
+          {
+            "name": "localedir",
+            "value": "share/locale",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Locale data directory"
+          },
+          {
+            "name": "localstatedir",
+            "value": "var",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Localstate data directory"
+          },
+          {
+            "name": "mandir",
+            "value": "share/man",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Manual page directory"
+          },
+          {
+            "name": "sbindir",
+            "value": "sbin",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "System executable directory"
+          },
+          {
+            "name": "sharedstatedir",
+            "value": "com",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Architecture-independent data directory"
+          },
+          {
+            "name": "sysconfdir",
+            "value": "etc",
+            "section": "directory",
+            "machine": "any",
+            "type": "string",
+            "description": "Sysconf data directory"
+          },
+          {
+            "name": "blas",
+            "value": "scipy-openblas",
+            "section": "user",
+            "machine": "any",
+            "type": "string",
+            "description": "option for BLAS library switching"
+          },
+          {
+            "name": "lapack",
+            "value": "scipy-openblas",
+            "section": "user",
+            "machine": "any",
+            "type": "string",
+            "description": "option for LAPACK library switching"
+          },
+          {
+            "name": "use-ilp64",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Use ILP64 (64-bit integer) BLAS and LAPACK interfaces"
+          },
+          {
+            "name": "cython-blas-abi",
+            "value": "auto",
+            "section": "user",
+            "machine": "any",
+            "choices": [
+              "auto",
+              "lp64",
+              "ilp64"
+            ],
+            "type": "combo",
+            "description": "Integer ABI for the cython_blas/cython_lapack Cython API. Default (auto) matches use-ilp64. Also keeps the low-level wrappers in linalg.blas/linalg.lapack as LP64.This option is a temporary bridge, aim to support ILP64!"
+          },
+          {
+            "name": "blas-symbol-suffix",
+            "value": "auto",
+            "section": "user",
+            "machine": "any",
+            "type": "string",
+            "description": "BLAS and LAPACK symbol suffix to use, if any"
+          },
+          {
+            "name": "mkl-threading",
+            "value": "auto",
+            "section": "user",
+            "machine": "any",
+            "type": "string",
+            "description": "MKL threading method, one of: `seq`, `iomp`, `gomp`, `tbb`"
+          },
+          {
+            "name": "use-g77-abi",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "If set to true, forces using g77 compatibility wrappers for LAPACK functions. The default is to use gfortran ABI for all LAPACK libraries except MKL."
+          },
+          {
+            "name": "use-pythran",
+            "value": true,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "If set to false, disables using Pythran (it falls back to either pure Python code or Cython code, depending on the implementation)."
+          },
+          {
+            "name": "use-simd",
+            "value": true,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "If set to false, disables the hand-written SIMD kernels (which are otherwise built with supported compilers and selected at runtime based on CPU features) and uses only the scalar code."
+          },
+          {
+            "name": "config-output",
+            "value": "auto",
+            "section": "user",
+            "machine": "any",
+            "choices": [
+              "auto",
+              "full",
+              "portable"
+            ],
+            "type": "combo",
+            "description": "Detail level for the installed scipy.__config__; use portable for redistributable binary artifacts. auto selects portable when SOURCE_DATE_EPOCH is set"
+          },
+          {
+            "name": "use-system-libraries",
+            "value": [
+              "none"
+            ],
+            "section": "user",
+            "machine": "any",
+            "choices": [
+              "none",
+              "all",
+              "auto",
+              "boost.math",
+              "qhull"
+            ],
+            "type": "array",
+            "description": "Choose which system libraries for subprojects if they are available."
+          },
+          {
+            "name": "highs:debug_sol",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "debug_sol"
+          },
+          {
+            "name": "highs:do_install",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "do_install"
+          },
+          {
+            "name": "highs:fast_build",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "fast_build"
+          },
+          {
+            "name": "highs:highsint64",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "highsint64"
+          },
+          {
+            "name": "highs:use_zlib",
+            "value": "disabled",
+            "section": "user",
+            "machine": "any",
+            "choices": [
+              "enabled",
+              "disabled",
+              "auto"
+            ],
+            "type": "combo",
+            "description": "use_zlib"
+          },
+          {
+            "name": "highs:with_csharp",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "with_csharp"
+          },
+          {
+            "name": "highs:with_fortran",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "with_fortran"
+          },
+          {
+            "name": "highs:with_pybind11",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "with_pybind11"
+          },
+          {
+            "name": "highs:with_stdcall",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Build highs with the __stdcall convention"
+          },
+          {
+            "name": "highs:with_tests",
+            "value": false,
+            "section": "user",
+            "machine": "any",
+            "type": "boolean",
+            "description": "with_tests"
+          },
+          {
+            "name": "errorlogs",
+            "value": true,
+            "section": "test",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Whether to print the logs from failing tests"
+          },
+          {
+            "name": "stdsplit",
+            "value": true,
+            "section": "test",
+            "machine": "any",
+            "type": "boolean",
+            "description": "Split stdout and stderr in test logs"
+          }
+        ],
+        "intro-compilers.json": {
+          "host": {
+            "c": {
+              "id": "gcc",
+              "exelist": [
+                "cc"
+              ],
+              "linker_exelist": [
+                "cc"
+              ],
+              "file_suffixes": [
+                "c"
+              ],
+              "default_suffix": "c",
+              "version": "14.2.0",
+              "full_version": "cc (Debian 14.2.0-19) 14.2.0",
+              "linker_id": "ld.bfd"
+            },
+            "cpp": {
+              "id": "gcc",
+              "exelist": [
+                "c++"
+              ],
+              "linker_exelist": [
+                "c++"
+              ],
+              "file_suffixes": [
+                "cpp",
+                "cppm",
+                "cc",
+                "cp",
+                "cxx",
+                "c++",
+                "hh",
+                "hp",
+                "hpp",
+                "ipp",
+                "hxx",
+                "h++",
+                "ino",
+                "ixx",
+                "CPP",
+                "C",
+                "HPP",
+                "H"
+              ],
+              "default_suffix": "cpp",
+              "version": "14.2.0",
+              "full_version": "c++ (Debian 14.2.0-19) 14.2.0",
+              "linker_id": "ld.bfd"
+            },
+            "cython": {
+              "id": "cython",
+              "exelist": [
+                "cython"
+              ],
+              "linker_exelist": [
+                "cython"
+              ],
+              "file_suffixes": [
+                "pyx"
+              ],
+              "default_suffix": "pyx",
+              "version": "3.3.2",
+              "full_version": null,
+              "linker_id": "cython"
+            }
+          },
+          "build": {
+            "c": {
+              "id": "gcc",
+              "exelist": [
+                "cc"
+              ],
+              "linker_exelist": [
+                "cc"
+              ],
+              "file_suffixes": [
+                "c"
+              ],
+              "default_suffix": "c",
+              "version": "14.2.0",
+              "full_version": "cc (Debian 14.2.0-19) 14.2.0",
+              "linker_id": "ld.bfd"
+            },
+            "cpp": {
+              "id": "gcc",
+              "exelist": [
+                "c++"
+              ],
+              "linker_exelist": [
+                "c++"
+              ],
+              "file_suffixes": [
+                "cpp",
+                "cppm",
+                "cc",
+                "cp",
+                "cxx",
+                "c++",
+                "hh",
+                "hp",
+                "hpp",
+                "ipp",
+                "hxx",
+                "h++",
+                "ino",
+                "ixx",
+                "CPP",
+                "C",
+                "HPP",
+                "H"
+              ],
+              "default_suffix": "cpp",
+              "version": "14.2.0",
+              "full_version": "c++ (Debian 14.2.0-19) 14.2.0",
+              "linker_id": "ld.bfd"
+            },
+            "cython": {
+              "id": "cython",
+              "exelist": [
+                "cython"
+              ],
+              "linker_exelist": [
+                "cython"
+              ],
+              "file_suffixes": [
+                "pyx"
+              ],
+              "default_suffix": "pyx",
+              "version": "3.3.2",
+              "full_version": null,
+              "linker_id": "cython"
+            }
+          }
+        },
+        "intro-dependencies.json": [
+          {
+            "name": "python",
+            "type": "system",
+            "version": "3.12",
+            "compile_args": [
+              "-I/install/include/python3.12",
+              "-I/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12"
+            ],
+            "link_args": [],
+            "include_directories": [],
+            "sources": [],
+            "extra_files": [],
+            "dependencies": [],
+            "depends": [],
+            "meson_variables": []
+          },
+          {
+            "name": "threads",
+            "type": "system",
+            "version": "unknown",
+            "compile_args": [
+              "-pthread"
+            ],
+            "link_args": [
+              "-pthread"
+            ],
+            "include_directories": [],
+            "sources": [],
+            "extra_files": [],
+            "dependencies": [],
+            "depends": [],
+            "meson_variables": [
+              "thread_dep"
+            ]
+          },
+          {
+            "name": "numpy",
+            "type": "pkgconfig",
+            "version": "2.2.4",
+            "compile_args": [
+              "-I/usr/lib/x86_64-linux-gnu/python3-numpy/numpy/_core/include"
+            ],
+            "link_args": [],
+            "include_directories": [],
+            "sources": [],
+            "extra_files": [],
+            "dependencies": [],
+            "depends": [],
+            "meson_variables": [
+              "_numpy_dep"
+            ]
+          },
+          {
+            "name": "pybind11",
+            "type": "config-tool",
+            "version": "3.1.0",
+            "compile_args": [
+              "-I/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12",
+              "-I/workspace/scratch/0c12673a9383/m1-env/lib/python3.12/site-packages/pybind11/include"
+            ],
+            "link_args": [],
+            "include_directories": [],
+            "sources": [],
+            "extra_files": [],
+            "dependencies": [],
+            "depends": [],
+            "meson_variables": [
+              "_pybind11_dep",
+              "dep"
+            ]
+          },
+          {
+            "name": "scipy-openblas",
+            "type": "pkgconfig",
+            "version": "0.3.34.481.6",
+            "compile_args": [
+              "-I/workspace/scratch/0c12673a9383/m1-env/lib/python3.12/site-packages/scipy_openblas32/include",
+              "-DBLAS_SYMBOL_PREFIX=scipy_"
+            ],
+            "link_args": [
+              "/workspace/scratch/0c12673a9383/m1-env/lib/python3.12/site-packages/scipy_openblas32/lib/libscipy_openblas.so",
+              "-Wl,-rpath,/workspace/scratch/0c12673a9383/m1-env/lib/python3.12/site-packages/scipy_openblas32/lib"
+            ],
+            "include_directories": [],
+            "sources": [],
+            "extra_files": [],
+            "dependencies": [],
+            "depends": [],
+            "meson_variables": [
+              "blas",
+              "lapack"
+            ]
+          }
+        ],
+        "intro-buildsystem_files.json": [
+          "/workspace/scratch/0c12673a9383/scipy-m1/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/tools/building/gitversion.py",
+          "/workspace/scratch/0c12673a9383/scipy-m1/meson.options",
+          "/workspace/scratch/0c12673a9383/m1-env/bin/pythran",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_compat/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_compat/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_compat/vendor_tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra/tests/main/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra/tests/run_deps/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra/tests/vendoring/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/cobyqa/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/duccfft/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/pyprima/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/unuran/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/xsf/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/biteopt/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/boost_math/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/qhull_r/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/meson.build",
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/scipy_config.h.in",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/__config__.py.in",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_build_utils/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_external/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_external/packaging_version/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_lib/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_lib/src/messagestream_config.h.in",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_lib/_uarray/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/_lib/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/linalg/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/linalg/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/linalg/tests/data/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/special/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/special/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/special/_precompute/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/sparsetools/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/csgraph/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/csgraph/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_propack/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_isolve/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_isolve/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_dsolve/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/superlu/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/superlu/superlu/SRC/superlu_config.h.in",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/superlu/scipy_superlu_config.h",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_dsolve/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/arpack/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/arpack/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/lobpcg/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/lobpcg/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/_eigen/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/linalg/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/_levy_stable/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/_univariate_distribution/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/_univariate_distribution/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/_unuran/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/_rcont/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/data/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/data/levy_stable/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/data/nist_anova/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/data/nist_linregress/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/stats/tests/test_generation/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fft/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fft/_duccfft/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fft/_duccfft/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fft/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/matlab/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/matlab/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/arff/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/arff/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/_harwell_boeing/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/_harwell_boeing/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/_fast_matrix_market/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/_fast_matrix_market/fast_matrix_market/dependencies/fast_float/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/io/_fast_matrix_market/fast_matrix_market/dependencies/ryu/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_lsq/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_trlib/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_trustregion_constr/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_trustregion_constr/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/cython_optimize/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_shgo_lib/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/_highspy/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/highs/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/highs/meson_options.txt",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/highs/highs/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/subprojects/highs/highs/HConfig.h.meson.in",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/optimize/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/distance/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/distance/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/transform/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/spatial/transform/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/cluster/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/cluster/hierarchy/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/cluster/hierarchy/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/cluster/vq/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/cluster/vq/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/constants/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/constants/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fftpack/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/fftpack/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/integrate/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/integrate/_ivp/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/integrate/_ivp/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/integrate/_rules/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/integrate/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/differentiate/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/differentiate/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/signal/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/signal/windows/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/signal/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/interpolate/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/interpolate/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/ndimage/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/ndimage/tests/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/datasets/meson.build",
+          "/workspace/scratch/0c12673a9383/scipy-m1/scipy/datasets/tests/meson.build"
+        ]
+      },
+      "packages": {
+        "numpy": "2.3.5",
+        "Cython": "3.3.2",
+        "meson": "1.12.1",
+        "meson-python": "0.22.1",
+        "ninja": "1.13.2",
+        "pybind11": "3.1.0",
+        "pythran": "0.19.0",
+        "scipy-openblas32": "0.3.34.481.6",
+        "pytest": "9.2.0",
+        "sparse": "0.19.3",
+        "numba": "0.68.1"
+      },
+      "imported_full_subpackages": [
+        "fft",
+        "integrate",
+        "linalg",
+        "optimize",
+        "special",
+        "stats",
+        "sparse.csgraph"
+      ],
+      "affinity": [
+        6
+      ]
+    }
+  },
+  "expected_input_inventory_sha256": "bd60dc92194fa3d0e8db3388faf8424b33ae64344bd76af8d9fc977f9f1d8890"
+}

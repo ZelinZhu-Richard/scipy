@@ -174,6 +174,9 @@ def worker_main(args):
                 'inventory': [x[3] for x in inventory],
             }
         elif command == 'setup':
+            # A bound method owns its instance. Release the previous graph
+            # before generating the next one, outside the timed endpoint.
+            method = instance = None
             cls, name, parameters, label = inventory[request['index']]
             instance = cls()
             instance.setup(*parameters)
@@ -271,9 +274,13 @@ def summarize(record):
             result['previous_speedup'] = medians['baseline'] / medians['previous']
         per_case.append(result)
     groups = {}
-    for group in ('primary', 'additional', 'all'):
-        selected = [r for r in per_case if group == 'all' or
-                    (r['case'].split('.')[0] in PRIMARY) == (group == 'primary')]
+    families = sorted({row['case'].split('.')[0] for row in per_case})
+    for group in ('primary', 'additional', 'all', *families):
+        if group in families:
+            selected = [row for row in per_case if row['case'].split('.')[0] == group]
+        else:
+            selected = [r for r in per_case if group == 'all' or
+                        (r['case'].split('.')[0] in PRIMARY) == (group == 'primary')]
         if selected:
             ratios = [r['speedup'] for r in selected]
             groups[group] = {'count': len(ratios),

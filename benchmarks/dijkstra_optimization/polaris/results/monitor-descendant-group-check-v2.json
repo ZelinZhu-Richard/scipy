@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py",
+    "--log",
+    "benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.monitor.log",
+    "--record",
+    "benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.monitor.json",
+    "--max-rss-gib",
+    "0.05",
+    "--timeout-seconds",
+    "15",
+    "--",
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "-c",
+    "import subprocess,sys; subprocess.run([sys.executable,\"-c\",'import os,time; from pathlib import Path; data=bytearray(96*1024*1024); data[::4096]=b\"x\"*len(data[::4096]); print(os.getpid(),os.getpgrp(),len(data),flush=True); time.sleep(3); Path(\\'/tmp/m1-monitor-tree-ahb4yp71/child-survived.txt\\').write_text(\"survived\")'],process_group=0)"
+  ],
+  "monitor_exit_code": 143,
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5",
+  "checker_sha256": "14a3cd9f40fa199316aa08ff8201d4ab889a262b9c2698d3c948ead937ab702a",
+  "child_created_separate_process_group": true,
+  "requested_child_allocation_bytes": 100663296,
+  "allocation_may_be_interrupted_before_completion": true,
+  "sampled_tree_peak_bytes": 68943872,
+  "child_survival_marker_absent": true,
+  "monitor_record": "benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check-v2.monitor.json",
+  "scope": "sampled descendant inclusion and termination; not a hard transient-memory cap"
+}

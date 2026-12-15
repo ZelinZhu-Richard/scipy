@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "-c",
+    "import subprocess,sys; subprocess.run([sys.executable,\"-c\",'import os,time; from pathlib import Path; data=bytearray(96*1024*1024); data[::4096]=b\"x\"*len(data[::4096]); print(os.getpid(),os.getpgrp(),len(data),flush=True); time.sleep(3); Path(\\'/tmp/m1-monitor-tree-u4w63dzu/child-survived.txt\\').write_text(\"survived\")'],process_group=0)"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T23:08:27.067763+00:00",
+  "finished_utc": "2026-12-15T23:08:27.534411+00:00",
+  "wall_seconds": 0.466646621000109,
+  "exit_code": -15,
+  "peak_sampled_aggregate_rss_bytes": 76283904,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 53687091,
+  "timeout_seconds": 15.0,
+  "termination_reason": "sampled descendant-tree RSS exceeded ceiling",
+  "child_user_cpu_seconds": 0.027963,
+  "child_system_cpu_seconds": 0.029196999999999997,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/monitor-descendant-group-check.monitor.log",
+  "monitor_sha256": "bc53690c90d5e23549a2c92c7fc5e09215bc38f35a3b9881ad51758ca370ee8e"
+}

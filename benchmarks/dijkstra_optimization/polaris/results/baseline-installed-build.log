@@ -1,0 +1,332 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-baseline'
+[1/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Model.cpp.o
+[2/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_KktMatrix.cpp.o
+[3/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_PreProcess.cpp.o
+[4/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Refine.cpp.o
+[5/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_UpLookingSolver.cpp.o
+[6/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Solver.cpp.o
+[7/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Analyse.cpp.o
+[8/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_CallAndTimeBlas.cpp.o
+[9/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_CliqueStack.cpp.o
+[10/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DataCollector.cpp.o
+[11/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DenseFactHybrid.cpp.o
+[12/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DenseFactKernel.cpp.o
+[13/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DgemmParallel.cpp.o
+[14/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FactorHighs_c_api.cpp.o
+[15/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FactorHighs.cpp.o
+[16/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Factorise.cpp.o
+[17/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FormatHandler.cpp.o
+[18/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_HybridHybridFormatHandler.cpp.o
+[19/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_HybridSolveHandler.cpp.o
+[20/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_KrylovMethodsIpm.cpp.o
+[21/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_SolveHandler.cpp.o
+[22/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Numeric.cpp.o
+[23/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Swaps.cpp.o
+[24/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Symbolic.cpp.o
+[25/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_Auxiliary.cpp.o
+[26/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_KrylovMethods.cpp.o
+[27/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_VectorOperations.cpp.o
+[28/528] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_Logger.cpp.o
+[29/528] Generating 'scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/_ckdtree.cpp'
+[30/528] Generating 'scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so.p/_voronoi.c'
+[31/528] Generating 'scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/_qhull.c'
+[32/528] Generating 'scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so.p/_hausdorff.c'
+[33/528] Generating 'scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so.p/_rotation_cy.c'
+[34/528] Generating 'scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so.p/_rigid_transform_cy.c'
+[35/528] Generating 'scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so.p/_hierarchy.c'
+[36/528] Generating 'scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so.p/_optimal_leaf_ordering.c'
+[37/528] Generating 'scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so.p/_vq.c'
+[38/528] Generating 'scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so.p/convolve.c'
+[39/528] Generating 'scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so.p/_max_len_seq_inner.cpp'
+[40/528] Generating 'scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so.p/_peak_finding_utils.c'
+[41/528] Generating 'scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so.p/_sosfilt.c'
+[42/528] Generating 'scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so.p/_upfirdn_apply.c'
+[43/528] Generating 'scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so.p/_interpnd.c'
+[44/528] Generating 'scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so.p/_rgi_cython.c'
+[45/528] Generating 'scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so.p/_ppoly.c'
+[46/528] Compiling C++ object scipy/interpolate/lib__fitpack.a.p/src___fitpack.cc.o
+[47/528] Generating 'scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so.p/_rbfinterp_pythran.cpp'
+[48/528] Generating 'scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so.p/_rbfinterp_kernel_pythran.cpp'
+[49/528] Generating 'scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so.p/_cytest.c'
+[50/528] Linking static target subprojects/qhull_r/liblibqhull_r.a
+[51/528] Linking static target scipy/libdummy_g77_abi_wrappers.a
+[52/528] Linking static target scipy/_build_utils/libblas_lapack_wrapper_lib_lp64.a
+[53/528] Generating 'scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so.p/_ni_label.c'
+[54/528] Compiling C object scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ccallback_c.c.o
+[55/528] Compiling C object scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so.p/src__test_ccallback.c.o
+[56/528] Compiling C object scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so.p/_fpumode.c.o
+[57/528] Compiling C object scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so.p/meson-generated__test_deprecation_call.c.o
+[58/528] Compiling C object scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so.p/meson-generated__test_deprecation_def.c.o
+[59/528] Compiling C object scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a.p/meson-generated_.._blas_lapack_wrappers_ilp64.c.o
+[60/528] Compiling C object scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so.p/meson-generated_messagestream.c.o
+[61/528] Compiling C++ object scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so.p/vectorcall.cxx.o
+[62/528] Compiling C++ object scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so.p/_uarray_dispatch.cxx.o
+[63/528] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l1.cpp.o
+[64/528] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l3.cpp.o
+[65/528] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_docs.cpp.o
+[66/528] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l2.cpp.o
+[67/528] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_module.cpp.o
+[68/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_docs.cpp.o
+[69/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen_banded.cpp.o
+[70/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen.cpp.o
+[71/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen_tri.cpp.o
+[72/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_pos_def.cpp.o
+[73/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_pos_def_tri.cpp.o
+[74/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_sym_herm.cpp.o
+[75/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_module.cpp.o
+[76/528] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_other.cpp.o
+[77/528] Compiling C++ object scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__batched_linalg_module.cpp.o
+[78/528] Compiling C object scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so.p/meson-generated__solve_toeplitz.c.o
+[79/528] Compiling C object scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so.p/meson-generated__matfuncs_sqrtm_triu.c.o
+[80/528] Compiling C object scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_blas.c.o
+[81/528] Compiling C object scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_lapack.c.o
+[82/528] Compiling C object scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so.p/meson-generated__decomp_interpolative.c.o
+[83/528] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/_matfuncsmodule.c.o
+[84/528] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__matfuncs_expm.c.o
+[85/528] Compiling C object scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so.p/meson-generated__decomp_update.c.o
+[86/528] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__matfuncs_sqrtm.c.o
+[87/528] Compiling C object scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__cythonized_array_utils.c.o
+[88/528] Linking static target scipy/special/libcdflib.a
+[89/528] Compiling C++ object scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__linalg_pythran.cpp.o
+[90/528] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_special_ufuncs_docs.cpp.o
+[91/528] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[92/528] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/_gufuncs.cpp.o
+[93/528] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/_gufuncs_docs.cpp.o
+[94/528] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[95/528] Compiling C++ object scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so.p/meson-generated__specfun.cpp.o
+[96/528] Compiling C object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ufuncs.c.o
+[97/528] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_special_ufuncs.cpp.o
+In file included from /usr/include/c++/14/bits/stl_algobase.h:71,
+                 from /usr/include/c++/14/bits/specfun.h:43,
+                 from /usr/include/c++/14/cmath:3906,
+                 from /usr/include/c++/14/math.h:36,
+                 from /opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12/pyport.h:195,
+                 from /opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12/Python.h:38,
+                 from ../scipy-m1-baseline/subprojects/xsf/include/xsf/numpy.h:4,
+                 from ../scipy-m1-baseline/scipy/special/_special_ufuncs.cpp:9:
+In member function ‘constexpr bool __gnu_cxx::__ops::_Iter_comp_iter<_Compare>::operator()(_Iterator1, _Iterator2) [with _Iterator1 = unsigned int*; _Iterator2 = unsigned int*; _Compare = std::less<double>]’,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:88:17,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/predefined_ops.h:158:30: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~
+In file included from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_1F1_recurrence.hpp:18,
+                 from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/hypergeometric_1F1.hpp:19,
+                 from ../scipy-m1-baseline/scipy/special/boost_special_functions.h:12,
+                 from ../scipy-m1-baseline/scipy/special/_special_ufuncs.cpp:69:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/stl_pair.h:61,
+                 from /usr/include/c++/14/bits/stl_algobase.h:64:
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:102:16,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:91:20,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+[98/528] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[99/528] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/dd_real_wrappers.cpp.o
+[100/528] Compiling C++ object scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ufuncs_cxx.cpp.o
+[101/528] Compiling C++ object scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[102/528] Compiling C object scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ellip_harm_2.c.o
+[103/528] Compiling C++ object scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[104/528] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/cython_special_wrappers.cpp.o
+In file included from /usr/include/c++/14/bits/stl_algobase.h:71,
+                 from /usr/include/c++/14/algorithm:60,
+                 from ../scipy-m1-baseline/scipy/special/mathieu.h:34,
+                 from ../scipy-m1-baseline/scipy/special/cython_special_wrappers.cpp:1:
+In member function ‘constexpr bool __gnu_cxx::__ops::_Iter_comp_iter<_Compare>::operator()(_Iterator1, _Iterator2) [with _Iterator1 = unsigned int*; _Iterator2 = unsigned int*; _Compare = std::less<double>]’,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:88:17,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/predefined_ops.h:158:30: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~
+In file included from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_1F1_recurrence.hpp:18,
+                 from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/hypergeometric_1F1.hpp:19,
+                 from ../scipy-m1-baseline/scipy/special/boost_special_functions.h:12,
+                 from ../scipy-m1-baseline/scipy/special/cython_special_wrappers.cpp:69:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/stl_pair.h:61,
+                 from /usr/include/c++/14/bits/stl_algobase.h:64:
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:102:16,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:91:20,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+[105/528] Compiling C object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_special.c.o
+[106/528] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[107/528] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/dd_real_wrappers.cpp.o
+[108/528] Compiling C object scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so.p/meson-generated__csparsetools.c.o
+[109/528] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/cython_special_wrappers.cpp.o
+In file included from /usr/include/c++/14/bits/stl_algobase.h:71,
+                 from /usr/include/c++/14/algorithm:60,
+                 from ../scipy-m1-baseline/scipy/special/mathieu.h:34,
+                 from ../scipy-m1-baseline/scipy/special/cython_special_wrappers.cpp:1:
+In member function ‘constexpr bool __gnu_cxx::__ops::_Iter_comp_iter<_Compare>::operator()(_Iterator1, _Iterator2) [with _Iterator1 = unsigned int*; _Iterator2 = unsigned int*; _Compare = std::less<double>]’,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:88:17,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/predefined_ops.h:158:30: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~
+In file included from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_1F1_recurrence.hpp:18,
+                 from ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/hypergeometric_1F1.hpp:19,
+                 from ../scipy-m1-baseline/scipy/special/boost_special_functions.h:12,
+                 from ../scipy-m1-baseline/scipy/special/cython_special_wrappers.cpp:69:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/bits/stl_pair.h:61,
+                 from /usr/include/c++/14/bits/stl_algobase.h:64:
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:102:16,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = unsigned int]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = unsigned int*; _ForwardIterator2 = unsigned int*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘void std::__move_median_to_first(_Iterator, _Iterator, _Iterator, _Iterator, _Compare) [with _Iterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:91:20,
+    inlined from ‘_RandomAccessIterator std::__unguarded_partition_pivot(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1855:34,
+    inlined from ‘void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = unsigned int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1889:38,
+    inlined from ‘void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_comp_iter<less<double> >]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘void std::sort(_RAIter, _RAIter, _Compare) [with _RAIter = unsigned int*; _Compare = less<double>]’ at /usr/include/c++/14/bits/stl_algo.h:4805:18,
+    inlined from ‘unsigned int boost::math::detail::set_crossover_locations(const Seq&, const Seq&, const Real&, unsigned int*) [with Seq = std::array<double, 1>; Real = double]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:85:21,
+    inlined from ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’ at ../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:295:56:
+/usr/include/c++/14/bits/move.h:236:11: warning: array subscript [8, 1152921504606846975] is outside array bounds of ‘unsigned int [5]’ [-Warray-bounds=]
+  236 |       __b = _GLIBCXX_MOVE(__tmp);
+      |           ^
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp: In function ‘std::pair<_ForwardIterator, _ForwardIterator> boost::math::detail::hypergeometric_pFq_checked_series_impl(const Seq&, const Seq&, const Real&, const Policy&, const Terminal&, long long int&) [with Seq = std::array<double, 1>; Real = double; Policy = boost::math::policies::policy<boost::math::policies::promote_float<false>, boost::math::policies::promote_double<false>, boost::math::policies::max_root_iterations<400>, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy, boost::math::policies::default_policy>; Terminal = iteration_terminator]’:
+../scipy-m1-baseline/subprojects/boost_math/math/include/boost/math/special_functions/detail/hypergeometric_pFq_checked_series.hpp:293:18: note: at offset [32, 4611686018427387900] into object ‘crossover_locations’ of size 20
+  293 |         unsigned crossover_locations[BOOST_MATH_PFQ_MAX_B_TERMS];
+      |                  ^~~~~~~~~~~~~~~~~~~
+[110/528] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/csc.cxx.o
+[111/528] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/bsr.cxx.o
+[112/528] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/csr.cxx.o
+[113/528] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/other.cxx.o
+[114/528] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/sparsetools.cxx.o
+[115/528] Compiling C object scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so.p/meson-generated__flow.c.o
+[116/528] Compiling C object scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so.p/meson-generated__min_spanning_tree.c.o
+[117/528] Compiling C object scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so.p/meson-generated__matching.c.o
+[118/528] Compiling C object scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so.p/meson-generated__reordering.c.o
+[119/528] Compiling C object scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so.p/meson-generated__tools.c.o
+[120/528] Compiling C++ object scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so.p/meson-generated__traversal.cpp.o
+[121/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_common.c.o
+[122/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_gemm_overwrite.c.o
+[123/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_getu0.c.o
+[124/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_gs.c.o
+[125/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lanbpro.c.o
+[126/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lansvd_irl.c.o
+[127/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lansvd.c.o
+[128/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_ritzvec.c.o
+[129/528] Compiling C++ object scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/meson-generated__shortest_path.cpp.o
+[130/528] Linking static target subprojects/superlu/libsuperlu.a
+[131/528] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/_propackmodule.c.o
+[132/528] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superlu_utils.c.o
+[133/528] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superlumodule.c.o
+[134/528] Linking static target scipy/sparse/linalg/_eigen/arpack/libarnaud.a
+[135/528] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superluobject.c.o
+[136/528] Compiling C object scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so.p/_arpackmodule.c.o
+[137/528] Compiling C object scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ansari_swilk_statistics.c.o
+[138/528] Compiling C object scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so.p/meson-generated__sobol.c.o
+[139/528] Compiling C++ object scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qmc_cy.cpp.o
+[140/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/meson-generated__biasedurn.cpp.o
+[141/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_fnchyppr.cpp.o
+[142/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_impls.cpp.o
+[143/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_stoc1.cpp.o
+[144/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_stoc3.cpp.o
+[145/528] Compiling C object scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so.p/meson-generated__stats.c.o
+[146/528] Compiling C object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/libnpyrandom_distributions.c.o
+[147/528] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_wnchyppr.cpp.o
+[148/528] Compiling C++ object scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qmvnt_cy.cpp.o
+[149/528] Linking static target scipy/stats/_levy_stable/lib_levyst.a
+[150/528] Compiling C object scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so.p/meson-generated_levyst.c.o
+[151/528] Compiling C++ object scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__stats_pythran.cpp.o
+[152/528] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cemp.c.o
+[153/528] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_condi.c.o
+[154/528] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cont.c.o
+[155/528] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_corder.c.o
+[156/528] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cvec.c.o

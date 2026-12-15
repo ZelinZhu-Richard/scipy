@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/meson",
+    "install",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--no-rebuild"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T23:09:18.197931+00:00",
+  "finished_utc": "2026-12-15T23:09:31.744287+00:00",
+  "wall_seconds": 13.545324315000471,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 48275456,
+  "peak_sample_processes": [
+    {
+      "pid": 5,
+      "parent": 2,
+      "process_group": 5,
+      "session": 5,
+      "rss_bytes": 35192832
+    },
+    {
+      "pid": 9,
+      "parent": 5,
+      "process_group": 5,
+      "session": 5,
+      "rss_bytes": 13082624
+    }
+  ],
+  "root_child_pid": 5,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 536870912,
+  "timeout_seconds": 300.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 3.773504,
+  "child_system_cpu_seconds": 3.550158,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-install.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

@@ -1,0 +1,72 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py",
+    "--baseline-site",
+    "/workspace/scratch/0c12673a9383/m1-install-baseline/lib/python3.12/site-packages",
+    "--candidate-site",
+    "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--baseline-manifest",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/baseline-full-manifest.json",
+    "--candidate-manifest",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-full-manifest.json",
+    "--expected-inputs",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117-v2.json",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/full-build-regression-pilot.json",
+    "--blocks",
+    "4",
+    "--repeats",
+    "3",
+    "--sample-time",
+    "0.10",
+    "--warmups",
+    "2",
+    "--cpu",
+    "2",
+    "--case-regex",
+    "DijkstraForests.*cycle|DijkstraComponentPolicy.*positive.*0\\.5"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-15T23:22:03.584527+00:00",
+  "finished_utc": "2026-12-15T23:22:21.226984+00:00",
+  "wall_seconds": 17.642466959001467,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 163835904,
+  "peak_sample_processes": [
+    {
+      "pid": 5,
+      "parent": 2,
+      "process_group": 5,
+      "session": 5,
+      "rss_bytes": 17375232
+    },
+    {
+      "pid": 18,
+      "parent": 5,
+      "process_group": 5,
+      "session": 5,
+      "rss_bytes": 72237056
+    },
+    {
+      "pid": 19,
+      "parent": 5,
+      "process_group": 5,
+      "session": 5,
+      "rss_bytes": 74223616
+    }
+  ],
+  "root_child_pid": 5,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 4294967296,
+  "timeout_seconds": 120.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 15.693367,
+  "child_system_cpu_seconds": 1.352382,
+  "affinity": [
+    2
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/full-build-regression-pilot.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

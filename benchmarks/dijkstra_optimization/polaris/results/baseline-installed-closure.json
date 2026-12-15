@@ -1375,5 +1375,7 @@
     "all"
   ],
   "omitted_commands_file": "benchmarks/dijkstra_optimization/polaris/results/baseline-installed-closure.omitted-commands.txt.gz",
-  "status": "running"
+  "status": "interrupted",
+  "tool_exit_code": 130,
+  "interruption_reason": "resume under corrected descendant/session memory monitor; compilation outputs retained"
 }

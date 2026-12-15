@@ -1,0 +1,178 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-candidate'
+[1/177] Linking static target scipy/optimize/_highspy/libhighs.a
+[2/177] Compiling C++ object scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_highs_highspy_highs_bindings.cpp.o
+[3/177] Compiling C++ object scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so.p/highs_options.cpp.o
+[4/177] Compiling C object scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qhull.c.o
+[5/177] Compiling C object scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/qhull_misc.c.o
+[6/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ckdtree.cpp.o
+[7/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_build.cxx.o
+[8/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_count_neighbors.cxx.o
+[9/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query.cxx.o
+[10/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_ball_point.cxx.o
+[11/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_ball_tree.cxx.o
+[12/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_pairs.cxx.o
+[13/177] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_sparse_distances.cxx.o
+[14/177] Compiling C object scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so.p/meson-generated__voronoi.c.o
+[15/177] Compiling C object scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so.p/src_distance_wrap.c.o
+[16/177] Compiling C++ object scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so.p/src_distance_pybind.cpp.o
+[17/177] Compiling C object scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so.p/meson-generated__hausdorff.c.o
+[18/177] Compiling C object scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rotation_cy.c.o
+[19/177] Compiling C object scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rigid_transform_cy.c.o
+[20/177] Compiling C object scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__hierarchy.c.o
+[21/177] Compiling C object scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so.p/meson-generated__optimal_leaf_ordering.c.o
+[22/177] Compiling C object scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so.p/meson-generated__vq.c.o
+[23/177] Compiling C object scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so.p/meson-generated_convolve.c.o
+[24/177] Compiling C object scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so.p/__quadpack.c.o
+[25/177] Compiling C object scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so.p/_odepackmodule.c.o
+[26/177] Compiling C object scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so.p/src_lsoda.c.o
+[27/177] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/_dzvodemodule.c.o
+[28/177] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/src_vode.c.o
+[29/177] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/src_zvode.c.o
+[30/177] Compiling C object scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so.p/_dopmodule.c.o
+[31/177] Compiling C object scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so.p/src_dop.c.o
+[32/177] Compiling C object scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so.p/tests__test_multivariate.c.o
+[33/177] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_firfilter.cc.o
+[34/177] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_sigtoolsmodule.cc.o
+[35/177] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_medianfilter.cc.o
+[36/177] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_lfilter.cc.o
+[37/177] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_correlate_nd.cc.o
+[38/177] Compiling C++ object scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so.p/meson-generated__max_len_seq_inner.cpp.o
+[39/177] Compiling C object scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__peak_finding_utils.c.o
+[40/177] Compiling C object scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so.p/meson-generated__sosfilt.c.o
+[41/177] Compiling C object scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so.p/meson-generated__upfirdn_apply.c.o
+[42/177] Compiling C++ object scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so.p/_splinemodule.cc.o
+[43/177] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/_fftconv_pybind.cc.o
+[44/177] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_mav.cc.o
+[45/177] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_string_utils.cc.o
+[46/177] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_threading.cc.o
+[47/177] Compiling C object scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so.p/meson-generated__interpnd.c.o
+[48/177] Compiling C object scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ppoly.c.o
+[49/177] Compiling C object scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rgi_cython.c.o
+[50/177] Linking static target scipy/interpolate/lib__fitpack.a
+[51/177] Compiling C++ object scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so.p/src__dierckxmodule.cc.o
+[52/177] Compiling C object scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so.p/src__fitpackmodule.c.o
+[53/177] Compiling C object scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so.p/src_dfitpack.c.o
+[54/177] Compiling C++ object scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rbfinterp_pythran.cpp.o
+[55/177] Compiling C++ object scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rbfinterp_kernel_pythran.cpp.o
+[56/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_nd_image.c.o
+[57/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_filters.c.o
+[58/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_fourier.c.o
+[59/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_interpolation.c.o
+[60/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_measure.c.o
+[61/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_morphology.c.o
+[62/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_splines.c.o
+[63/177] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_support.c.o
+[64/177] Compiling C object scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ni_label.c.o
+[65/177] Compiling C++ object scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so.p/src__rank_filter_1d.cpp.o
+[66/177] Compiling C object scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so.p/src__ctest.c.o
+[67/177] Compiling C object scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so.p/meson-generated__cytest.c.o
+[68/177] Generating scipy/generate-version with a custom command
+[69/177] Linking static target scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a
+[70/177] Linking target scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so
+[71/177] Linking target scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so
+[72/177] Linking target scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so
+[73/177] Linking target scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so
+[74/177] Linking target scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so
+[75/177] Linking target scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so
+[76/177] Linking target scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so
+[77/177] Linking target scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so
+[78/177] Linking target scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so
+[79/177] Linking target scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so
+[80/177] Linking target scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so
+[81/177] Linking target scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so
+[82/177] Linking target scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so
+[83/177] Linking target scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so
+[84/177] Linking target scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so
+[85/177] Linking target scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so
+[86/177] Linking target scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so
+[87/177] Linking target scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so
+[88/177] Linking target scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so
+[89/177] Linking target scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so
+[90/177] Linking target scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so
+[91/177] Linking target scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so
+[92/177] Linking target scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so
+[93/177] Linking target scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so
+[94/177] Linking target scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so
+[95/177] Linking target scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so
+[96/177] Generating scipy/special/_data_boost with a custom command
+[97/177] Generating scipy/special/_data_gsl with a custom command
+[98/177] Generating scipy/special/_data_local with a custom command
+[99/177] Linking target scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so
+[100/177] Linking target scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so
+[101/177] Linking target scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so
+[102/177] Linking target scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so
+[103/177] Linking target scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so
+[104/177] Linking target scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so
+[105/177] Linking target scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so
+[106/177] Linking target scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so
+[107/177] Linking target scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so
+[108/177] Linking target scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so
+[109/177] Linking target scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so
+[110/177] Linking target scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so
+[111/177] Linking target scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so
+[112/177] Linking target scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so
+[113/177] Linking target scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so
+[114/177] Linking target scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so
+[115/177] Linking target scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so
+[116/177] Linking target scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so
+[117/177] Linking target scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so
+[118/177] Linking target scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so
+[119/177] Linking target scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so
+[120/177] Linking target scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so
+[121/177] Linking target scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so
+[122/177] Linking target scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so
+[123/177] Linking target scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so
+[124/177] Linking target scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so
+[125/177] Linking target scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so
+[126/177] Linking target scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so
+[127/177] Linking target scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so
+[128/177] Linking target scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so
+[129/177] Linking target scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so
+[130/177] Linking target scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so
+[131/177] Linking target scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so
+[132/177] Linking target scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so
+[133/177] Linking target scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so
+[134/177] Linking target scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so
+[135/177] Linking target scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so
+[136/177] Linking target scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so
+[137/177] Linking target scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so
+[138/177] Linking target scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so
+[139/177] Linking target scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so
+[140/177] Linking target scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so
+[141/177] Linking target scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so
+[142/177] Linking target scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so
+[143/177] Linking target scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so
+[144/177] Linking target scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so
+[145/177] Linking target scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so
+[146/177] Linking target scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so
+[147/177] Linking target scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so
+[148/177] Linking target scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so
+[149/177] Linking target scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so
+[150/177] Linking target scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so
+[151/177] Linking target scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so
+[152/177] Linking target scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so
+[153/177] Linking target scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so
+[154/177] Linking target scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so
+[155/177] Linking target scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so
+[156/177] Linking target scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so
+[157/177] Linking target scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so
+[158/177] Linking target scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so
+[159/177] Linking target scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so
+[160/177] Linking target scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so
+[161/177] Linking target scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so
+[162/177] Linking target scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so
+[163/177] Linking target scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so
+[164/177] Linking target scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so
+[165/177] Linking target scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so
+[166/177] Linking target scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so
+[167/177] Linking target scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so
+[168/177] Linking target scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so
+[169/177] Linking target scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so
+[170/177] Linking target scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so
+[171/177] Linking target scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so
+[172/177] Linking target scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so
+[173/177] Linking target scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so
+[174/177] Linking target scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so
+[175/177] Linking target scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so
+[176/177] Linking target scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so
+[177/177] Linking target scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so

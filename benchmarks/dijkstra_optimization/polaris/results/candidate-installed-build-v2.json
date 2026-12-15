@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "benchmarks/dijkstra_optimization/polaris/compile_installed.py",
+    "--build-dir",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--record",
+    "benchmarks/dijkstra_optimization/polaris/results/candidate-installed-closure.json",
+    "--jobs",
+    "1",
+    "--ninja",
+    "/workspace/scratch/0c12673a9383/m1-env/bin/ninja"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T22:47:53.449872+00:00",
+  "finished_utc": "2026-12-15T23:06:13.994804+00:00",
+  "wall_seconds": 1100.544976629999,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 30408704,
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 1610612736,
+  "timeout_seconds": 2700.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 1023.88201,
+  "child_system_cpu_seconds": 63.775769,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-installed-build-v2.log"
+}

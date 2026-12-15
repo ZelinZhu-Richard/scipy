@@ -1,0 +1,8 @@
+block 1/4: DijkstraForests.time_multiple_sources(kind='cycle')
+block 1/4: DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)
+block 2/4: DijkstraForests.time_multiple_sources(kind='cycle')
+block 2/4: DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)
+block 3/4: DijkstraForests.time_multiple_sources(kind='cycle')
+block 3/4: DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)
+block 4/4: DijkstraForests.time_multiple_sources(kind='cycle')
+block 4/4: DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)

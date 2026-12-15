@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-15T23:37:58.196811+00:00",
+  "affected_monitor_source_sha256": "605ecc2e0962683e0823367af7e8eae5500f9de5e6b8a3976c0c262e46b8593a",
+  "affected_scope": "initial default-all and first resumed installed-closure runs used a process-group-only monitor",
+  "candidate_build_status": "passed; all 116 installed outputs verified",
+  "candidate_compiler_peak_rss": "UNKNOWN",
+  "candidate_record": "candidate-installed-build-v2.json",
+  "candidate_record_sha256": "654a223642702815fb346c4561634446d958c661669db55d6f41a53f8966c8d1",
+  "invalid_metric_reason": "Ninja creates separate compiler process groups; the 30408704-byte recorded group peak excludes compiler descendants",
+  "corrected_monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5",
+  "corrected_control": "monitor-descendant-group-check-v2.json",
+  "first_control_failure": "The monitor correctly stopped allocation at 76,283,904 bytes, but the first checker incorrectly required the requested 96 MiB allocation to complete; its monitor record is retained.",
+  "baseline_corrected_phase_record": "baseline-installed-build-v2.json",
+  "baseline_corrected_phase_peak_bytes": 3599679488,
+  "initial_baseline_phases_peak_rss": "UNKNOWN",
+  "candidate_input_inventory_first_attempt": "Stopped at 66 of 88 cases by the temporary 0.5 GiB ceiling; run_complete=false and raw partial result retained.",
+  "candidate_input_inventory_retry": "After compilation ended, 3 GiB ceiling; all 88 hashes matched.",
+  "resource_deviation_disclosure": "No whole-campaign hard 4 GiB claim; earlier compiler peaks unknown. Corrected ceilings are sampled, not hard transient caps.",
+  "corrected_overlap_sum_of_sampled_peaks_bytes": 4152332288,
+  "corrected_overlap_accounting": "Sum of the corrected baseline phase peak and the maximum concurrent candidate check peak; conservative for recorded samples, not a continuous-time hard bound."
+}
