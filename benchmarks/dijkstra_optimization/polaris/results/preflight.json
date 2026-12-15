@@ -1,0 +1,48 @@
+{
+  "baseline": "18418aeb2af9430bf4ef8c644202b8bb48d5f73e",
+  "candidate": "7c5b12b5315e94d0c35f8b79400e0ff2d51a1659",
+  "merge_parents": [
+    "e0433e39893073757269ad017ab73a8cd527503a",
+    "18418aeb2af9430bf4ef8c644202b8bb48d5f73e"
+  ],
+  "changed_paths_outside_dossier": [
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py",
+    "scipy/sparse/csgraph/_shortest_path.pyx",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py"
+  ],
+  "candidate_hashes": {
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "dc45f966925efa63b043b47d6dd277d668ad2cf5c9a58582cd98dc6cbfd661f2",
+    "scipy/sparse/csgraph/_shortest_path.pyx": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "db08b1feb0a2d17944161664b0da03330f04da53482c7abc78cf0a94402cb79e"
+  },
+  "model": "GPT-6 Astra Pro (inherited authoring agent)",
+  "api_revision": null,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "available_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+  "fortran_required": false,
+  "reason": "project languages c, cpp, cython; no Fortran add_languages; current build docs omit gfortran",
+  "repository_instructions": [],
+  "resource_limits": {
+    "initial_wall_seconds": 7200,
+    "start_utc": "2026-12-15T21:47:51Z",
+    "maximum_compiler_jobs": 3,
+    "selected_compiler_jobs": 2,
+    "build_rss_bytes": 4294967296,
+    "paid_resources": 0
+  },
+  "historical_benchmark_drift": "Dijkstra.setup random_state=42 changed to rng=42 by upstream; historical qualification reads exact d551 module"
+}

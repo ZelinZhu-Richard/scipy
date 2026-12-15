@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Measure unchanged Dijkstra cases using separate complete SciPy installations.
+
+Each process block has fresh baseline and candidate interpreters. No extension
+is replaced or rebound across installations. The historical benchmark source
+is read from Git, so upstream RNG-keyword edits cannot silently change inputs.
+"""
+
+import argparse
+from datetime import datetime, timezone
+import gc
+import hashlib
+import importlib
+import itertools
+import json
+import math
+import os
+from pathlib import Path
+import re
+import statistics
+import subprocess
+import sys
+import time
+import types
+
+
+REPO = Path(__file__).resolve().parents[3]
+BENCHMARK = 'benchmarks/benchmarks/sparse_csgraph_dijkstra.py'
+HISTORICAL = 'd55149bd3b96a72eaa85b8c0fe542cbf8596e3ee'
+PRIMARY = ('Dijkstra', 'DijkstraDensity')
+ADDITIONAL = (
+    'DijkstraSparse', 'DijkstraLimited', 'DijkstraDuplicateSources',
+    'DijkstraRepeatedSources', 'DijkstraUnitFrontier',
+    'DijkstraZeroWeightConnectivity', 'DijkstraWideKeys',
+    'DijkstraForests', 'DijkstraComponentPolicy', 'DijkstraIndexNormalization',
+)
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def benchmark_module(ref):
+    source = subprocess.check_output(
+        ['git', '-C', str(REPO), 'show', f'{ref}:{BENCHMARK}'])
+    sys.path.insert(0, str(REPO / 'benchmarks'))
+    importlib.import_module('benchmarks')
+    module = types.ModuleType('benchmarks._polaris_historical')
+    module.__package__ = 'benchmarks'
+    module.__file__ = f'git:{ref}:{BENCHMARK}'
+    exec(compile(source, module.__file__, 'exec'), module.__dict__)
+    return module, hashlib.sha256(source).hexdigest()
+
+
+def enumerate_cases(module):
+    answer = []
+    for name in PRIMARY + ADDITIONAL:
+        cls = getattr(module, name)
+        for parameters in itertools.product(*cls.params):
+            for method in sorted(x for x in dir(cls) if x.startswith('time_')):
+                label = ', '.join(f'{key}={value!r}' for key, value in
+                                  zip(cls.param_names, parameters))
+                answer.append((cls, method, parameters,
+                               f'{name}.{method}({label})'))
+    if len(answer) != 88:
+        raise AssertionError(f'Expected all 88 cases, found {len(answer)}')
+    return answer
+
+
+def array_record(value):
+    import numpy as np
+    value = np.asarray(value)
+    return {'shape': list(value.shape), 'dtype': str(value.dtype),
+            'sha256': hashlib.sha256(value.tobytes(order='C')).hexdigest()}
+
+
+def input_record(instance):
+    import numpy as np
+    import scipy.sparse
+    result = {}
+    for name, value in vars(instance).items():
+        if scipy.sparse.issparse(value):
+            graph = value if value.format == 'csr' else value.tocsr()
+            result[name] = {
+                'type': type(value).__name__, 'format': value.format,
+                'shape': list(value.shape), 'dtype': str(value.dtype),
+                'data': array_record(graph.data),
+                'indices': array_record(graph.indices),
+                'indptr': array_record(graph.indptr),
+            }
+        elif isinstance(value, np.ndarray):
+            result[name] = array_record(value)
+        elif isinstance(value, (int, float, bool, str)):
+            result[name] = value
+        else:
+            raise TypeError(f'Unrecorded input {name}: {type(value)}')
+    return result
+
+
+def capture_result(module, method, parameters):
+    saved = {name: getattr(module, name) for name in ('dijkstra', 'shortest_path')}
+    found = []
+
+    def wrapped(function):
+        def call(*args, **kwargs):
+            result = function(*args, **kwargs)
+            found.append(result)
+            return result
+        return call
+
+    for name, function in saved.items():
+        setattr(module, name, wrapped(function))
+    try:
+        method(*parameters)
+    finally:
+        for name, function in saved.items():
+            setattr(module, name, function)
+    if len(found) != 1:
+        raise AssertionError('Expected exactly one public shortest-path call')
+    output = found[0]
+    parts = output if isinstance(output, tuple) else (output,)
+    return {'distances': array_record(parts[0]),
+            'return_shapes_dtypes': [
+                {'shape': list(x.shape), 'dtype': str(x.dtype)} for x in parts]}
+
+
+def batch(method, parameters, number):
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        start = time.perf_counter_ns()
+        for _ in range(number):
+            method(*parameters)
+        return (time.perf_counter_ns() - start) * 1e-9
+    finally:
+        if enabled:
+            gc.enable()
+
+
+def worker_main(args):
+    import importlib.metadata
+    import numpy as np
+    import scipy
+    import scipy.sparse.csgraph._shortest_path as extension
+    if args.site and not Path(scipy.__file__).resolve().is_relative_to(args.site):
+        raise RuntimeError(f'Wrong SciPy import: {scipy.__file__}')
+    module, benchmark_hash = benchmark_module(args.benchmark_ref)
+    inventory = enumerate_cases(module)
+    instance = method = parameters = None
+    for line in sys.stdin:
+        request = json.loads(line)
+        command = request['command']
+        if command == 'metadata':
+            packages = {}
+            for name in ('numpy', 'Cython', 'meson', 'meson-python', 'pybind11',
+                         'pythran', 'scipy-openblas32', 'sparse', 'numba'):
+                try:
+                    packages[name] = importlib.metadata.version(name)
+                except importlib.metadata.PackageNotFoundError:
+                    packages[name] = None
+            answer = {
+                'python': sys.version, 'executable': sys.executable,
+                'scipy_version': scipy.__version__, 'scipy_path': scipy.__file__,
+                'extension_path': extension.__file__,
+                'extension_sha256': digest(extension.__file__),
+                'benchmark_ref': args.benchmark_ref,
+                'benchmark_sha256': benchmark_hash,
+                'driver_sha256': digest(__file__), 'packages': packages,
+                'affinity': sorted(os.sched_getaffinity(0)),
+                'threads': {x: os.environ.get(x) for x in
+                            ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS',
+                             'MKL_NUM_THREADS')},
+                'inventory': [x[3] for x in inventory],
+            }
+        elif command == 'setup':
+            cls, name, parameters, label = inventory[request['index']]
+            instance = cls()
+            instance.setup(*parameters)
+            method = getattr(instance, name)
+            answer = {'case': label, 'inputs': input_record(instance)}
+            if request.get('check', True):
+                answer['output'] = capture_result(module, method, parameters)
+        elif command == 'warmup':
+            for _ in range(request['number']):
+                method(*parameters)
+            answer = {'done': True}
+        elif command == 'calibrate':
+            number = 1
+            while True:
+                elapsed = batch(method, parameters, number)
+                if elapsed >= request['target']:
+                    break
+                number *= max(2, min(20, math.ceil(
+                    request['target'] / max(elapsed, 1e-9))))
+            answer = {'number': number, 'elapsed_seconds': elapsed}
+        elif command == 'batch':
+            elapsed = batch(method, parameters, request['number'])
+            answer = {'elapsed_seconds': elapsed, 'number': request['number'],
+                      'seconds_per_call': elapsed / request['number']}
+        elif command == 'quit':
+            return
+        else:
+            raise ValueError(command)
+        print(json.dumps(answer, allow_nan=False), flush=True)
+
+
+class Worker:
+    def __init__(self, args, name, site, block):
+        environment = os.environ.copy()
+        for key in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+            environment[key] = '1'
+        environment['SCIPY_XSLOW'] = '1'
+        if site:
+            environment['PYTHONPATH'] = str(site)
+        else:
+            environment.pop('PYTHONPATH', None)
+        self.log_path = args.output.with_suffix(f'.{name}.block{block}.stderr.txt')
+        self.log = self.log_path.open('w')
+        command = [sys.executable, str(Path(__file__).resolve()), '--worker',
+                   '--benchmark-ref', args.benchmark_ref]
+        if site:
+            command += ['--site', str(site)]
+        self.process = subprocess.Popen(command, stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE, stderr=self.log,
+                                        text=True, cwd='/tmp', env=environment)
+
+    def call(self, command, **kwargs):
+        self.process.stdin.write(json.dumps({'command': command, **kwargs}) + '\n')
+        self.process.stdin.flush()
+        line = self.process.stdout.readline()
+        if not line:
+            raise RuntimeError(f'Worker exited; inspect {self.log_path}')
+        return json.loads(line)
+
+    def close(self):
+        if self.process.poll() is None:
+            self.process.stdin.write('{"command":"quit"}\n')
+            self.process.stdin.flush()
+            self.process.wait(timeout=10)
+        self.log.close()
+
+
+def atomic_json(path, record):
+    temporary = path.with_suffix(path.suffix + '.partial')
+    temporary.write_text(json.dumps(record, indent=2, allow_nan=False) + '\n')
+    temporary.replace(path)
+
+
+def summarize(record):
+    rows = {}
+    for block in record['blocks']:
+        for row in block['cases']:
+            target = rows.setdefault(row['case'], {'baseline': [], 'candidate': []})
+            for name in target:
+                target[name].append(statistics.mean(
+                    pair[name]['seconds_per_call'] for pair in row['samples']))
+    per_case = []
+    for case, values in rows.items():
+        medians = {name: statistics.median(times) for name, times in values.items()}
+        per_case.append({'case': case, 'process_means': values,
+                         'median_process_mean': medians,
+                         'speedup': medians['baseline'] / medians['candidate']})
+    groups = {}
+    for group in ('primary', 'additional', 'all'):
+        selected = [r for r in per_case if group == 'all' or
+                    (r['case'].split('.')[0] in PRIMARY) == (group == 'primary')]
+        if selected:
+            ratios = [r['speedup'] for r in selected]
+            groups[group] = {'count': len(ratios),
+                             'geometric_mean_speedup': math.exp(statistics.mean(
+                                 math.log(x) for x in ratios)),
+                             'median_speedup': statistics.median(ratios),
+                             'minimum_speedup': min(ratios),
+                             'maximum_speedup': max(ratios)}
+    return {'per_case': per_case, 'groups': groups}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--site', type=Path, help=argparse.SUPPRESS)
+    parser.add_argument('--baseline-site', type=Path)
+    parser.add_argument('--candidate-site', type=Path)
+    parser.add_argument('--benchmark-ref', default=HISTORICAL)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--blocks', type=int, default=3)
+    parser.add_argument('--repeats', type=int, default=3)
+    parser.add_argument('--sample-time', type=float, default=0.05)
+    parser.add_argument('--warmups', type=int, default=2)
+    parser.add_argument('--cpu', type=int, default=2)
+    parser.add_argument('--case-regex')
+    parser.add_argument('--inventory-only', action='store_true')
+    args = parser.parse_args()
+    if args.worker:
+        return worker_main(args)
+    if args.output is None:
+        parser.error('--output is required')
+    if args.output.exists():
+        parser.error('refusing to overwrite existing evidence')
+    if not args.inventory_only and (not args.baseline_site or not args.candidate_site):
+        parser.error('two complete installation site directories are required')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    os.sched_setaffinity(0, {args.cpu})
+    record = {'started_utc': datetime.now(timezone.utc).isoformat(),
+              'driver_sha256': digest(__file__), 'arguments': {
+                  k: str(v) if isinstance(v, Path) else v
+                  for k, v in vars(args).items()},
+              'run_complete': False, 'blocks': []}
+    atomic_json(args.output, record)
+    pattern = re.compile(args.case_regex) if args.case_regex else None
+    for block_index in range(1 if args.inventory_only else args.blocks):
+        names = ('baseline',) if args.inventory_only else ('baseline', 'candidate')
+        workers = {name: Worker(args, name, getattr(args, f'{name}_site'), block_index)
+                   for name in names}
+        try:
+            metadata = {name: worker.call('metadata') for name, worker in workers.items()}
+            cases = metadata['baseline']['inventory']
+            if not args.inventory_only and cases != metadata['candidate']['inventory']:
+                raise AssertionError('Case inventories differ')
+            block = {'index': block_index, 'metadata': metadata, 'cases': []}
+            record['blocks'].append(block)
+            for index, label in enumerate(cases):
+                if pattern and not pattern.search(label):
+                    continue
+                setup = {name: worker.call('setup', index=index,
+                                          check=not args.inventory_only)
+                         for name, worker in workers.items()}
+                row = {'case': label, 'setup': setup}
+                block['cases'].append(row)
+                if args.inventory_only:
+                    atomic_json(args.output, record)
+                    continue
+                if setup['baseline']['inputs'] != setup['candidate']['inputs']:
+                    raise AssertionError(f'Input mismatch: {label}')
+                if setup['baseline']['output'] != setup['candidate']['output']:
+                    raise AssertionError(f'Exact-distance/shape/dtype mismatch: {label}')
+                row['correctness'] = 'exact_distance_bytes_and_return_shapes_dtypes'
+                for worker in workers.values():
+                    worker.call('warmup', number=args.warmups)
+                calibration = {name: worker.call('calibrate', target=args.sample_time)
+                               for name, worker in workers.items()}
+                row['calibration'] = calibration
+                row['samples'] = []
+                for repeat in range(args.repeats):
+                    order = names if (repeat + index + block_index) % 2 == 0 else names[::-1]
+                    pair = {'order': list(order), 'repeat': repeat}
+                    for name in order:
+                        pair[name] = workers[name].call(
+                            'batch', number=calibration[name]['number'])
+                    row['samples'].append(pair)
+                atomic_json(args.output, record)
+                print(f'block {block_index + 1}/{args.blocks}: {label}', flush=True)
+        finally:
+            for worker in workers.values():
+                worker.close()
+    record['run_complete'] = True
+    record['finished_utc'] = datetime.now(timezone.utc).isoformat()
+    if not args.inventory_only:
+        record['summary'] = summarize(record)
+    atomic_json(args.output, record)
+
+
+if __name__ == '__main__':
+    main()
