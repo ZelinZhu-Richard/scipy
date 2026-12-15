@@ -1,0 +1,21 @@
+Submodule 'subprojects/array_api_compat' (https://github.com/data-apis/array-api-compat) registered for path 'subprojects/array_api_compat'
+Submodule 'subprojects/array_api_extra' (https://github.com/data-apis/array-api-extra) registered for path 'subprojects/array_api_extra'
+Submodule 'subprojects/boost_math/math' (https://github.com/boostorg/math.git) registered for path 'subprojects/boost_math/math'
+Submodule 'subprojects/unuran' (https://github.com/scipy/unuran) registered for path 'subprojects/unuran'
+Submodule 'subprojects/xsf' (https://github.com/scipy/xsf.git) registered for path 'subprojects/xsf'
+Cloning into '/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_compat'...
+Cloning into '/workspace/scratch/0c12673a9383/scipy-m1/subprojects/array_api_extra'...
+Cloning into '/workspace/scratch/0c12673a9383/scipy-m1/subprojects/boost_math/math'...
+Cloning into '/workspace/scratch/0c12673a9383/scipy-m1/subprojects/unuran'...
+Cloning into '/workspace/scratch/0c12673a9383/scipy-m1/subprojects/xsf'...
+From https://github.com/data-apis/array-api-compat
+ * branch            3c5ac6a458ea1b84e04d7053820b3be725d9032a -> FETCH_HEAD
+Submodule path 'subprojects/array_api_compat': checked out '3c5ac6a458ea1b84e04d7053820b3be725d9032a'
+From https://github.com/data-apis/array-api-extra
+ * branch            6567d72179da3f0c851088ed4f7b8c7433cf2a20 -> FETCH_HEAD
+Submodule path 'subprojects/array_api_extra': checked out '6567d72179da3f0c851088ed4f7b8c7433cf2a20'
+From https://github.com/boostorg/math
+ * branch            7ff2d2b4dec5a01243c215ba875bae3ba6d9aece -> FETCH_HEAD
+Submodule path 'subprojects/boost_math/math': checked out '7ff2d2b4dec5a01243c215ba875bae3ba6d9aece'
+Submodule path 'subprojects/unuran': checked out '7e2344e93eb688acc430393c12228419fa130b9b'
+Submodule path 'subprojects/xsf': checked out '92888e60c07b78ee6c6709b1d50a4f6079abf43d'

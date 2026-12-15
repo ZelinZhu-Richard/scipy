@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/meson",
+    "setup",
+    "/workspace/scratch/0c12673a9383/m1-build-baseline",
+    ".",
+    "--prefix",
+    "/workspace/scratch/0c12673a9383/m1-install-baseline",
+    "--buildtype",
+    "release",
+    "--libdir",
+    "lib",
+    "--python.install-env",
+    "prefix",
+    "--pkg-config-path",
+    "/workspace/scratch/0c12673a9383/m1-config",
+    "-Dblas=scipy-openblas",
+    "-Dlapack=scipy-openblas"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1-baseline",
+  "started_utc": "2026-12-15T21:53:26.875519+00:00",
+  "finished_utc": "2026-12-15T21:53:49.355412+00:00",
+  "wall_seconds": 22.479891254000904,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 216641536,
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 4294967296,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/baseline-setup.log"
+}

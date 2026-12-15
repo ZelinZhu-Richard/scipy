@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 363, in <module>
+    main()
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 315, in main
+    metadata = {name: worker.call('metadata') for name, worker in workers.items()}
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 232, in call
+    raise RuntimeError(f'Worker exited; inspect {self.log_path}')
+RuntimeError: Worker exited; inspect benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117.baseline.block0.stderr.txt

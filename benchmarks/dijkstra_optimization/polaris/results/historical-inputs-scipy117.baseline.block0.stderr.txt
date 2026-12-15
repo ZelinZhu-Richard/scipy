@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 363, in <module>
+    main()
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 295, in main
+    return worker(args)
+           ^^^^^^
+UnboundLocalError: cannot access local variable 'worker' where it is not associated with a value

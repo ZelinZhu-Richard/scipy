@@ -1,0 +1,134 @@
+Collecting meson-python>=0.18.0
+  Downloading meson_python-0.22.1-py3-none-any.whl.metadata (2.1 kB)
+Collecting meson>=1.5.0
+  Downloading meson-1.12.1-py3-none-any.whl.metadata (1.7 kB)
+Collecting ninja
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Collecting Cython==3.3.2
+  Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+Collecting pybind11>=2.13.2
+  Downloading pybind11-3.1.0-py3-none-any.whl.metadata (10 kB)
+Collecting pythran>=0.18.1
+  Downloading pythran-0.19.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting scipy-openblas32
+  Downloading scipy_openblas32-0.3.34.481.6-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (56 kB)
+Collecting pytest
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pytest-xdist
+  Downloading pytest_xdist-3.9.0-py3-none-any.whl.metadata (3.1 kB)
+Collecting pytest-timeout
+  Downloading pytest_timeout-2.4.0-py3-none-any.whl.metadata (20 kB)
+Collecting hypothesis
+  Downloading hypothesis-6.175.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Collecting sparse
+  Downloading sparse-0.19.3-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting asv
+  Downloading asv-0.6.6-cp36-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.9 kB)
+Collecting spin
+  Downloading spin-0.19-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=23.2 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from meson-python>=0.18.0) (26.4)
+Collecting pyproject-metadata>=0.9.0 (from meson-python>=0.18.0)
+  Downloading pyproject_metadata-0.12.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting ply>=3.4 (from pythran>=0.18.1)
+  Downloading ply-3.11-py2.py3-none-any.whl.metadata (844 bytes)
+Requirement already satisfied: setuptools in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pythran>=0.18.1) (84.2.1)
+Collecting gast~=0.7.0 (from pythran>=0.18.1)
+  Downloading gast-0.7.0-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: numpy in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pythran>=0.18.1) (2.3.5)
+Collecting beniget~=0.5.0 (from pythran>=0.18.1)
+  Downloading beniget-0.5.1-py3-none-any.whl.metadata (1.0 kB)
+Collecting iniconfig>=2 (from pytest)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Requirement already satisfied: pygments>=2.15 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from pytest) (2.21.0)
+Collecting execnet>=2.1 (from pytest-xdist)
+  Downloading execnet-2.1.2-py3-none-any.whl.metadata (2.9 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis)
+  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting numba>=0.49 (from sparse)
+  Downloading numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting asv-runner>=0.2.5 (from asv)
+  Downloading asv_runner-0.3.2-py3-none-any.whl.metadata (2.7 kB)
+Collecting json5 (from asv)
+  Downloading json5-0.17.3-py3-none-any.whl.metadata (27 kB)
+Collecting build (from asv)
+  Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting tabulate (from asv)
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting virtualenv (from asv)
+  Downloading virtualenv-21.18.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting importlib-metadata (from asv)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: pyyaml in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from asv) (6.0.3)
+Collecting pympler (from asv)
+  Downloading Pympler-1.1-py3-none-any.whl.metadata (3.6 kB)
+Requirement already satisfied: click!=8.3.0,<8.6,>=8 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from spin) (8.4.2)
+Collecting zipp>=3.20 (from importlib-metadata->asv)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->asv)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.49->sparse)
+  Downloading llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting pyproject_hooks (from build->asv)
+  Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv->asv)
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting filelock<5,>=3.24.2 (from virtualenv->asv)
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting platformdirs<5,>=4.4 (from virtualenv->asv)
+  Downloading platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+Collecting python-discovery>=1.9.2 (from virtualenv->asv)
+  Downloading python_discovery-1.9.14-py3-none-any.whl.metadata (4.2 kB)
+Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 8.0 MB/s  0:00:00
+Downloading meson_python-0.22.1-py3-none-any.whl (31 kB)
+Downloading meson-1.12.1-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 4.2 MB/s  0:00:00
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading pybind11-3.1.0-py3-none-any.whl (319 kB)
+Downloading pythran-0.19.0-py3-none-any.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 12.2 MB/s  0:00:00
+Downloading beniget-0.5.1-py3-none-any.whl (21 kB)
+Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+Downloading scipy_openblas32-0.3.34.481.6-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.9/7.9 MB 6.1 MB/s  0:00:01
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pytest_xdist-3.9.0-py3-none-any.whl (48 kB)
+Downloading pytest_timeout-2.4.0-py3-none-any.whl (14 kB)
+Downloading hypothesis-6.175.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 4.6 MB/s  0:00:00
+Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading sparse-0.19.3-py2.py3-none-any.whl (166 kB)
+Downloading asv-0.6.6-cp36-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (280 kB)
+Downloading spin-0.19-py3-none-any.whl (32 kB)
+Downloading asv_runner-0.3.2-py3-none-any.whl (51 kB)
+Downloading execnet-2.1.2-py3-none-any.whl (40 kB)
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 4.9 MB/s  0:00:00
+Downloading llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 5.8 MB/s  0:00:10
+Downloading ply-3.11-py2.py3-none-any.whl (49 kB)
+Downloading pyproject_metadata-0.12.1-py3-none-any.whl (23 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading build-1.6.1-py3-none-any.whl (31 kB)
+Downloading json5-0.17.3-py3-none-any.whl (34 kB)
+Downloading Pympler-1.1-py3-none-any.whl (165 kB)
+Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading virtualenv-21.18.1-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 4.1 MB/s  0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+Downloading python_discovery-1.9.14-py3-none-any.whl (101 kB)
+Installing collected packages: sortedcontainers, ply, distlib, zipp, tabulate, scipy-openblas32, pyproject-metadata, pyproject_hooks, pympler, pybind11, pluggy, platformdirs, ninja, meson, llvmlite, lazy-importer, json5, iniconfig, hypothesis, gast, filelock, execnet, Cython, asv-runner, python-discovery, pytest, numba, meson-python, importlib-metadata, build, beniget, virtualenv, spin, sparse, pythran, pytest-xdist, pytest-timeout, asv
+
+Successfully installed Cython-3.3.2 asv-0.6.6 asv-runner-0.3.2 beniget-0.5.1 build-1.6.1 distlib-0.4.5 execnet-2.1.2 filelock-4.6.1 gast-0.7.0 hypothesis-6.175.0 importlib-metadata-10.2.0 iniconfig-2.3.1 json5-0.17.3 lazy-importer-0.1.0 llvmlite-0.50.0 meson-1.12.1 meson-python-0.22.1 ninja-1.13.2 numba-0.68.1 platformdirs-4.15.1 pluggy-1.7.0 ply-3.11 pybind11-3.1.0 pympler-1.1 pyproject-metadata-0.12.1 pyproject_hooks-1.3.3 pytest-9.2.0 pytest-timeout-2.4.0 pytest-xdist-3.9.0 python-discovery-1.9.14 pythran-0.19.0 scipy-openblas32-0.3.34.481.6 sortedcontainers-2.4.0 sparse-0.19.3 spin-0.19 tabulate-0.10.0 virtualenv-21.18.1 zipp-4.1.2
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /workspace/scratch/0c12673a9383/m1-env/bin/python -m pip install --upgrade pip
