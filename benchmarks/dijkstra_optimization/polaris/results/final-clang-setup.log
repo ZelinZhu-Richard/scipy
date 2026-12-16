@@ -1,0 +1,241 @@
+The Meson build system
+Version: 1.12.1
+Source dir: /workspace/scratch/0c12673a9383/scipy-m1
+Build dir: /workspace/scratch/0c12673a9383/m1-build-clang-final
+Build type: native build
+Project name: scipy
+Project version: 2.1.0.dev0+git20261215.df7fe39
+C compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+C linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang ld.bfd 2.44
+C++ compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+C++ linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ ld.bfd 2.44
+Cython compiler for the host machine: cython (cython 3.3.2)
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program python3 found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python)
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Run-time dependency python found: YES 3.12
+Program cython found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/cython)
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C supports arguments -Wno-unused-function: YES 
+Compiler for C supports arguments -Wno-conversion: YES 
+Compiler for C supports arguments -Wno-misleading-indentation: YES 
+Library m found: YES
+Checking if "-Wl,--version-script" links: YES 
+Program tools/building/tempita.py found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python /workspace/scratch/0c12673a9383/scipy-m1/tools/building/tempita.py)
+Program pythran found: YES 0.19.0 0.19.0 (/workspace/scratch/0c12673a9383/m1-env/bin/pythran)
+
+Executing subproject array_api_compat for machine: host 
+
+array_api_compat| Project name: array_api_compat
+array_api_compat| Project version: 1.16.0
+array_api_compat| Program python3 found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python)
+array_api_compat| Build targets in project: 0
+array_api_compat| Subproject array_api_compat finished.
+
+
+Executing subproject array_api_extra for machine: host 
+
+array_api_extra| Project name: array-api-extra
+array_api_extra| Project version: 0.12.0
+array_api_extra| Program python3 found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python)
+array_api_extra| Build targets in project: 0
+array_api_extra| Subproject array_api_extra finished.
+
+
+Executing subproject cobyqa for machine: host 
+
+cobyqa| Project name: cobyqa
+cobyqa| Project version: 1.1.3
+cobyqa| Build targets in project: 0
+cobyqa| Subproject cobyqa finished.
+
+
+Executing subproject duccfft for machine: host 
+
+duccfft| Project name: duccfft
+duccfft| Project version: 0.42.0
+duccfft| Build targets in project: 0
+duccfft| Subproject duccfft finished.
+
+
+Executing subproject pyprima for machine: host 
+
+pyprima| Project name: pyprima
+pyprima| Project version: undefined
+pyprima| Build targets in project: 0
+pyprima| Subproject pyprima finished.
+
+
+Executing subproject unuran for machine: host 
+
+unuran| Project name: unuran
+unuran| Project version: 1.9.0
+unuran| Build targets in project: 0
+unuran| Subproject unuran finished.
+
+
+Executing subproject xsf for machine: host 
+
+xsf| Project name: xsf
+xsf| Project version: 0.2.2
+xsf| C++ compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+xsf| C++ linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ ld.bfd 2.44
+xsf| Build targets in project: 0
+xsf| Subproject xsf finished.
+
+
+Executing subproject biteopt for machine: host 
+
+biteopt| Project name: biteopt
+biteopt| Project version: 2024.6
+biteopt| Build targets in project: 0
+biteopt| Subproject biteopt finished.
+
+
+Executing subproject boost_math for machine: host 
+
+boost_math| Project name: boost-math
+boost_math| Project version: 1.92.0
+boost_math| Build targets in project: 0
+boost_math| Subproject boost_math finished.
+
+Compiler for C++ supports arguments -Wno-unused-template: YES 
+
+Executing subproject qhull_r for machine: host 
+
+qhull_r| Project name: qhull_r
+qhull_r| Project version: 8.0.2
+qhull_r| C compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+qhull_r| C linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang ld.bfd 2.44
+qhull_r| Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+qhull_r| Build targets in project: 1
+qhull_r| Subproject qhull_r finished.
+
+Run-time dependency threads found: YES
+Run-time dependency numpy found: YES 2.2.4
+pybind11-config found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/pybind11-config) 3.1.0
+Run-time dependency pybind11 found: YES 3.1.0
+Compiler for C++ supports arguments -Wno-unused-template: YES (cached)
+Checking if "thread_local" compiles: NO 
+Checking if "_Thread_local" compiles: YES 
+Checking if "__thread" compiles: YES 
+Configuring scipy_config.h using configuration
+Run-time dependency scipy-openblas found: YES 0.3.34.481.6
+Run-time dependency python found: YES 3.12
+Compiler for C supports arguments -Wno-maybe-uninitialized: NO 
+Compiler for C supports arguments -Wno-discarded-qualifiers: NO 
+Compiler for C supports arguments -Wno-implicit-function-declaration: YES 
+Compiler for C supports arguments -Wno-parentheses: YES 
+Compiler for C supports arguments -Wno-switch: YES 
+Compiler for C supports arguments -Wno-unused-label: YES 
+Compiler for C supports arguments -Wno-unused-result: YES 
+Compiler for C supports arguments -Wno-unused-variable: YES 
+Compiler for C++ supports arguments -Wno-cpp: YES 
+Compiler for C++ supports arguments -Wno-deprecated-declarations: YES 
+Compiler for C++ supports arguments -Wno-maybe-uninitialized: NO 
+Compiler for C++ supports arguments -Wno-terminate: NO 
+Compiler for C++ supports arguments -Wno-uninitialized: YES 
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C++ supports arguments -Wno-unused-function: YES 
+Compiler for C++ supports arguments -Wno-unused-local-typedefs: YES 
+Compiler for C++ supports arguments -Wno-unused-variable: YES 
+Compiler for C++ supports arguments -Wno-unused-template: YES (cached)
+Compiler for C++ supports arguments -Wno-int-in-bool-context: YES 
+Compiler for C++ supports arguments -Wno-unneeded-internal-declaration: YES 
+Checking if "Check atomic builtins without -latomic" links: YES 
+Configuring __config__.py using configuration
+Program _generate_blas_wrapper.py found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python /workspace/scratch/0c12673a9383/scipy-m1/scipy/_build_utils/_generate_blas_wrapper.py)
+Checking for function "open_memstream" : YES 
+Configuring messagestream_config.h using configuration
+Program _generate_pyx.py found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python /workspace/scratch/0c12673a9383/scipy-m1/scipy/linalg/_generate_pyx.py)
+Program _generate_pyx.py found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python /workspace/scratch/0c12673a9383/scipy-m1/scipy/special/_generate_pyx.py)
+Program ../_generate_sparsetools.py found: YES (/workspace/scratch/0c12673a9383/m1-env/bin/python /workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/sparsetools/../_generate_sparsetools.py)
+
+Executing subproject superlu for machine: host 
+
+superlu| Project name: superlu
+superlu| Project version: 7.0.1
+superlu| C compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+superlu| C linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang ld.bfd 2.44
+superlu| Dependency scipy-blas for host machine found: YES 2.1.0.dev0+git20261215.df7fe39 (overridden)
+superlu| Configuring superlu_config_upstream.h using configuration
+superlu| Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+superlu| Compiler for C supports arguments -Wno-unused-function: YES (cached)
+superlu| Compiler for C supports arguments -Wno-conversion: YES (cached)
+superlu| Compiler for C supports arguments -Wno-misleading-indentation: YES (cached)
+superlu| Compiler for C supports arguments -Wno-unused-variable: YES (cached)
+superlu| Compiler for C supports arguments -Wno-parentheses: YES (cached)
+superlu| Compiler for C supports arguments -Wno-unused-label: YES (cached)
+superlu| Compiler for C supports arguments -Wno-implicit-function-declaration: YES (cached)
+superlu| Compiler for C supports arguments -Wno-switch: YES (cached)
+superlu| Compiler for C supports arguments -Wno-unused-result: YES (cached)
+superlu| Compiler for C supports arguments -Wno-maybe-uninitialized: NO (cached)
+superlu| Build targets in project: 75
+superlu| Subproject superlu finished.
+
+Checking for size of "void*" : 8 
+
+Executing subproject highs for machine: host 
+
+highs| Project name: highs
+highs| Project version: 1.16.1
+highs| C compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+highs| C linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang ld.bfd 2.44
+highs| C++ compiler for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ (clang 19.1.7 "Debian clang version 19.1.7 (3+b1)")
+highs| C++ linker for the host machine: /workspace/scratch/0c12673a9383/m1-toolchain/prefix/usr/lib/llvm-19/bin/clang++ ld.bfd 2.44
+highs| Compiler for C++ supports arguments -Wno-invalid-offsetof: YES
+highs| Compiler for C++ supports arguments -Wno-maybe-uninitialized: NO (cached)
+highs| Compiler for C++ supports arguments -Wno-reorder: YES
+highs| Compiler for C++ supports arguments -Wno-reorder-ctor: YES
+highs| Compiler for C++ supports arguments -Wno-sometimes-uninitialized: YES
+highs| Compiler for C++ supports arguments -Wno-unused-but-set-variable: YES (cached)
+highs| Compiler for C++ supports arguments -Wno-unused-variable: YES (cached)
+highs| Compiler for C++ supports arguments -Wno-use-after-free: NO
+highs| Compiler for C++ supports arguments -Wno-comment: YES
+highs| Compiler for C supports arguments -Wno-comment: YES
+highs| Compiler for C supports arguments -Wno-invalid-offsetof: YES
+highs| Compiler for C supports arguments -Wno-maybe-uninitialized: NO (cached)
+highs| Compiler for C supports arguments -Wno-sometimes-uninitialized: YES
+highs| Compiler for C supports arguments -Wno-unused-label: YES (cached)
+highs| Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+highs| Compiler for C supports arguments -Wno-unused-variable: YES (cached)
+highs| Compiler for C supports arguments -Wno-use-after-free: NO
+highs| Compiler for C++ supports arguments -mpopcnt: YES
+highs| Dependency threads for host machine found: YES unknown (cached)
+highs| Checking if "Check atomic builtins without -latomic" links: YES (cached)
+highs| Dependency zlib for host machine skipped: feature use_zlib disabled
+highs| Checking if "mm_pause check" compiles: YES
+highs| Checking if "builtin_clz check" compiles: YES
+highs| Configuring HConfig.h.meson.interim using configuration
+highs| Build targets in project: 125
+highs| Subproject highs finished.
+
+Build targets in project: 167
+
+scipy 2.1.0.dev0+git20261215.df7fe39
+
+  Subprojects (for host machine)
+    array_api_compat  : YES
+    array_api_extra   : YES
+    biteopt           : YES
+    boost_math        : YES
+    cobyqa            : YES
+    duccfft           : YES
+    highs             : YES
+    pyprima           : YES
+    qhull_r           : YES
+    superlu           : YES
+    unuran            : YES
+    xsf               : YES
+
+  User defined options
+    blas              : scipy-openblas
+    buildtype         : release
+    lapack            : scipy-openblas
+    libdir            : lib
+    pkg_config_path   : /workspace/scratch/0c12673a9383/m1-config
+    prefix            : /workspace/scratch/0c12673a9383/m1-install-clang-final
+    python.install_env: prefix
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /workspace/scratch/0c12673a9383/m1-env/bin/ninja

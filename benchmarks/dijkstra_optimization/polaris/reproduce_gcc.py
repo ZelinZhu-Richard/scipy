@@ -39,6 +39,11 @@ def main():
     args.source_dir = args.source_dir.resolve()
     args.build_dir = args.build_dir.resolve()
     args.install_prefix = args.install_prefix.resolve()
+    args.pkg_config_path = args.pkg_config_path.resolve()
+    if args.freeze:
+        args.freeze = args.freeze.resolve()
+    if args.baseline_site:
+        args.baseline_site = args.baseline_site.resolve()
     out = HERE/'results'
     record_path = out/f'{args.tag}-build.json'
     if record_path.exists() or args.build_dir.exists() or args.install_prefix.exists():
@@ -48,6 +53,15 @@ def main():
         raise ValueError(f'Source revision is {revision}, expected {args.expected_revision}')
     dirty = subprocess.check_output(['git', '-C', str(args.source_dir), 'diff', '--name-only', 'HEAD'], text=True)
     if args.freeze:
+        allowed = {'benchmarks/benchmarks/sparse_csgraph_dijkstra.py',
+                   'scipy/sparse/csgraph/_shortest_path.pyx',
+                   'scipy/sparse/csgraph/dijkstra_radix_heap.h',
+                   'scipy/sparse/csgraph/tests/test_shortest_path.py'}
+        untracked = subprocess.check_output(
+            ['git', '-C', str(args.source_dir), 'ls-files', '--others', '--exclude-standard'],
+            text=True).splitlines()
+        if (set(dirty.splitlines()) | set(untracked)) - allowed:
+            raise ValueError('Candidate has source changes outside the four production paths')
         freeze = json.loads(args.freeze.read_text())
         for path, expected in freeze['source_sha256'].items():
             if sha256(args.source_dir/path) != expected:

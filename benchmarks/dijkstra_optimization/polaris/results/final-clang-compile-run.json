@@ -1,0 +1,78 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/compile_installed.py",
+    "--build-dir",
+    "/workspace/scratch/0c12673a9383/m1-build-clang-final",
+    "--record",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-clang-installed-closure.json",
+    "--jobs",
+    "2",
+    "--ninja",
+    "/workspace/scratch/0c12673a9383/m1-env/bin/ninja"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-16T00:40:22.904584+00:00",
+  "finished_utc": "2026-12-16T00:54:34.880650+00:00",
+  "wall_seconds": 851.976081069999,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 2040262656,
+  "peak_sample_processes": [
+    {
+      "pid": 175,
+      "parent": 174,
+      "process_group": 175,
+      "session": 175,
+      "rss_bytes": 19935232
+    },
+    {
+      "pid": 179,
+      "parent": 175,
+      "process_group": 175,
+      "session": 175,
+      "rss_bytes": 7172096
+    },
+    {
+      "pid": 2031,
+      "parent": 179,
+      "process_group": 2031,
+      "session": 175,
+      "rss_bytes": 786432
+    },
+    {
+      "pid": 2032,
+      "parent": 2031,
+      "process_group": 2031,
+      "session": 175,
+      "rss_bytes": 1814425600
+    },
+    {
+      "pid": 2059,
+      "parent": 179,
+      "process_group": 2059,
+      "session": 175,
+      "rss_bytes": 786432
+    },
+    {
+      "pid": 2060,
+      "parent": 2059,
+      "process_group": 2059,
+      "session": 175,
+      "rss_bytes": 197156864
+    }
+  ],
+  "root_child_pid": 175,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3435973836,
+  "timeout_seconds": 3600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 1580.788212,
+  "child_system_cpu_seconds": 99.292447,
+  "affinity": [
+    4,
+    5
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-clang-compile.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

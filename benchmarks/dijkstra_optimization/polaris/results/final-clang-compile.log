@@ -1,0 +1,1040 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-clang-final'
+[1/1039] Copying file scipy/optimize/cython_optimize/__init__.py
+[2/1039] Copying file scipy/__init__.py
+[3/1039] Generating scipy/_build_utils/blas_lapack_wrappers_lp64 with a custom command
+[4/1039] Copying file scipy/_lib/__init__.py
+[5/1039] Copying file scipy/_lib/_ccallback_c.pxd
+[6/1039] Copying file scipy/_lib/ccallback.pxd
+[7/1039] Copying file scipy/_lib/messagestream.pxd
+[8/1039] Copying file scipy/linalg/__init__.py
+[9/1039] Copying file scipy/linalg/_cythonized_array_utils.pxd
+[10/1039] Copying file scipy/linalg/__init__.pxd
+[11/1039] Generating scipy/linalg/cython_linalg with a custom command
+[12/1039] Generating scipy/linalg/_decomp_update with a custom command
+[13/1039] Copying file scipy/special/__init__.py
+[14/1039] Copying file scipy/special/_cdflib_wrappers.pxd
+[15/1039] Copying file scipy/special/_complexstuff.pxd
+[16/1039] Copying file scipy/special/_ellip_harm.pxd
+[17/1039] Copying file scipy/special/_ellip_harm_2.pxd
+[18/1039] Copying file scipy/special/_legacy.pxd
+[19/1039] Copying file scipy/special/sf_error.pxd
+[20/1039] Copying file scipy/special/_ufuncs_extra_code.pxi
+[21/1039] Copying file scipy/special/_ufuncs_extra_code_common.pxi
+[22/1039] Generating scipy/special/cython_special with a custom command
+[23/1039] Copying file scipy/special/cython_special.pxd
+[24/1039] Copying file scipy/special/__init__.pxd
+[25/1039] Generating scipy/sparse/_csparsetools_pyx with a custom command
+[26/1039] Generating scipy/_cyutility.c with a custom command
+[27/1039] Copying file scipy/sparse/csgraph/parameters.pxi
+[28/1039] Copying file scipy/stats/__init__.py
+[29/1039] Copying file scipy/stats/_stats.pxd
+[30/1039] Copying file scipy/stats/_biasedurn.pxd
+[31/1039] Copying file scipy/stats/_unuran/__init__.py
+[32/1039] Copying file scipy/stats/_unuran/unuran.pxd
+[33/1039] Copying file scipy/optimize/__init__.py
+[34/1039] Copying file scipy/optimize/cython_optimize.pxd
+[35/1039] Copying file scipy/optimize/__init__.pxd
+[36/1039] Copying file scipy/optimize/cython_optimize/c_zeros.pxd
+[37/1039] Copying file scipy/optimize/cython_optimize/_zeros.pxd
+[38/1039] Generating scipy/optimize/cython_optimize/_zeros_pyx with a custom command
+[39/1039] Copying file subprojects/highs/highs/HConfig.h
+[40/1039] Copying file scipy/spatial/_qhull.pxd
+[41/1039] Copying file scipy/spatial/setlist.pxd
+[42/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_geom2_r.c.o
+[43/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_geom_r.c.o
+[44/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_global_r.c.o
+[45/1039] Compiling C object scipy/_cyutility.cpython-312-x86_64-linux-gnu.so.p/meson-generated_..__cyutility.c.o
+[46/1039] Linking target scipy/_cyutility.cpython-312-x86_64-linux-gnu.so
+[47/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_io_r.c.o
+[48/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_libqhull_r.c.o
+[49/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_mem_r.c.o
+[50/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_poly2_r.c.o
+[51/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_merge_r.c.o
+[52/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_poly_r.c.o
+[53/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_qset_r.c.o
+[54/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_random_r.c.o
+[55/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_rboxlib_r.c.o
+[56/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_stat_r.c.o
+[57/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_usermem_r.c.o
+[58/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_user_r.c.o
+[59/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_userprintf_r.c.o
+[60/1039] Compiling C object subprojects/qhull_r/liblibqhull_r.a.p/libqhull_r_userprintf_rbox_r.c.o
+[61/1039] Compiling C object scipy/libdummy_g77_abi_wrappers.a.p/_build_utils_src_wrap_dummy_g77_abi.c.o
+[62/1039] Generating scipy/_build_utils/blas_lapack_wrappers_ilp64 with a custom command
+[63/1039] Generating 'scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so.p/_ccallback_c.c'
+[64/1039] Compiling C object scipy/_build_utils/libblas_lapack_wrapper_lib_lp64.a.p/meson-generated_.._blas_lapack_wrappers_lp64.c.o
+[65/1039] Generating 'scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so.p/_test_deprecation_call.c'
+[66/1039] Generating 'scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so.p/_test_deprecation_def.c'
+[67/1039] Generating 'scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so.p/messagestream.c'
+[68/1039] Generating 'scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so.p/_solve_toeplitz.c'
+[69/1039] Generating 'scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so.p/_matfuncs_sqrtm_triu.c'
+[70/1039] Generating 'scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so.p/_decomp_interpolative.c'
+[71/1039] Generating 'scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so.p/cython_blas.c'
+[72/1039] Generating 'scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so.p/_decomp_update.c'
+[73/1039] Generating 'scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so.p/_cythonized_array_utils.c'
+[74/1039] Generating 'scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so.p/_linalg_pythran.cpp'
+[75/1039] Compiling C object scipy/special/libcdflib.a.p/cdflib.c.o
+[76/1039] Generating 'scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so.p/_specfun.cpp'
+[77/1039] Generating 'scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so.p/cython_lapack.c'
+[78/1039] Generating 'scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_ufuncs.c'
+[79/1039] Generating 'scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/_ufuncs_cxx.cpp'
+[80/1039] Generating 'scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/_ellip_harm_2.c'
+[81/1039] Generating 'scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so.p/_csparsetools.c'
+[82/1039] Generating scipy/sparse/sparsetools/_sparsetools_headers with a custom command
+[83/1039] Generating 'scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so.p/_flow.c'
+[84/1039] Generating 'scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so.p/_matching.c'
+[85/1039] Generating 'scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/cython_special.c'
+[86/1039] Generating 'scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so.p/_min_spanning_tree.c'
+[87/1039] Generating 'scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so.p/_reordering.c'
+[88/1039] Generating 'scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so.p/_tools.c'
+[89/1039] Generating 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp'
+[90/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccolumn_bmod.c.o
+[91/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccolumn_dfs.c.o
+[92/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ccopy_to_ucol.c.o
+[93/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cdiagonal.c.o
+[94/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgscon.c.o
+[95/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsequ.c.o
+[96/1039] Generating 'scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so.p/_traversal.cpp'
+[97/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsisx.c.o
+[98/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsitrf.c.o
+[99/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgssv.c.o
+[100/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgsrfs.c.o
+[101/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgstrf.c.o
+[102/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgssvx.c.o
+[103/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_clacon2.c.o
+[104/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cgstrs.c.o
+[105/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_clangs.c.o
+[106/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_claqgs.c.o
+[107/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cldperm.c.o
+[108/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cmemory.c.o
+[109/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cmyblas2.c.o
+[110/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpanel_bmod.c.o
+[111/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_colamd.c.o
+[112/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpanel_dfs.c.o
+[113/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpivotL.c.o
+[114/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpivotgrowth.c.o
+[115/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cpruneL.c.o
+[116/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadMM.c.o
+[117/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadhb.c.o
+[118/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadrb.c.o
+[119/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_creadtriple.c.o
+[120/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csnode_bmod.c.o
+[121/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csnode_dfs.c.o
+[122/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csp_blas3.c.o
+[123/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_csp_blas2.c.o
+[124/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dGetDiagU.c.o
+[125/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_cutil.c.o
+[126/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcolumn_dfs.c.o
+[127/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcolumn_bmod.c.o
+[128/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcomplex.c.o
+[129/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dcopy_to_ucol.c.o
+[130/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgscon.c.o
+[131/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ddiagonal.c.o
+[132/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsequ.c.o
+[133/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsisx.c.o
+[134/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsitrf.c.o
+[135/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgssv.c.o
+[136/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgsrfs.c.o
+[137/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgssvx.c.o
+[138/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgstrf.c.o
+[139/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlacon2.c.o
+[140/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dgstrs.c.o
+[141/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlangs.c.o
+[142/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dlaqgs.c.o
+[143/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dldperm.c.o
+[144/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmach.c.o
+[145/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmemory.c.o
+[146/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dmyblas2.c.o
+[147/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpanel_dfs.c.o
+[148/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpanel_bmod.c.o
+[149/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpivotL.c.o
+[150/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpivotgrowth.c.o
+[151/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dpruneL.c.o
+[152/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadMM.c.o
+[153/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadhb.c.o
+[154/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadrb.c.o
+[155/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dreadtriple.c.o
+[156/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsnode_bmod.c.o
+[157/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsnode_dfs.c.o
+[158/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsp_blas3.c.o
+[159/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dsp_blas2.c.o
+[160/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dzsum1.c.o
+[161/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_dutil.c.o
+[162/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_get_perm_c.c.o
+[163/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_heap_relax_snode.c.o
+[164/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_icmax1.c.o
+[165/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ccolumn_dfs.c.o
+[166/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ccopy_to_ucol.c.o
+[167/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cpanel_dfs.c.o
+[168/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cdrop_row.c.o
+[169/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_cpivotL.c.o
+[170/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_csnode_dfs.c.o
+[171/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dcolumn_dfs.c.o
+[172/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dcopy_to_ucol.c.o
+[173/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ddrop_row.c.o
+[174/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dpanel_dfs.c.o
+[175/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dsnode_dfs.c.o
+[176/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_dpivotL.c.o
+[177/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_relax_snode.c.o
+[178/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_heap_relax_snode.c.o
+[179/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_scolumn_dfs.c.o
+[180/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_scopy_to_ucol.c.o
+[181/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_spanel_dfs.c.o
+[182/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_sdrop_row.c.o
+[183/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_spivotL.c.o
+[184/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_ssnode_dfs.c.o
+[185/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zcolumn_dfs.c.o
+[186/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zcopy_to_ucol.c.o
+[187/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zpanel_dfs.c.o
+[188/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zdrop_row.c.o
+[189/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zsnode_dfs.c.o
+[190/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ilu_zpivotL.c.o
+[191/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_input_error.c.o
+[192/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_izmax1.c.o
+[193/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_mark_relax.c.o
+[194/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_memory.c.o
+[195/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_qselect.c.o
+[196/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_mmd.c.o
+[197/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_relax_snode.c.o
+[198/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scolumn_bmod.c.o
+[199/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scolumn_dfs.c.o
+[200/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scomplex.c.o
+[201/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scopy_to_ucol.c.o
+[202/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_scsum1.c.o
+[203/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sdiagonal.c.o
+[204/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgscon.c.o
+[205/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsequ.c.o
+[206/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsisx.c.o
+[207/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsitrf.c.o
+[208/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgssv.c.o
+[209/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgsrfs.c.o
+[210/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgstrf.c.o
+[211/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgssvx.c.o
+[212/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slacon2.c.o
+[213/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sgstrs.c.o
+[214/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slangs.c.o
+[215/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_slaqgs.c.o
+[216/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sldperm.c.o
+[217/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smach.c.o
+[218/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smemory.c.o
+[219/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_smyblas2.c.o
+[220/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_ienv.c.o
+[221/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_coletree.c.o
+[222/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sp_preorder.c.o
+[223/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spanel_dfs.c.o
+[224/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spanel_bmod.c.o
+[225/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spivotgrowth.c.o
+[226/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spivotL.c.o
+[227/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_spruneL.c.o
+[228/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadMM.c.o
+[229/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadhb.c.o
+[230/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadrb.c.o
+[231/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sreadtriple.c.o
+[232/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssnode_bmod.c.o
+[233/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssnode_dfs.c.o
+[234/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssp_blas3.c.o
+[235/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_ssp_blas2.c.o
+[236/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_superlu_timer.c.o
+[237/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_sutil.c.o
+[238/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_util.c.o
+[239/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcolumn_dfs.c.o
+[240/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcolumn_bmod.c.o
+[241/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zcopy_to_ucol.c.o
+[242/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zdiagonal.c.o
+[243/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgscon.c.o
+[244/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsequ.c.o
+[245/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsisx.c.o
+[246/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsitrf.c.o
+[247/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgsrfs.c.o
+[248/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgssv.c.o
+[249/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgstrf.c.o
+[250/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgssvx.c.o
+[251/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlacon2.c.o
+[252/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zgstrs.c.o
+[253/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlangs.c.o
+[254/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zlaqgs.c.o
+[255/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zldperm.c.o
+[256/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zmemory.c.o
+[257/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zmyblas2.c.o
+[258/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpanel_dfs.c.o
+[259/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpanel_bmod.c.o
+[260/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpivotgrowth.c.o
+[261/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpivotL.c.o
+[262/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zpruneL.c.o
+[263/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadMM.c.o
+[264/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadhb.c.o
+[265/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadrb.c.o
+[266/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zreadtriple.c.o
+[267/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsnode_bmod.c.o
+[268/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsnode_dfs.c.o
+[269/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsp_blas3.c.o
+[270/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zsp_blas2.c.o
+[271/1039] Compiling C object subprojects/superlu/libsuperlu.a.p/superlu_SRC_zutil.c.o
+[272/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_single.c.o
+[273/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_double.c.o
+[274/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_single_complex.c.o
+[275/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_n_double_complex.c.o
+[276/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_s_single.c.o
+[277/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/libarnaud.a.p/arnaud_src_arnaud_s_double.c.o
+[278/1039] Generating 'scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so.p/_ansari_swilk_statistics.c'
+[279/1039] Generating 'scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so.p/_stats.c'
+[280/1039] Generating 'scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so.p/_sobol.c'
+[281/1039] Generating 'scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so.p/_qmc_cy.cpp'
+[282/1039] Generating 'scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/_biasedurn.cpp'
+[283/1039] Generating 'scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so.p/_stats_pythran.cpp'
+[284/1039] Compiling C object scipy/stats/_levy_stable/lib_levyst.a.p/c_src_levyst.c.o
+[285/1039] Generating 'scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so.p/_qmvnt_cy.cpp'
+[286/1039] Generating 'scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so.p/levyst.c'
+[287/1039] Generating 'scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/rcont.c'
+[288/1039] Copying file scipy/fft/_duccfft/pyduccfft.cxx
+[289/1039] Generating 'scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/unuran_wrapper.c'
+[290/1039] Generating 'scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so.p/_streams.c'
+[291/1039] Generating 'scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so.p/_mio_utils.c'
+[292/1039] Compiling C++ object scipy/optimize/librectangular_lsap.a.p/rectangular_lsap_rectangular_lsap.cpp.o
+[293/1039] Compiling C object scipy/optimize/librootfind.a.p/Zeros_bisect.c.o
+[294/1039] Compiling C object scipy/optimize/librootfind.a.p/Zeros_brenth.c.o
+[295/1039] Compiling C object scipy/optimize/librootfind.a.p/Zeros_brentq.c.o
+[296/1039] Compiling C object scipy/optimize/librootfind.a.p/Zeros_ridder.c.o
+[297/1039] Generating 'scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so.p/_mio5_utils.c'
+[298/1039] Generating 'scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so.p/_moduleTNC.c'
+[299/1039] Generating 'scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so.p/_group_columns.cpp'
+[300/1039] Generating 'scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so.p/_bglu_dense.c'
+[301/1039] Generating 'scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/_trlib.c'
+[302/1039] Generating 'scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so.p/givens_elimination.c'
+[303/1039] Generating 'scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so.p/_zeros.c'
+[304/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_HighsExternalDeps.cpp.o
+[305/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_HighsExternalApi.cpp.o
+[306/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_Filereader.cpp.o
+[307/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_interfaces_highs_c_api.cpp.o
+[308/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_FilereaderLp.cpp.o
+[309/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_FilereaderMps.cpp.o
+[310/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HMPSIO.cpp.o
+[311/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HighsIO.cpp.o
+[312/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_HMpsFF.cpp.o
+[313/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_LoadOptions.cpp.o
+[314/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_io_LpReader.cpp.o
+[315/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_IpxWrapper.cpp.o
+[316/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsCallback.cpp.o
+[317/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsDebug.cpp.o
+[318/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsIis.cpp.o
+[319/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_Highs.cpp.o
+[320/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsDeprecated.cpp.o
+[321/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInfo.cpp.o
+[322/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInfoDebug.cpp.o
+[323/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsLp.cpp.o
+[324/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsLpUtils.cpp.o
+[325/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsModelUtils.cpp.o
+[326/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsInterface.cpp.o
+[327/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsOptions.cpp.o
+[328/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsRunData.cpp.o
+[329/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsRanging.cpp.o
+[330/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolution.cpp.o
+[331/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolutionDebug.cpp.o
+[332/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsStatus.cpp.o
+[333/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_lp_data_HighsSolve.cpp.o
+[334/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsConflictPool.cpp.o
+[335/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCliqueTable.cpp.o
+[336/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCutGeneration.cpp.o
+[337/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDebugSol.cpp.o
+[338/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsCutPool.cpp.o
+[339/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDynamicRowMatrix.cpp.o
+[340/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsFeasibilityJump.cpp.o
+[341/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsGFkSolve.cpp.o
+[342/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsDomain.cpp.o
+[343/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsLpAggregator.cpp.o
+[344/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsImplications.cpp.o
+[345/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsLpRelaxation.cpp.o
+[346/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMachineSchedSeparator.cpp.o
+[347/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipSolver.cpp.o
+[348/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipSolverData.cpp.o
+[349/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsMipWorker.cpp.o
+[350/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsNodeQueue.cpp.o
+[351/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsModkSeparator.cpp.o
+[352/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsObjectiveFunction.cpp.o
+[353/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPathSeparator.cpp.o
+[354/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPseudocost.cpp.o
+[355/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsRedcostFixing.cpp.o
+[356/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsPrimalHeuristics.cpp.o
+[357/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSeparation.cpp.o
+[358/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSearch.cpp.o
+[359/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsSeparator.cpp.o
+[360/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsTableauSeparator.cpp.o
+[361/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_mip_HighsTransformedLp.cpp.o
+[362/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsHessian.cpp.o
+[363/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsModel.cpp.o
+[364/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_model_HighsHessianUtils.cpp.o
+[365/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_CupdlpWrapper.cpp.o
+[366/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_parallel_HighsTaskExecutor.cpp.o
+[367/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_linalg.cc.o
+[368/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_HiPdlpWrapper.cpp.o
+[369/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_logger.cc.o
+[370/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_pdhg.cc.o
+[371/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_restart.cc.o
+[372/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_hipdlp_scaling.cc.o
+[373/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveAggregator.cpp.o
+[374/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveAnalysis.cpp.o
+[375/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveCliqueTable.cpp.o
+[376/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolve.cpp.o
+[377/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveColStuffing.cpp.o
+[378/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDependent.cpp.o
+[379/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDominatedCols.cpp.o
+[380/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveDualFixing.cpp.o
+[381/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveEnumeration.cpp.o
+[382/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveFourierMotzkin.cpp.o
+[383/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveInitialSweep.cpp.o
+[384/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveImpliedInts.cpp.o
+[385/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveParallelRowsAndCols.cpp.o
+[386/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveProbing.cpp.o
+[387/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveProbingUtil.cpp.o
+[388/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveSparsify.cpp.o
+[389/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveUtils.cpp.o
+[390/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveStrengthenIneq.cpp.o
+[391/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveVarBndAggregation.cpp.o
+[392/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveZeroCostSingleton.cpp.o
+[393/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HPresolveTest.cpp.o
+[394/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HighsPostsolveStack.cpp.o
+[395/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrash.cpp.o
+[396/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrashUtil.cpp.o
+[397/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_ICrashX.cpp.o
+[398/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_HighsSymmetry.cpp.o
+[399/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_a_asm.cpp.o
+[400/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_presolve_PresolveComponent.cpp.o
+[401/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_basis.cpp.o
+[402/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_a_quass.cpp.o
+[403/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_QpAsmWrapper.cpp.o
+[404/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_ratiotest.cpp.o
+[405/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_quass.cpp.o
+[406/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_qpsolver_scaling.cpp.o
+[407/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkControl.cpp.o
+[408/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDebug.cpp.o
+[409/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkk.cpp.o
+[410/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDual.cpp.o
+[411/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualMulti.cpp.o
+[412/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualRHS.cpp.o
+[413/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkDualRow.cpp.o
+[414/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkInterface.cpp.o
+[415/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplex.cpp.o
+[416/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HEkkPrimal.cpp.o
+[417/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexDebug.cpp.o
+[418/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaDebug.cpp.o
+[419/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNla.cpp.o
+[420/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaFreeze.cpp.o
+[421/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexReport.cpp.o
+[422/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HSimplexNlaProductForm.cpp.o
+[423/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_simplex_HighsSimplexAnalysis.cpp.o
+[424/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactor.cpp.o
+[425/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorDebug.cpp.o
+[426/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorExtend.cpp.o
+[427/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorRefactor.cpp.o
+[428/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HFactorUtils.cpp.o
+[429/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HSet.cpp.o
+[430/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsAvailableMemory.cpp.o
+[431/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HVectorBase.cpp.o
+[432/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsDynamicLibrary.cpp.o
+[433/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsHash.cpp.o
+[434/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsLinearSumBounds.cpp.o
+[435/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsMatrixPic.cpp.o
+[436/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsMatrixUtils.cpp.o
+[437/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSort.cpp.o
+[438/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSolverSelect.cpp.o
+[439/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsUtils.cpp.o
+[440/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_HighsSparseMatrix.cpp.o
+[441/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_util_stringutil.cpp.o
+[442/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_linalg.c.o
+[443/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_proj.c.o
+[444/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_restart.c.o
+[445/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_scaling.c.o
+[446/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_step.c.o
+[447/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_solver.c.o
+[448/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_factorize.c.o
+[449/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_get_factors.c.o
+[450/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_initialize.c.o
+[451/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_object.c.o
+[452/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_pdlp_cupdlp_cupdlp_utils.c.o
+[453/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_dense.c.o
+[454/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_for_update.c.o
+[455/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_solve_sparse.c.o
+[456/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_basiclu_update.c.o
+[457/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_condest.c.o
+[458/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_build_factors.c.o
+[459/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_dfs.c.o
+[460/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_factorize_bump.c.o
+[461/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_garbage_perm.c.o
+[462/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_file.c.o
+[463/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_initialize.c.o
+[464/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_internal.c.o
+[465/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_markowitz.c.o
+[466/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_matrix_norm.c.o
+[467/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_residual_test.c.o
+[468/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_setup_bump.c.o
+[469/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_singletons.c.o
+[470/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_pivot.c.o
+[471/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_dense.c.o
+[472/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_for_update.c.o
+[473/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_sparse.c.o
+[474/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_symbolic.c.o
+[475/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_solve_triangular.c.o
+[476/1039] Compiling C object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_basiclu_lu_update.c.o
+[477/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basiclu_kernel.cc.o
+[478/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basiclu_wrapper.cc.o
+[479/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_conjugate_residuals.cc.o
+[480/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_basis.cc.o
+[481/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_crossover.cc.o
+[482/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_control.cc.o
+[483/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_diagonal_precond.cc.o
+[484/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_forrest_tomlin.cc.o
+[485/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_indexed_vector.cc.o
+[486/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_guess_basis.cc.o
+[487/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_info.cc.o
+[488/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_ipm.cc.o
+[489/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_ipx_c.cc.o
+[490/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_iterate.cc.o
+[491/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver.cc.o
+[492/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver_basis.cc.o
+[493/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_kkt_solver_diag.cc.o
+[494/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_linear_operator.cc.o
+[495/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lu_factorization.cc.o
+[496/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lp_solver.cc.o
+[497/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_lu_update.cc.o
+[498/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_maxvolume.cc.o
+[499/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_normal_matrix.cc.o
+[500/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_model.cc.o
+[501/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_sparse_matrix.cc.o
+[502/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_sparse_utils.cc.o
+[503/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_splitted_normal_matrix.cc.o
+[504/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_starting_basis.cc.o
+[505/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_timer.cc.o
+[506/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_symbolic_invert.cc.o
+[507/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_IpmData.cpp.o
+[508/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_ipx_utils.cc.o
+[509/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Control.cpp.o
+[510/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_FactorHighsSolver.cpp.o
+[511/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Iterate.cpp.o
+[512/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_KktMatrix.cpp.o
+[513/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Model.cpp.o
+[514/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_PreProcess.cpp.o
+[515/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Refine.cpp.o
+[516/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_UpLookingSolver.cpp.o
+[517/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_ipm_Solver.cpp.o
+[518/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_CallAndTimeBlas.cpp.o
+[519/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_CliqueStack.cpp.o
+[520/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Analyse.cpp.o
+[521/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DataCollector.cpp.o
+[522/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DenseFactHybrid.cpp.o
+[523/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DenseFactKernel.cpp.o
+[524/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_DgemmParallel.cpp.o
+[525/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FactorHighs_c_api.cpp.o
+[526/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FactorHighs.cpp.o
+[527/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Factorise.cpp.o
+[528/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_FormatHandler.cpp.o
+[529/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_HybridHybridFormatHandler.cpp.o
+[530/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_KrylovMethodsIpm.cpp.o
+[531/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_HybridSolveHandler.cpp.o
+[532/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_SolveHandler.cpp.o
+[533/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Swaps.cpp.o
+[534/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Numeric.cpp.o
+[535/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_factorhighs_Symbolic.cpp.o
+[536/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_KrylovMethods.cpp.o
+[537/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_Auxiliary.cpp.o
+[538/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_VectorOperations.cpp.o
+[539/1039] Compiling C++ object scipy/optimize/_highspy/libhighs.a.p/.._.._.._subprojects_highs_highs_ipm_hipo_auxiliary_Logger.cpp.o
+[540/1039] Generating 'scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/_ckdtree.cpp'
+[541/1039] Generating 'scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so.p/_voronoi.c'
+[542/1039] Generating 'scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/_qhull.c'
+[543/1039] Generating 'scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so.p/_hausdorff.c'
+[544/1039] Generating 'scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so.p/_rotation_cy.c'
+[545/1039] Generating 'scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so.p/_rigid_transform_cy.c'
+[546/1039] Generating 'scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so.p/_optimal_leaf_ordering.c'
+[547/1039] Generating 'scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so.p/_hierarchy.c'
+[548/1039] Generating 'scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so.p/convolve.c'
+[549/1039] Generating 'scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so.p/_vq.c'
+[550/1039] Generating 'scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so.p/_max_len_seq_inner.cpp'
+[551/1039] Generating 'scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so.p/_peak_finding_utils.c'
+[552/1039] Generating 'scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so.p/_sosfilt.c'
+[553/1039] Generating 'scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so.p/_upfirdn_apply.c'
+[554/1039] Generating 'scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so.p/_interpnd.c'
+[555/1039] Generating 'scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so.p/_rgi_cython.c'
+[556/1039] Generating 'scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so.p/_ppoly.c'
+[557/1039] Compiling C++ object scipy/interpolate/lib__fitpack.a.p/src___fitpack.cc.o
+[558/1039] Generating 'scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so.p/_rbfinterp_kernel_pythran.cpp'
+[559/1039] Generating 'scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so.p/_rbfinterp_pythran.cpp'
+[560/1039] Generating 'scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so.p/_ni_label.c'
+[561/1039] Linking static target subprojects/qhull_r/liblibqhull_r.a
+[562/1039] Linking static target scipy/libdummy_g77_abi_wrappers.a
+[563/1039] Linking static target scipy/_build_utils/libblas_lapack_wrapper_lib_lp64.a
+[564/1039] Generating 'scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so.p/_cytest.c'
+[565/1039] Compiling C object scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ccallback_c.c.o
+[566/1039] Compiling C object scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so.p/src__test_ccallback.c.o
+[567/1039] Compiling C object scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so.p/_fpumode.c.o
+[568/1039] Compiling C object scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a.p/meson-generated_.._blas_lapack_wrappers_ilp64.c.o
+[569/1039] Compiling C object scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so.p/meson-generated__test_deprecation_call.c.o
+[570/1039] Compiling C object scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so.p/meson-generated__test_deprecation_def.c.o
+[571/1039] Compiling C object scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so.p/meson-generated_messagestream.c.o
+[572/1039] Compiling C++ object scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so.p/vectorcall.cxx.o
+[573/1039] Compiling C++ object scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so.p/_uarray_dispatch.cxx.o
+[574/1039] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l1.cpp.o
+[575/1039] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l3.cpp.o
+[576/1039] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_l2.cpp.o
+[577/1039] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_module.cpp.o
+[578/1039] Compiling C++ object scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so.p/src_blas_blas_docs.cpp.o
+[579/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_docs.cpp.o
+[580/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen.cpp.o
+[581/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen_banded.cpp.o
+[582/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_gen_tri.cpp.o
+[583/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_pos_def.cpp.o
+[584/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_pos_def_tri.cpp.o
+[585/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_sym_herm.cpp.o
+[586/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_module.cpp.o
+[587/1039] Compiling C++ object scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so.p/src_lapack_lapack_other.cpp.o
+[588/1039] Compiling C++ object scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__batched_linalg_module.cpp.o
+[589/1039] Compiling C object scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so.p/meson-generated__solve_toeplitz.c.o
+[590/1039] Compiling C object scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so.p/meson-generated__matfuncs_sqrtm_triu.c.o
+[591/1039] Compiling C object scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so.p/meson-generated__decomp_interpolative.c.o
+[592/1039] Compiling C object scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_blas.c.o
+[593/1039] Compiling C object scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_lapack.c.o
+[594/1039] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/_matfuncsmodule.c.o
+[595/1039] Compiling C object scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so.p/meson-generated__decomp_update.c.o
+[596/1039] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__matfuncs_expm.c.o
+[597/1039] Compiling C object scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so.p/src_batched_linalg__matfuncs_sqrtm.c.o
+[598/1039] Compiling C object scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__cythonized_array_utils.c.o
+[599/1039] Linking static target scipy/special/libcdflib.a
+[600/1039] Compiling C++ object scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__linalg_pythran.cpp.o
+[601/1039] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_special_ufuncs_docs.cpp.o
+[602/1039] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[603/1039] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/_gufuncs.cpp.o
+[604/1039] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/_gufuncs_docs.cpp.o
+[605/1039] Compiling C++ object scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[606/1039] Compiling C++ object scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so.p/meson-generated__specfun.cpp.o
+[607/1039] Compiling C object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ufuncs.c.o
+[608/1039] Compiling C++ object scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so.p/_special_ufuncs.cpp.o
+[609/1039] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[610/1039] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/dd_real_wrappers.cpp.o
+[611/1039] Compiling C++ object scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ufuncs_cxx.cpp.o
+[612/1039] Compiling C++ object scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[613/1039] Compiling C object scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ellip_harm_2.c.o
+[614/1039] Compiling C++ object scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[615/1039] Compiling C++ object scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so.p/cython_special_wrappers.cpp.o
+[616/1039] Compiling C object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/meson-generated_cython_special.c.o
+[617/1039] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/sf_error.cc.o
+[618/1039] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/dd_real_wrappers.cpp.o
+[619/1039] Compiling C object scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so.p/meson-generated__csparsetools.c.o
+[620/1039] Compiling C++ object scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so.p/cython_special_wrappers.cpp.o
+[621/1039] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/csc.cxx.o
+[622/1039] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/bsr.cxx.o
+[623/1039] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/csr.cxx.o
+[624/1039] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/sparsetools.cxx.o
+[625/1039] Compiling C object scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so.p/meson-generated__flow.c.o
+[626/1039] Compiling C object scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so.p/meson-generated__matching.c.o
+[627/1039] Compiling C++ object scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so.p/other.cxx.o
+[628/1039] Compiling C object scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so.p/meson-generated__min_spanning_tree.c.o
+[629/1039] Compiling C object scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so.p/meson-generated__reordering.c.o
+[630/1039] Compiling C object scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so.p/meson-generated__tools.c.o
+[631/1039] Compiling C++ object scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so.p/meson-generated__traversal.cpp.o
+[632/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_common.c.o
+[633/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_gemm_overwrite.c.o
+[634/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_getu0.c.o
+[635/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_gs.c.o
+[636/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lanbpro.c.o
+[637/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lansvd_irl.c.o
+[638/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_lansvd.c.o
+[639/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/PROPACK_src_ritzvec.c.o
+[640/1039] Compiling C object scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so.p/_propackmodule.c.o
+[641/1039] Linking static target subprojects/superlu/libsuperlu.a
+[642/1039] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superlumodule.c.o
+[643/1039] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superlu_utils.c.o
+[644/1039] Compiling C++ object scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/meson-generated__shortest_path.cpp.o
+[645/1039] Linking static target scipy/sparse/linalg/_eigen/arpack/libarnaud.a
+[646/1039] Compiling C object scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so.p/_superluobject.c.o
+[647/1039] Compiling C object scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so.p/_arpackmodule.c.o
+[648/1039] Compiling C object scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ansari_swilk_statistics.c.o
+[649/1039] Compiling C object scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so.p/meson-generated__sobol.c.o
+[650/1039] Compiling C++ object scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qmc_cy.cpp.o
+[651/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/meson-generated__biasedurn.cpp.o
+[652/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_fnchyppr.cpp.o
+[653/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_impls.cpp.o
+[654/1039] Compiling C object scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so.p/meson-generated__stats.c.o
+[655/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_stoc1.cpp.o
+[656/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_stoc3.cpp.o
+[657/1039] Compiling C object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/libnpyrandom_distributions.c.o
+[658/1039] Compiling C++ object scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so.p/biasedurn_wnchyppr.cpp.o
+[659/1039] Compiling C++ object scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qmvnt_cy.cpp.o
+[660/1039] Linking static target scipy/stats/_levy_stable/lib_levyst.a
+[661/1039] Compiling C object scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so.p/meson-generated_levyst.c.o
+[662/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/meson-generated_unuran_wrapper.c.o
+[663/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cemp.c.o
+[664/1039] Compiling C++ object scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__stats_pythran.cpp.o
+[665/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_condi.c.o
+[666/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_corder.c.o
+[667/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cont.c.o
+[668/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cvemp.c.o
+[669/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cxtrans.c.o
+[670/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_cvec.c.o
+[671/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_distr.c.o
+[672/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_distr_info.c.o
+[673/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_discr.c.o
+[674/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distr_matr.c.o
+[675/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_F.c.o
+[676/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_beta.c.o
+[677/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_burr.c.o
+[678/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_beta_gen.c.o
+[679/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_chi.c.o
+[680/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_cauchy.c.o
+[681/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_chi_gen.c.o
+[682/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_chisquare.c.o
+[683/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_exponential_gen.c.o
+[684/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_exponential.c.o
+[685/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_extremeI.c.o
+[686/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_extremeII.c.o
+[687/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_gamma.c.o
+[688/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_gamma_gen.c.o
+[689/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_ghyp.c.o
+[690/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_gig.c.o
+[691/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_gig2.c.o
+[692/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_gig_gen.c.o
+[693/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_hyperbolic.c.o
+[694/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_ig.c.o
+[695/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_laplace.c.o
+[696/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_logistic.c.o
+[697/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_lognormal.c.o
+[698/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_lomax.c.o
+[699/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_meixner.c.o
+[700/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_normal.c.o
+[701/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_normal_gen.c.o
+[702/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_pareto.c.o
+[703/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_powerexponential.c.o
+[704/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_powerexponential_gen.c.o
+[705/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_rayleigh.c.o
+[706/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_slash.c.o
+[707/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_slash_gen.c.o
+[708/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_student.c.o
+[709/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_student_gen.c.o
+[710/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_triangular.c.o
+[711/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_uniform.c.o
+[712/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_vg.c.o
+[713/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_c_weibull.c.o
+[714/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_binomial.c.o
+[715/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_geometric.c.o
+[716/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_binomial_gen.c.o
+[717/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_hypergeometric.c.o
+[718/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_hypergeometric_gen.c.o
+[719/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_logarithmic.c.o
+[720/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_logarithmic_gen.c.o
+[721/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_negativebinomial.c.o
+[722/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_poisson.c.o
+[723/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_zipf.c.o
+[724/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_poisson_gen.c.o
+[725/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_d_zipf_gen.c.o
+[726/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_m_correlation.c.o
+[727/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_copula.c.o
+[728/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_multicauchy.c.o
+[729/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_multiexponential.c.o
+[730/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_multinormal.c.o
+[731/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_multinormal_gen.c.o
+[732/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_distributions_vc_multistudent.c.o
+[733/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_arou.c.o
+[734/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_auto.c.o
+[735/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_ars.c.o
+[736/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_cext.c.o
+[737/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_cstd.c.o
+[738/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dau.c.o
+[739/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dari.c.o
+[740/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dext.c.o
+[741/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dgt.c.o
+[742/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dsrou.c.o
+[743/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dss.c.o
+[744/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_dstd.c.o
+[745/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_empk.c.o
+[746/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_empl.c.o
+[747/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_gibbs.c.o
+[748/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hist.c.o
+[749/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hinv.c.o
+[750/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hrb.c.o
+[751/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hrd.c.o
+[752/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hitro.c.o
+[753/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_hri.c.o
+[754/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_itdr.c.o
+[755/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_mcorr.c.o
+[756/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_mvstd.c.o
+[757/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_mixt.c.o
+[758/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_ninv.c.o
+[759/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_norta.c.o
+[760/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_mvtdr.c.o
+[761/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_nrou.c.o
+[762/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_srou.c.o
+[763/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_ssr.c.o
+[764/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_pinv.c.o
+[765/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_tabl.c.o
+[766/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_unif.c.o
+[767/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_utdr.c.o
+[768/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_vempk.c.o
+[769/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_tdr.c.o
+[770/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_vnrou.c.o
+[771/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_methods_x_gen.c.o
+[772/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_parser_parser.c.o
+[773/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_parser_functparser.c.o
+[774/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_bessel_asympt.c.o
+[775/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_parser_stringparser.c.o
+[776/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_gamma.c.o
+[777/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_igam.c.o
+[778/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_incbet.c.o
+[779/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_ndtr.c.o
+[780/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_ndtri.c.o
+[781/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cephes_polevl.c.o
+[782/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_cgamma.c.o
+[783/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_specfunct_hypot.c.o
+[784/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_correlation.c.o
+[785/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_chi2test.c.o
+[786/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_countpdf.c.o
+[787/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_counturn.c.o
+[788/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_inverror.c.o
+[789/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_moments.c.o
+[790/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_printsample.c.o
+[791/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_quantiles.c.o
+[792/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_tests.c.o
+[793/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_urng_urng.c.o
+[794/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_urng_urng_default.c.o
+[795/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_tests_timing.c.o
+[796/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_urng_urng_set.c.o
+[797/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_urng_urng_unuran.c.o
+[798/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_debug.c.o
+[799/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_error.c.o
+[800/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_fmax.c.o
+[801/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_hooke.c.o
+[802/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_eigensystem.c.o
+[803/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_lobatto.c.o
+[804/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_mrou_rectangle.c.o
+[805/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_slist.c.o
+[806/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_matrix.c.o
+[807/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_stream.c.o
+[808/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_string.c.o
+[809/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_umath.c.o
+[810/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_umalloc.c.o
+[811/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_unur_fp.c.o
+[812/1039] Compiling C object scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_unuran_unuran_src_utils_vector.c.o
+[813/1039] Compiling C object scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/_rcont.c.o
+[814/1039] Compiling C object scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/.._libnpyrandom_logfactorial.c.o
+[815/1039] Compiling C object scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/.._libnpyrandom_distributions.c.o
+[816/1039] Compiling C object scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so.p/meson-generated_rcont.c.o
+[817/1039] Compiling C++ object scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_duccfft_ducc0_infra_mav.cc.o
+[818/1039] Compiling C++ object scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_duccfft_ducc0_infra_string_utils.cc.o
+[819/1039] Compiling C++ object scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_duccfft_ducc0_infra_threading.cc.o
+[820/1039] Compiling C object scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so.p/meson-generated__streams.c.o
+[821/1039] Compiling C object scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__mio_utils.c.o
+[822/1039] Compiling C object scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__mio5_utils.c.o
+[823/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core.cpp.o
+[824/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core_read_array.cpp.o
+[825/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core_read_coo.cpp.o
+[826/1039] Compiling C++ object scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so.p/meson-generated_.._pyduccfft.cxx.o
+[827/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core_write_array.cpp.o
+[828/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core_write_coo_32.cpp.o
+[829/1039] Compiling C object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/fast_matrix_market_dependencies_ryu_ryu_f2s.c.o
+[830/1039] Compiling C object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/fast_matrix_market_dependencies_ryu_ryu_d2s.c.o
+[831/1039] Compiling C object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/fast_matrix_market_dependencies_ryu_ryu_d2fixed.c.o
+[832/1039] Compiling C object scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so.p/_direct_direct_wrap.c.o
+[833/1039] Compiling C object scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so.p/_direct_DIRect.c.o
+[834/1039] Compiling C object scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so.p/_direct_DIRserial.c.o
+[835/1039] Compiling C object scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so.p/_direct_DIRsubrout.c.o
+[836/1039] Compiling C object scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so.p/_directmodule.c.o
+[837/1039] Compiling C object scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so.p/_minpackmodule.c.o
+[838/1039] Compiling C object scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so.p/src_minpack.c.o
+[839/1039] Linking static target scipy/optimize/librectangular_lsap.a
+[840/1039] Compiling C object scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so.p/_lsapmodule.c.o
+[841/1039] Linking static target scipy/optimize/librootfind.a
+[842/1039] Compiling C object scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so.p/_zerosmodule.c.o
+[843/1039] Compiling C object scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so.p/_lbfgsbmodule.c.o
+[844/1039] Compiling C object scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so.p/src_lbfgsb.c.o
+[845/1039] Compiling C object scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so.p/meson-generated__moduleTNC.c.o
+[846/1039] Compiling C object scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so.p/tnc_tnc.c.o
+[847/1039] Compiling C++ object scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so.p/src__fmm_core_write_coo_64.cpp.o
+[848/1039] Compiling C++ object scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so.p/_pava_pava_pybind.cpp.o
+[849/1039] Compiling C++ object scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so.p/meson-generated__group_columns.cpp.o
+[850/1039] Compiling C++ object scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so.p/_biteopt__biteopt.cpp.o
+[851/1039] Compiling C object scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so.p/_slsqpmodule.c.o
+[852/1039] Compiling C object scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so.p/src_slsqp.c.o
+[853/1039] Compiling C object scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so.p/src_nnls.c.o
+[854/1039] Compiling C object scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so.p/meson-generated_givens_elimination.c.o
+[855/1039] Compiling C object scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so.p/meson-generated__bglu_dense.c.o
+[856/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/trlib_krylov.c.o
+[857/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/trlib_eigen_inverse.c.o
+[858/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/meson-generated__trlib.c.o
+[859/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/trlib_leftmost.c.o
+[860/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/trlib_quadratic_zero.c.o
+[861/1039] Compiling C object scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so.p/trlib_tri_factor.c.o
+[862/1039] Linking static target scipy/optimize/_highspy/libhighs.a
+[863/1039] Compiling C object scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so.p/meson-generated__zeros.c.o
+[864/1039] Compiling C++ object scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so.p/highs_options.cpp.o
+[865/1039] Compiling C object scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/meson-generated__qhull.c.o
+[866/1039] Compiling C object scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so.p/qhull_misc.c.o
+[867/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ckdtree.cpp.o
+[868/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_build.cxx.o
+[869/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_count_neighbors.cxx.o
+[870/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query.cxx.o
+[871/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_ball_point.cxx.o
+[872/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_ball_tree.cxx.o
+[873/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_query_pairs.cxx.o
+[874/1039] Compiling C++ object scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so.p/ckdtree_src_sparse_distances.cxx.o
+[875/1039] Compiling C object scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so.p/meson-generated__voronoi.c.o
+[876/1039] Compiling C object scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so.p/src_distance_wrap.c.o
+[877/1039] Compiling C++ object scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so.p/src_distance_pybind.cpp.o
+[878/1039] Compiling C object scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so.p/meson-generated__hausdorff.c.o
+[879/1039] Compiling C object scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rotation_cy.c.o
+[880/1039] Compiling C object scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rigid_transform_cy.c.o
+[881/1039] Compiling C object scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so.p/meson-generated__hierarchy.c.o
+[882/1039] Compiling C object scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so.p/meson-generated__optimal_leaf_ordering.c.o
+[883/1039] Compiling C object scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so.p/meson-generated__vq.c.o
+[884/1039] Compiling C object scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so.p/meson-generated_convolve.c.o
+[885/1039] Compiling C object scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so.p/__quadpack.c.o
+[886/1039] Compiling C object scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so.p/_odepackmodule.c.o
+[887/1039] Compiling C object scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so.p/src_lsoda.c.o
+[888/1039] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/_dzvodemodule.c.o
+[889/1039] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/src_vode.c.o
+[890/1039] Compiling C object scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so.p/src_zvode.c.o
+[891/1039] Compiling C object scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so.p/_dopmodule.c.o
+[892/1039] Compiling C object scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so.p/src_dop.c.o
+[893/1039] Compiling C object scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so.p/tests__test_multivariate.c.o
+[894/1039] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_firfilter.cc.o
+[895/1039] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_sigtoolsmodule.cc.o
+[896/1039] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_medianfilter.cc.o
+[897/1039] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_lfilter.cc.o
+[898/1039] Compiling C++ object scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so.p/_correlate_nd.cc.o
+[899/1039] Compiling C++ object scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so.p/meson-generated__max_len_seq_inner.cpp.o
+[900/1039] Compiling C++ object scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so.p/.._.._.._subprojects_highs_highspy_highs_bindings.cpp.o
+[901/1039] Compiling C object scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so.p/meson-generated__peak_finding_utils.c.o
+[902/1039] Compiling C object scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so.p/meson-generated__sosfilt.c.o
+[903/1039] Compiling C++ object scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so.p/_splinemodule.cc.o
+[904/1039] Compiling C object scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so.p/meson-generated__upfirdn_apply.c.o
+[905/1039] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_mav.cc.o
+[906/1039] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_string_utils.cc.o
+[907/1039] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/.._.._subprojects_duccfft_ducc0_infra_threading.cc.o
+[908/1039] Compiling C object scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so.p/meson-generated__interpnd.c.o
+[909/1039] Compiling C object scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ppoly.c.o
+[910/1039] Compiling C object scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rgi_cython.c.o
+[911/1039] Linking static target scipy/interpolate/lib__fitpack.a
+[912/1039] Compiling C++ object scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so.p/src__dierckxmodule.cc.o
+[913/1039] Compiling C object scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so.p/src__fitpackmodule.c.o
+[914/1039] Compiling C object scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so.p/src_dfitpack.c.o
+[915/1039] Compiling C++ object scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so.p/_fftconv_pybind.cc.o
+[916/1039] Compiling C++ object scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rbfinterp_kernel_pythran.cpp.o
+[917/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_nd_image.c.o
+[918/1039] Compiling C++ object scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so.p/meson-generated__rbfinterp_pythran.cpp.o
+[919/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_fourier.c.o
+[920/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_filters.c.o
+[921/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_interpolation.c.o
+[922/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_measure.c.o
+[923/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_splines.c.o
+[924/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_morphology.c.o
+[925/1039] Compiling C object scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so.p/src_ni_support.c.o
+[926/1039] Compiling C++ object scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so.p/src__rank_filter_1d.cpp.o
+[927/1039] Compiling C object scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so.p/src__ctest.c.o
+[928/1039] Compiling C object scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so.p/meson-generated__cytest.c.o
+[929/1039] Generating scipy/generate-version with a custom command
+[930/1039] Linking static target scipy/_build_utils/libblas_lapack_wrapper_lib_ilp64.a
+[931/1039] Linking target scipy/_lib/_ccallback_c.cpython-312-x86_64-linux-gnu.so
+[932/1039] Linking target scipy/_lib/_test_ccallback.cpython-312-x86_64-linux-gnu.so
+[933/1039] Linking target scipy/_lib/_fpumode.cpython-312-x86_64-linux-gnu.so
+[934/1039] Linking target scipy/_lib/_test_deprecation_call.cpython-312-x86_64-linux-gnu.so
+[935/1039] Linking target scipy/_lib/_test_deprecation_def.cpython-312-x86_64-linux-gnu.so
+[936/1039] Linking target scipy/_lib/messagestream.cpython-312-x86_64-linux-gnu.so
+[937/1039] Compiling C object scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so.p/meson-generated__ni_label.c.o
+[938/1039] Linking target scipy/_lib/_uarray/_uarray.cpython-312-x86_64-linux-gnu.so
+[939/1039] Linking target scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so
+[940/1039] Linking target scipy/linalg/_decomp_interpolative.cpython-312-x86_64-linux-gnu.so
+[941/1039] Linking target scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so
+[942/1039] Linking target scipy/linalg/_solve_toeplitz.cpython-312-x86_64-linux-gnu.so
+[943/1039] Linking target scipy/linalg/_batched_linalg.cpython-312-x86_64-linux-gnu.so
+[944/1039] Linking target scipy/linalg/_matfuncs_sqrtm_triu.cpython-312-x86_64-linux-gnu.so
+[945/1039] Linking target scipy/linalg/cython_blas.cpython-312-x86_64-linux-gnu.so
+[946/1039] Linking target scipy/linalg/cython_lapack.cpython-312-x86_64-linux-gnu.so
+[947/1039] Linking target scipy/linalg/_decomp_update.cpython-312-x86_64-linux-gnu.so
+[948/1039] Linking target scipy/linalg/_cythonized_array_utils.cpython-312-x86_64-linux-gnu.so
+[949/1039] Linking target scipy/linalg/_internal_matfuncs.cpython-312-x86_64-linux-gnu.so
+[950/1039] Linking target scipy/linalg/_linalg_pythran.cpython-312-x86_64-linux-gnu.so
+[951/1039] Linking target scipy/special/_gufuncs.cpython-312-x86_64-linux-gnu.so
+[952/1039] Linking target scipy/special/_special_ufuncs.cpython-312-x86_64-linux-gnu.so
+[953/1039] Linking target scipy/special/_specfun.cpython-312-x86_64-linux-gnu.so
+[954/1039] Linking target scipy/special/_ufuncs_cxx.cpython-312-x86_64-linux-gnu.so
+[955/1039] Linking target scipy/special/_ufuncs.cpython-312-x86_64-linux-gnu.so
+[956/1039] Linking target scipy/special/_ellip_harm_2.cpython-312-x86_64-linux-gnu.so
+[957/1039] Linking target scipy/special/cython_special.cpython-312-x86_64-linux-gnu.so
+[958/1039] Generating scipy/special/_data_gsl with a custom command
+[959/1039] Generating scipy/special/_data_local with a custom command
+[960/1039] Generating scipy/special/_data_boost with a custom command
+[961/1039] Linking target scipy/sparse/_csparsetools.cpython-312-x86_64-linux-gnu.so
+[962/1039] Linking target scipy/sparse/csgraph/_flow.cpython-312-x86_64-linux-gnu.so
+[963/1039] Linking target scipy/sparse/csgraph/_matching.cpython-312-x86_64-linux-gnu.so
+[964/1039] Linking target scipy/sparse/csgraph/_min_spanning_tree.cpython-312-x86_64-linux-gnu.so
+[965/1039] Linking target scipy/sparse/sparsetools/_sparsetools.cpython-312-x86_64-linux-gnu.so
+[966/1039] Linking target scipy/sparse/csgraph/_reordering.cpython-312-x86_64-linux-gnu.so
+[967/1039] Linking target scipy/sparse/csgraph/_tools.cpython-312-x86_64-linux-gnu.so
+[968/1039] Linking target scipy/sparse/csgraph/_traversal.cpython-312-x86_64-linux-gnu.so
+[969/1039] Linking target scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so
+[970/1039] Linking target scipy/sparse/linalg/_propack/_propack.cpython-312-x86_64-linux-gnu.so
+[971/1039] Linking target scipy/sparse/linalg/_dsolve/_superlu.cpython-312-x86_64-linux-gnu.so
+[972/1039] Linking target scipy/sparse/linalg/_eigen/arpack/_arpacklib.cpython-312-x86_64-linux-gnu.so
+[973/1039] Linking target scipy/stats/_stats.cpython-312-x86_64-linux-gnu.so
+[974/1039] Linking target scipy/stats/_ansari_swilk_statistics.cpython-312-x86_64-linux-gnu.so
+[975/1039] Linking target scipy/stats/_sobol.cpython-312-x86_64-linux-gnu.so
+[976/1039] Linking target scipy/stats/_qmc_cy.cpython-312-x86_64-linux-gnu.so
+[977/1039] Linking target scipy/stats/_biasedurn.cpython-312-x86_64-linux-gnu.so
+[978/1039] Linking target scipy/stats/_stats_pythran.cpython-312-x86_64-linux-gnu.so
+[979/1039] Linking target scipy/stats/_qmvnt_cy.cpython-312-x86_64-linux-gnu.so
+[980/1039] Linking target scipy/stats/_levy_stable/levyst.cpython-312-x86_64-linux-gnu.so
+[981/1039] Linking target scipy/stats/_rcont/rcont.cpython-312-x86_64-linux-gnu.so
+[982/1039] Linking target scipy/stats/_unuran/unuran_wrapper.cpython-312-x86_64-linux-gnu.so
+[983/1039] Linking target scipy/io/matlab/_streams.cpython-312-x86_64-linux-gnu.so
+[984/1039] Linking target scipy/io/matlab/_mio_utils.cpython-312-x86_64-linux-gnu.so
+[985/1039] Linking target scipy/fft/_duccfft/pyduccfft.cpython-312-x86_64-linux-gnu.so
+[986/1039] Linking target scipy/io/matlab/_mio5_utils.cpython-312-x86_64-linux-gnu.so
+[987/1039] Linking target scipy/optimize/_direct.cpython-312-x86_64-linux-gnu.so
+[988/1039] Linking target scipy/optimize/_minpack.cpython-312-x86_64-linux-gnu.so
+[989/1039] Linking target scipy/io/_fast_matrix_market/_fmm_core.cpython-312-x86_64-linux-gnu.so
+[990/1039] Linking target scipy/optimize/_lsap.cpython-312-x86_64-linux-gnu.so
+[991/1039] Linking target scipy/optimize/_zeros.cpython-312-x86_64-linux-gnu.so
+[992/1039] Linking target scipy/optimize/_lbfgsb.cpython-312-x86_64-linux-gnu.so
+[993/1039] Linking target scipy/optimize/_moduleTNC.cpython-312-x86_64-linux-gnu.so
+[994/1039] Linking target scipy/optimize/_pava_pybind.cpython-312-x86_64-linux-gnu.so
+[995/1039] Linking target scipy/optimize/_biteopt.cpython-312-x86_64-linux-gnu.so
+[996/1039] Linking target scipy/optimize/_group_columns.cpython-312-x86_64-linux-gnu.so
+[997/1039] Linking target scipy/optimize/_bglu_dense.cpython-312-x86_64-linux-gnu.so
+[998/1039] Linking target scipy/optimize/_slsqplib.cpython-312-x86_64-linux-gnu.so
+[999/1039] Linking target scipy/optimize/_lsq/givens_elimination.cpython-312-x86_64-linux-gnu.so
+[1000/1039] Linking target scipy/optimize/_trlib/_trlib.cpython-312-x86_64-linux-gnu.so
+[1001/1039] Linking target scipy/optimize/cython_optimize/_zeros.cpython-312-x86_64-linux-gnu.so
+[1002/1039] Linking target scipy/optimize/_highspy/_highs_options.cpython-312-x86_64-linux-gnu.so
+[1003/1039] Linking target scipy/spatial/_qhull.cpython-312-x86_64-linux-gnu.so
+[1004/1039] Linking target scipy/spatial/_ckdtree.cpython-312-x86_64-linux-gnu.so
+[1005/1039] Linking target scipy/spatial/_voronoi.cpython-312-x86_64-linux-gnu.so
+[1006/1039] Linking target scipy/spatial/distance/_distance_wrap.cpython-312-x86_64-linux-gnu.so
+[1007/1039] Linking target scipy/spatial/distance/_distance_pybind.cpython-312-x86_64-linux-gnu.so
+[1008/1039] Linking target scipy/spatial/distance/_hausdorff.cpython-312-x86_64-linux-gnu.so
+[1009/1039] Linking target scipy/optimize/_highspy/_core.cpython-312-x86_64-linux-gnu.so
+[1010/1039] Linking target scipy/spatial/transform/_rotation_cy.cpython-312-x86_64-linux-gnu.so
+[1011/1039] Linking target scipy/spatial/transform/_rigid_transform_cy.cpython-312-x86_64-linux-gnu.so
+[1012/1039] Linking target scipy/cluster/hierarchy/_hierarchy.cpython-312-x86_64-linux-gnu.so
+[1013/1039] Linking target scipy/cluster/hierarchy/_optimal_leaf_ordering.cpython-312-x86_64-linux-gnu.so
+[1014/1039] Linking target scipy/cluster/vq/_vq.cpython-312-x86_64-linux-gnu.so
+[1015/1039] Linking target scipy/fftpack/convolve.cpython-312-x86_64-linux-gnu.so
+[1016/1039] Linking target scipy/integrate/_quadpack.cpython-312-x86_64-linux-gnu.so
+[1017/1039] Linking target scipy/integrate/_odepack.cpython-312-x86_64-linux-gnu.so
+[1018/1039] Linking target scipy/integrate/_vode.cpython-312-x86_64-linux-gnu.so
+[1019/1039] Linking target scipy/integrate/_dop.cpython-312-x86_64-linux-gnu.so
+[1020/1039] Linking target scipy/integrate/_test_multivariate.cpython-312-x86_64-linux-gnu.so
+[1021/1039] Linking target scipy/signal/_sigtools.cpython-312-x86_64-linux-gnu.so
+[1022/1039] Linking target scipy/signal/_max_len_seq_inner.cpython-312-x86_64-linux-gnu.so
+[1023/1039] Linking target scipy/signal/_peak_finding_utils.cpython-312-x86_64-linux-gnu.so
+[1024/1039] Linking target scipy/signal/_sosfilt.cpython-312-x86_64-linux-gnu.so
+[1025/1039] Linking target scipy/signal/_upfirdn_apply.cpython-312-x86_64-linux-gnu.so
+[1026/1039] Linking target scipy/signal/_spline.cpython-312-x86_64-linux-gnu.so
+[1027/1039] Linking target scipy/interpolate/_interpnd.cpython-312-x86_64-linux-gnu.so
+[1028/1039] Linking target scipy/signal/_fftconv.cpython-312-x86_64-linux-gnu.so
+[1029/1039] Linking target scipy/interpolate/_ppoly.cpython-312-x86_64-linux-gnu.so
+[1030/1039] Linking target scipy/interpolate/_rgi_cython.cpython-312-x86_64-linux-gnu.so
+[1031/1039] Linking target scipy/interpolate/_fitpack.cpython-312-x86_64-linux-gnu.so
+[1032/1039] Linking target scipy/interpolate/_dierckx.cpython-312-x86_64-linux-gnu.so
+[1033/1039] Linking target scipy/interpolate/_rbfinterp_pythran.cpython-312-x86_64-linux-gnu.so
+[1034/1039] Linking target scipy/interpolate/tests/_rbfinterp_kernel_pythran.cpython-312-x86_64-linux-gnu.so
+[1035/1039] Linking target scipy/ndimage/_nd_image.cpython-312-x86_64-linux-gnu.so
+[1036/1039] Linking target scipy/ndimage/_ni_label.cpython-312-x86_64-linux-gnu.so
+[1037/1039] Linking target scipy/ndimage/_ctest.cpython-312-x86_64-linux-gnu.so
+[1038/1039] Linking target scipy/ndimage/_rank_filter_1d.cpython-312-x86_64-linux-gnu.so
+[1039/1039] Linking target scipy/ndimage/_cytest.cpython-312-x86_64-linux-gnu.so

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-16T00:55:27.060037+00:00",
+  "scope": "source guard validation; independent full reproduction remains pending",
+  "runner_sha256": "11e0344af25cdaa6e9d5f84bb5d64631942d0af669741c0a26795ce020bd5ffa",
+  "checks": [
+    "all path arguments normalized before subprocess cwd changes",
+    "unexpected tracked source change rejects before build mutation"
+  ],
+  "review": "independent source-only review confirmed the documented absolute-path command sequence; two wrapper caveats addressed"
+}

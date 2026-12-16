@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "cases_passed": 3216,
+  "started_utc": "2026-12-16T00:54:49.781479+00:00",
+  "scipy": "2.1.0.dev0+git20261215.627e8c0",
+  "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/__init__.py",
+  "extension": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "3baddbf14ad20c2003da44f46ccaaf6e28d3d35cc313ae68d753f03b4c41e501",
+  "runner_sha256": "f2918e5075823705cfecb45fa26f34a33aefa8e5b53512520c2fead0ef2de693",
+  "oracle": "source-order binary64 sums of all simple paths",
+  "exhaustive_domain": "4 vertices, each undirected pair absent/zero/one",
+  "random_seed": 20261215,
+  "finished_utc": "2026-12-16T00:54:50.311467+00:00"
+}

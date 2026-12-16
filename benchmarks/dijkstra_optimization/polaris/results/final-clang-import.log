@@ -1,0 +1,6 @@
+{
+  "scipy": "2.1.0.dev0+git20261215.627e8c0",
+  "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/__init__.py",
+  "extension_path": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "3baddbf14ad20c2003da44f46ccaaf6e28d3d35cc313ae68d753f03b4c41e501"
+}

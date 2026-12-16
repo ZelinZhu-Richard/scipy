@@ -49,10 +49,14 @@ Meson selected NumPy 2.2.4 C headers through pkg-config; runtimes use NumPy 2.3.
 Current source requires no Fortran compiler. Actual optional sparse is 0.19.3;
 upstream's retained DOK xfail reason mentions 0.15.1. Keep those facts distinct.
 
-The full Clang 19.1.7 final-source pipeline started around 00:41 UTC on CPUs 4–5,
-with two compiler jobs and a 3.2 GiB sampled descendant-tree ceiling. It performs
-the same installed-target closure, an ordinary install and runtime gates.
-It is pending, not passed. No second-compiler performance claim is registered.
+The full Clang 19.1.7 final-source pipeline passed at 00:54:51 UTC. Its
+1,039 selected compile commands took 851.98 seconds with two jobs on CPUs 4–5.
+The ordinary full installation passed 1,673 tests plus 29 existing xfails,
+3,216 independent numerical cases and 192 bounded witnesses. Compile sampled
+descendant RSS peaked at 2,040,262,656 bytes. Adding the concurrently reported
+M4 archive peak gives a conservative sum of sampled peaks of 2,643,849,216
+bytes, which is not a joint hard cap. See `results/final-clang-validation.json`.
+No second-compiler performance claim is registered.
 
 ## Timing status and limitations
 

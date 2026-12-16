@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-16T00:58:20.027188+00:00",
+  "source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b"
+  },
+  "extension_sha256": "3baddbf14ad20c2003da44f46ccaaf6e28d3d35cc313ae68d753f03b4c41e501",
+  "csgraph_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "29",
+    "tests": "1702",
+    "time": "8.573",
+    "timestamp": "2026-12-15T19:54:39.693202-05:00",
+    "hostname": "f3de60a90500"
+  },
+  "test_passes": 1673,
+  "expected_xfails": 29,
+  "ordinary_skips": 0,
+  "numeric_cases": 3216,
+  "bounded_cases": 192,
+  "full_compiler_scope": "Clang19.1.7, complete installed-target dependency closure and ordinary full installation; no second-compiler performance claim",
+  "compile_seconds": 851.976081069999,
+  "compile_peak_sampled_descendant_rss_bytes": 2040262656,
+  "concurrent_M4_reported_peak_sampled_descendant_rss_bytes": 603586560,
+  "conservative_sum_of_separate_sampled_peaks_bytes": 2643849216,
+  "resource_limitations": "sum-of-peaks is not a joint hard RSS bound; excludes kernel page cache and unsampled transients",
+  "evidence_sha256": {
+    "final-clang-build.json": "9071f95f43a5a134faeffe500059b290d1d0b0eea99fb9f997f0cd6ee4439362",
+    "final-clang-qualification.json": "6531fb42d4d00ade9c4b38b4694c62c2b2f6cf3c573c3362f9d3e2f6ec75e7de",
+    "final-clang-manifest.json": "3e4f69f6bf39a20b7900939500fd09c1846a68c8b5e5618c95ca9c3233b82994",
+    "final-clang-compile-run.json": "74d29ffeb0456f8bfd604176b691f9d558ff01eb93d7fa33850d9b596ec335ba",
+    "final-clang-installed-closure.json": "e75ae8c626542e919ce34a64cdd7c927c18eee5a335df48e6802f020f42e1b0a",
+    "final-clang-csgraph-tests.xml": "bb46f53e6f544ca31ed38487ba8f780debb0f9e9fc9a5cb423d882e15d51bc41",
+    "final-clang-numeric-oracle.json": "1e852a8e14b14a2167d1cc0fadef830656eab4dd4f50d0d78e1b7f4537d106f5",
+    "final-clang-bounded-witnesses.json": "77aefc287864ccc512e2a0e44d0dc64d746be87b6cd2ff677a37f7b32d0f9139"
+  }
+}

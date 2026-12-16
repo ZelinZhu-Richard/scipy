@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/reproduce_gcc.py", line 134, in <module>
+    main()
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/reproduce_gcc.py", line 64, in main
+    raise ValueError('Candidate has source changes outside the four production paths')
+ValueError: Candidate has source changes outside the four production paths
