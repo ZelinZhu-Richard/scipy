@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "cases_passed": 1,
+  "finished_utc": "2026-12-16T01:17:12.848914+00:00",
+  "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/__init__.py",
+  "extension_path": "/workspace/scratch/0c12673a9383/m1-install-clang-final/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "3baddbf14ad20c2003da44f46ccaaf6e28d3d35cc313ae68d753f03b4c41e501",
+  "source_sha256": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+  "runner_sha256": "8c8acd98ca6993df5ec022fdfb6f01726c320c7b87e4b4d5f573ef605220abfc",
+  "shape": [
+    513,
+    513
+  ],
+  "limit": 256.25,
+  "all_pairs": true,
+  "directed": true,
+  "oracle": "dist[i,j]=(j-i)/2 for j>=i, infinity otherwise; pred[i,j]=j-1 for j>i, -9999 otherwise",
+  "transition_argument": "The positive half-weight directed chain has frontier peak one. Row0 extracts vertices0..511: vertex512 is stored at256 but is terminal because256+0.5>256.25. Unique increasing labels require rebasing; after256 actual pops the frozen header narrow trigger (peak<=4) selects binary mode at the next top/rebase. The drained first row therefore leaves later independent bounded rows using the native binary specialization. This is a source-level route argument, not extra private instrumentation.",
+  "readonly_input_preserved": true
+}

@@ -1,0 +1,81 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-m1-all88.json",
+    "--blocks",
+    "3",
+    "--repeats",
+    "3",
+    "--sample-time",
+    ".05",
+    "--warmups",
+    "2",
+    "--cpu",
+    "2",
+    "--expected-inputs",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/historical-inputs-scipy117-v2.json",
+    "--baseline-site",
+    "/workspace/scratch/0c12673a9383/m1-install-baseline/lib/python3.12/site-packages",
+    "--baseline-manifest",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/baseline-full-manifest.json",
+    "--previous-site",
+    "/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--previous-manifest",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/candidate-full-manifest.json",
+    "--candidate-site",
+    "/workspace/scratch/0c12673a9383/m1-final-v3/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--candidate-manifest",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-v3-manifest.json"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-16T01:00:25.566639+00:00",
+  "finished_utc": "2026-12-16T01:16:28.759508+00:00",
+  "wall_seconds": 963.1928808280027,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 2044076032,
+  "peak_sample_processes": [
+    {
+      "pid": 190,
+      "parent": 189,
+      "process_group": 190,
+      "session": 190,
+      "rss_bytes": 22220800
+    },
+    {
+      "pid": 197,
+      "parent": 190,
+      "process_group": 190,
+      "session": 190,
+      "rss_bytes": 569987072
+    },
+    {
+      "pid": 198,
+      "parent": 190,
+      "process_group": 190,
+      "session": 190,
+      "rss_bytes": 570327040
+    },
+    {
+      "pid": 199,
+      "parent": 190,
+      "process_group": 190,
+      "session": 190,
+      "rss_bytes": 881541120
+    }
+  ],
+  "root_child_pid": 190,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3435973836,
+  "timeout_seconds": 1800.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 927.435434,
+  "child_system_cpu_seconds": 21.837886,
+  "affinity": [
+    0
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-m1-all88.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

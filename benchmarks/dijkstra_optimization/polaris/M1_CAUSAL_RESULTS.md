@@ -1,6 +1,6 @@
 # M1 causal results and final freeze
 
-These are exploratory attribution and neighboring-control results. Final headline and regression decisions remain pending the fixed frozen-source measurements. No diagnostic exception-removal code is retained.
+These are exploratory attribution and neighboring-control results. The completed fixed-source headline and regression decisions are in `M1_FINAL_REPORT.md`; the original descriptive targets pass, while the additional regression/precision certificate is not met. No diagnostic exception-removal code is retained.
 
 ## Original four attributions
 
@@ -73,4 +73,4 @@ The retained source adds distinct-neighbor forest rejection and rounded minimum-
 
 Final core SHA-256: `fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd`. Header remains `ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede`. Test SHA-256: `eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b`.
 
-The final complete GCC installation passes 1,673 tests with 29 existing optional DOK xfails, no failures or ordinary skips; 6,000 differential cases; 3,216 independent numerical cases; and 192 bounded witnesses. A prior test-only NameError affected all 18 new cases, was fixed without changing core/binary, and its failed installation/logs remain. The full Clang build subsequently passed the same 1,673/29 suite and both independent numerical families; all frozen final timing is still pending at this checkpoint.
+The final complete GCC installation passes 1,673 tests with 29 existing optional DOK xfails, no failures or ordinary skips; 6,000 differential cases; 3,216 independent numerical cases; and 192 bounded witnesses. A prior test-only NameError affected all 18 new cases, was fixed without changing core/binary, and its failed installation/logs remain. The full Clang build subsequently passed the same 1,673/29 suite and both independent numerical families. The completed fixed measurements are preserved separately in `results/final-m1-all88.json` and `results/final-m1-regression-confirmation.json`.

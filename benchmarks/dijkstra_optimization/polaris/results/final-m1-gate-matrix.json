@@ -1,0 +1,109 @@
+{
+  "created_utc": "2026-12-16T01:28:46.566812+00:00",
+  "overall": "partially qualified; original descriptive targets met, additional regression/precision certificate not met",
+  "source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b"
+  },
+  "primary_descriptive": {
+    "count": 24,
+    "geometric_mean_speedup": 11.295986443769278,
+    "median_speedup": 4.157341858865703,
+    "minimum_speedup": 1.42383229234081,
+    "maximum_speedup": 3432.5456487054926,
+    "geometric_mean_incremental_speedup": 1.024002858350553,
+    "geometric_mean_previous_speedup": 11.031205969448825
+  },
+  "primary_paired": {
+    "process_blocks": 3,
+    "geometric_mean_extra_time_ratio": 0.09013989488118651,
+    "geometric_mean_speedup": 11.093866942246837,
+    "standard_error_log_ratio": 0.023589900833658497,
+    "one_sided_95_upper_ratio": 0.09656776804070594,
+    "one_sided_95_speedup_lower": 10.355422107078967,
+    "two_sided_95_ratio": [
+      0.08143976765774316,
+      0.09976944781250027
+    ],
+    "two_sided_95_speedup": [
+      10.023108495892751,
+      12.279013420109157
+    ],
+    "bootstrap_one_sided_95_upper_ratio": 0.0923077711414584,
+    "within_5_percent_target": true,
+    "relative_one_sided_margin": 0.07130996955334834,
+    "within_2_percent_precision_target": false,
+    "joint_regression_and_precision_target": false
+  },
+  "suitable_large_100x_observed": true,
+  "primary_cases_at_least_10x": 8,
+  "primary_cases_at_least_100x": 5,
+  "material_endpoints": {
+    "DijkstraForests.time_multiple_sources(kind='cycle')": {
+      "process_blocks": 30,
+      "geometric_mean_extra_time_ratio": 1.0679529218469155,
+      "geometric_mean_speedup": 0.9363708638678586,
+      "standard_error_log_ratio": 0.019779678768376514,
+      "one_sided_95_upper_ratio": 1.1044548288532055,
+      "one_sided_95_speedup_lower": 0.9054240824301845,
+      "two_sided_95_ratio": [
+        1.0256121702372025,
+        1.1120416433997513
+      ],
+      "two_sided_95_speedup": [
+        0.8992468995520565,
+        0.975027431440016
+      ],
+      "bootstrap_one_sided_95_upper_ratio": 1.1018849678677323,
+      "within_5_percent_target": false,
+      "relative_one_sided_margin": 0.03417932219630404,
+      "within_2_percent_precision_target": false,
+      "joint_regression_and_precision_target": false
+    },
+    "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)": {
+      "process_blocks": 30,
+      "geometric_mean_extra_time_ratio": 0.06337640752862896,
+      "geometric_mean_speedup": 15.778742263803311,
+      "standard_error_log_ratio": 0.02856518147776254,
+      "one_sided_95_upper_ratio": 0.0665283081171977,
+      "one_sided_95_speedup_lower": 15.031195415917963,
+      "two_sided_95_ratio": [
+        0.05977988991178953,
+        0.06718930123761781
+      ],
+      "two_sided_95_speedup": [
+        14.88332192149845,
+        16.72803348208884
+      ],
+      "bootstrap_one_sided_95_upper_ratio": 0.06616313686012451,
+      "within_5_percent_target": true,
+      "relative_one_sided_margin": 0.049733027028156185,
+      "within_2_percent_precision_target": false,
+      "joint_regression_and_precision_target": false
+    }
+  },
+  "full_gcc": "passed",
+  "full_clang": "passed",
+  "final_source_minimum_Cython_3_2": "not executed; no minimum-version claim for this new source",
+  "independent_hardware": "pending",
+  "human_reproduction": "packet prepared, unsent, observations blank",
+  "source_or_sampling_changes_after_results": false,
+  "evidence_sha256": {
+    "final-m1-regression-confirmation.json": "2063a870e70589a9d097b3cd9764ff290ffc9d9884178f7889ab9eff52d7f5fd",
+    "final-m1-regression-confirmation-analysis.json": "1e4e9b7e9ea33aeefe3a19e8c02a2026ac840e0fd5f04298ee23db06608496bb",
+    "final-m1-all88.json": "96117773ee0949ba1cf734327a2e10da12a937061b7de034409595daea521513",
+    "final-m1-all88-analysis.json": "fcb1544ebb700bd1035e556370078b3941eb5edc62fde658a8fe17b7aea9b8b5",
+    "final-m1-measurement-run.json": "ce7284b04d02db33dd6beff06628bc106a2e7d5e706961d43c97a5c40be119f5",
+    "final-gcc-validation.json": "e47543db57c942d64cb811d29e9004e1fdeca880cc7eb81bdec8e62fbb869251",
+    "final-clang-validation.json": "e2c8219d6fcdfe49449a18f4f716b87b2b13648ca07d95eb1e4269d02f07ccba",
+    "final-gcc-v3-bounded-queue-witness.json": "cb5a6e4f11e1e7d76ff63602ff77861a30dab451114441e4d26132d5c45e3d61",
+    "final-clang-bounded-queue-witness.json": "64b252311a944cae5ab95b93dd09d59f0b4a97a0bbfb93674cc4dc1215f6693f"
+  },
+  "decision_scope": {
+    "primary_descriptive": "equal-weight geometric mean over the original 24 cases must be at least 10; the separate paired interval uses a different estimand",
+    "material_endpoints": "each original endpoint must satisfy both a one-sided 95% time-ratio upper bound <=1.05 and relative one-sided margin <=0.02",
+    "generic_analyzer_flags": "the generic flags also printed for aggregate groups do not introduce an unregistered aggregate precision gate",
+    "complete_builds": "verified full installed-target dependency closure and ordinary Meson installation; unused uninstalled duplicate HiGHS archive omitted, not literal default Ninja-all"
+  }
+}

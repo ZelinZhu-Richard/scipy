@@ -1,6 +1,7 @@
 # POLARIS-M1 checkpoint
 
-Updated 2026-12-16 after the final GCC gate. Authoring agent: inherited GPT-6
+Updated 2026-12-16 after final builds, correctness gates and fixed measurements.
+Authoring agent: inherited GPT-6
 Astra Pro; provider API revision is not exposed. Root is sole integrator and
 remote writer. No requested GPT-6.3 execution is claimed.
 
@@ -8,8 +9,8 @@ remote writer. No requested GPT-6.3 execution is claimed.
 
 Final source is frozen in `results/m1-final-source-freeze-v3.json`. The core
 is `fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd`;
-the radix header is unchanged. Two repairs are retained provisionally pending
-frozen performance qualification: distinct-neighbor forest rejection and
+the radix header is unchanged. Two repairs are retained with a partially
+qualified performance result: distinct-neighbor forest rejection and
 rounded minimum-edge pruning for bounded all-pairs queries. Their arguments,
 fixed attribution results, adverse controls and rejected variants are in
 `M1_CAUSAL_RESULTS.md` and `M1_NUMERICS.md`.
@@ -72,11 +73,16 @@ be <= 1.05 and its relative margin must separately be <= 2% for a pass. Neither
 criterion is waived. The full 88-case run has three blocks and three samples,
 with the original 24 primary and 64 control denominators. It compares upstream,
 preserved candidate and final candidate. The primary geometric-mean target
-is >= 10.0 exactly. All final measurements remain pending.
+is >= 10.0 exactly. Final measurements are complete. The primary descriptive
+geometric mean is 11.295986x; the paired primary lower bound is 10.355422x.
+The dedicated cycle
+certificate and both endpoint precision requirements are not met. See
+`M1_FINAL_REPORT.md` and `results/final-m1-gate-matrix.json`.
 
 Four adverse exploratory point controls remain explicit in the causal report.
-The cycle remains slower than baseline in the short screen. No final claim
-of repaired non-regression or a new aggregate speedup is justified yet.
+The dedicated 30-block cycle remains 6.795% extra time with upper ratio 1.104455.
+Both material endpoints exceed the required 2% relative precision margin.
+No universal non-regression or fully qualified M1 claim is justified.
 
 ## Resources, failures and remaining work
 
@@ -93,6 +99,8 @@ unsafe exception-removal diagnostics and final test-definition failure are
 retained. Root prospectively extended the finite close-out ceiling to 03:00 UTC
 on December 16 solely for mandatory full Clang, fixed final measurement and
 frozen M2 qualification/audits. No additional optimization trials or paid
-spending are authorized. After Clang, perform the fixed quiet M1 measurements
-and immediately release compute to M2. External human or other-architecture
+spending are authorized. Clang and all fixed M1 measurements are complete.
+M1 compute was released
+to M2 after the independent verification handoff. No further tuning or
+performance samples are planned. External human or other-architecture
 reproduction is not completed and must not be represented as passed.
