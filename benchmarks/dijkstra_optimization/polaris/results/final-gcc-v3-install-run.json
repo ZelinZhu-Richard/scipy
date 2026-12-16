@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/meson",
+    "install",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--no-rebuild",
+    "--destdir",
+    "/workspace/scratch/0c12673a9383/m1-final-v3"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-16T00:39:04.448857+00:00",
+  "finished_utc": "2026-12-16T00:39:05.457208+00:00",
+  "wall_seconds": 1.008360914001969,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 45228032,
+  "peak_sample_processes": [
+    {
+      "pid": 8,
+      "parent": 7,
+      "process_group": 8,
+      "session": 8,
+      "rss_bytes": 35790848
+    },
+    {
+      "pid": 11,
+      "parent": 8,
+      "process_group": 8,
+      "session": 8,
+      "rss_bytes": 9437184
+    }
+  ],
+  "root_child_pid": 8,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3221225472,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 0.5447,
+  "child_system_cpu_seconds": 0.45188,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-v3-install.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "cases_passed": 192,
+  "finished_utc": "2026-12-16T00:28:35.968676+00:00",
+  "scipy_path": "/workspace/scratch/0c12673a9383/m1-causal/bounded/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/__init__.py",
+  "extension": "/workspace/scratch/0c12673a9383/m1-causal/bounded/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "ac49de2c04c1166db8e0f5bcb29d3f95a80e71d91000f1ad300c31e7d53dd0bf",
+  "runner_sha256": "95950166ad5809a9b29d69a956ee0a76fbbea0929393a4d7d3de9c1e59dccf2c",
+  "oracle": "enumerated source-order binary64 simple paths",
+  "readonly_strided_inputs_unchanged": true
+}

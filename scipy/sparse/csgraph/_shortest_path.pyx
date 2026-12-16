@@ -719,6 +719,12 @@ def dijkstra(csgraph, directed=True, indices=None,
                 n_components, dist_matrix, limitf)
             return dist_matrix.reshape(return_shape)
 
+    cdef DTYPE_t minimum_weight = 0
+    if (all_pairs and not min_only and not unit_weights and not negative_weights
+            and 0 <= limitf < INFINITY):
+        # Reuse one lower bound across all independent bounded searches.
+        minimum_weight = _dijkstra_minimum_weight(csr_data)
+
     # The component shortcuts above write every output element. Other paths
     # require infinity for vertices they do not reach.
     if not min_only:
@@ -754,10 +760,15 @@ def dijkstra(csgraph, directed=True, indices=None,
             and not unit_weights and not negative_weights
             and limitf == INFINITY and N <= INT_MAX and csgraph.nnz <= 2 * N
             and (zero_representatives is None or n_components == N)):
-        forest_done = _dijkstra_forest(
-            indices, csr_data, csr_indices, csr_indptr,
-            csrT_data, csrT_indices, csrT_indptr,
-            dist_matrix, predecessor_matrix)
+        # A finite forest has a leaf or an isolated vertex. Checking distinct
+        # neighbors avoids a full recognition walk on a graph of cycles.
+        if not _dijkstra_without_leaves(
+                csr_data, csr_indices, csr_indptr,
+                csrT_data, csrT_indices, csrT_indptr):
+            forest_done = _dijkstra_forest(
+                indices, csr_data, csr_indices, csr_indptr,
+                csrT_data, csrT_indices, csrT_indptr,
+                dist_matrix, predecessor_matrix)
 
     if min_only:
         if unit_weights:
@@ -775,7 +786,8 @@ def dijkstra(csgraph, directed=True, indices=None,
             indices, csr_data, csr_indices, csr_indptr,
             csrT_data, csrT_indices, csrT_indptr,
             dist_matrix, predecessor_matrix, source_matrix,
-            limitf, unit_weights, use_radix, zero_representatives)
+            limitf, unit_weights, use_radix, zero_representatives,
+            minimum_weight)
 
     if return_predecessors:
         if min_only:
@@ -829,6 +841,42 @@ cdef extern from "dijkstra_radix_heap.h" namespace "scipy::sparse::csgraph" nogi
 ctypedef fused dijkstra_queue_t:
     DijkstraBinaryHeap
     DijkstraRadixHeap
+
+
+@cython.boundscheck(False)
+cdef bint _dijkstra_without_leaves(
+        const double[:] data, const int[:] indices, const int[:] indptr,
+        const double[:] dataT, const int[:] indicesT, const int[:] indptrT
+        ) noexcept:
+    cdef Py_ssize_t u, j
+    cdef int first, v
+    cdef bint two_neighbors
+    with nogil:
+        for u in range(indptr.shape[0] - 1):
+            first = -1
+            two_neighbors = False
+            for j in range(indptr[u], indptr[u + 1]):
+                v = indices[j]
+                if v == u or not data[j] < INFINITY:
+                    continue
+                if first == -1:
+                    first = v
+                elif v != first:
+                    two_neighbors = True
+                    break
+            if not two_neighbors:
+                for j in range(indptrT[u], indptrT[u + 1]):
+                    v = indicesT[j]
+                    if v == u or not dataT[j] < INFINITY:
+                        continue
+                    if first == -1:
+                        first = v
+                    elif v != first:
+                        two_neighbors = True
+                        break
+            if not two_neighbors:
+                return False
+    return True
 
 
 @cython.boundscheck(False)
@@ -1145,6 +1193,130 @@ cdef void _dijkstra_unweighted(
 
 
 @cython.boundscheck(False)
+cdef DTYPE_t _dijkstra_minimum_weight(const double[:] weights) noexcept:
+    """Lower bound on every usable edge; NaNs never relax a distance."""
+    cdef Py_ssize_t i
+    cdef DTYPE_t minimum = INFINITY
+    with nogil:
+        for i in range(weights.shape[0]):
+            if weights[i] < minimum:
+                minimum = weights[i]
+                if minimum == 0:
+                    break
+    return minimum
+
+
+# Keep the bounded specialization separate to avoid an extra test in the
+# common, unbounded relaxation loop. Both kernels use the same strict
+# improvement, cutoff, predecessor and queue-staleness invariants. The bound
+# changes only whether an improved label needs to be expanded later.
+@cython.boundscheck(False)
+cdef int _dijkstra_scan_bounded_heap(dijkstra_queue_t &heap,
+                         dist_index_pair_t v,
+                         const double[:] csr_weights,
+                         const int[:] csr_indices,
+                         const int[:] csr_indptr,
+                         double[:] dist_matrix,
+                         int[:] pred,
+                         int return_pred,
+                         int[:] sources,
+                         int return_source,
+                         DTYPE_t limit, DTYPE_t minimum_weight) except -1 nogil:
+    cdef:
+        ITYPE_t j
+        unsigned int j_current
+        DTYPE_t next_val
+
+    # v is a dist_index_pair_t popped from the queue
+    # v.first: the distance of the vertex
+    # v.second: index of the vertex
+    for j in range(csr_indptr[v.second], csr_indptr[v.second + 1]):
+        j_current = csr_indices[j]
+        next_val = v.first + csr_weights[j]
+        if next_val <= limit:
+            if dist_matrix[j_current] > next_val:
+                dist_matrix[j_current] = next_val
+                # The same vertex may be pushed multiple times to the queue, but
+                # anything with suboptimal distance is ignored when popped
+                # Rounded addition is monotone for nonnegative weights.
+                # Use next_val + minimum_weight, not limit - minimum_weight:
+                # subtraction would incorrectly discard absorbed increments.
+                # A later shorter label can still enqueue this vertex.
+                if next_val + minimum_weight <= limit:
+                    heap.push(dist_index_pair_t(-next_val, j_current))
+                if return_pred:
+                    pred[j_current] = v.second
+                if return_source:
+                    sources[j_current] = sources[v.second]
+    return 0
+
+
+@cython.boundscheck(False)
+cdef int _dijkstra_run_bounded(
+            dijkstra_queue_t &heap,
+            const int[:] source_indices,
+            const double[:] csr_weights,
+            const int[:] csr_indices,
+            const int[:] csr_indptr,
+            const double[:] csrT_weights,
+            const int[:] csrT_indices,
+            const int[:] csrT_indptr,
+            double[:] dist_matrix,
+            int[:] pred,
+            int[:] sources,
+            DTYPE_t limit, DTYPE_t minimum_weight) except -1 nogil:
+    cdef:
+        unsigned int Nind = source_indices.shape[0]
+        unsigned int N = dist_matrix.shape[0]
+        unsigned int i, j_source
+        bint return_pred = (pred.shape[0] > 0)
+        bint return_sources = (sources.shape[0] > 0)
+        bint directed = (csrT_weights.shape[0] == 0)
+
+        dist_index_pair_t v
+
+    if return_pred and pred.shape[0] != N:
+        raise RuntimeError(
+            f"Invalid predecessors array shape {pred.shape}. Expected {(N,)}."
+        )
+    if return_sources and sources.shape[0] != N:
+        raise RuntimeError(
+            f"Invalid sources array shape {sources.shape}. Expected {(N,)}."
+        )
+
+    for i in range(Nind):
+        j_source = source_indices[i]
+        dist_matrix[j_source] = 0
+        if minimum_weight <= limit:
+            heap.push(dist_index_pair_t(-dist_matrix[j_source], j_source))
+        if return_sources:
+            sources[j_source] = j_source
+
+
+    while heap.size():
+        v = heap.top()
+        heap.pop()
+        v.first = -v.first
+        # Do not process v if its distance has been updated
+        # after v was pushed to the queue, in which case
+        # _dijkstra_scan_bounded_heap should have already been called with
+        # the vertex v.second
+        # For nonnegative weights this scans each vertex at most once.
+        if dist_matrix[v.second] < v.first :
+            continue
+
+        _dijkstra_scan_bounded_heap(heap, v, csr_weights, csr_indices, csr_indptr,
+                            dist_matrix, pred, return_pred,
+                            sources, return_sources, limit, minimum_weight)
+        if not directed:
+            _dijkstra_scan_bounded_heap(heap, v,
+                                csrT_weights, csrT_indices, csrT_indptr,
+                                dist_matrix, pred, return_pred,
+                                sources, return_sources, limit, minimum_weight)
+    return 0
+
+
+@cython.boundscheck(False)
 cdef int _dijkstra_scan_heap(dijkstra_queue_t &heap,
                          dist_index_pair_t v,
                          const double[:] csr_weights,
@@ -1299,7 +1471,8 @@ cdef int _dijkstra_run_multi(
             int[:, :] sources,
             DTYPE_t limit,
             int[:] source_view,
-            const int[:] zero_representatives) except -1 nogil:
+            const int[:] zero_representatives,
+            DTYPE_t minimum_weight) except -1 nogil:
     cdef Py_ssize_t i, j
     cdef int representative
     cdef bint reuse_rows = zero_representatives is not None
@@ -1316,6 +1489,20 @@ cdef int _dijkstra_run_multi(
                     dist_matrix[i, j] = dist_matrix[representative, j]
                 continue
         source_view[0] = source_indices[i]
+        if minimum_weight > 0:
+            if dijkstra_queue_t is DijkstraRadixHeap:
+                if heap.binary_mode():
+                    _dijkstra_run_bounded[DijkstraBinaryHeap](
+                        heap.binary_heap(), source_view,
+                        csr_weights, csr_indices, csr_indptr,
+                        csrT_weights, csrT_indices, csrT_indptr,
+                        dist_matrix[i], pred[i], sources[i], limit, minimum_weight)
+                    continue
+            _dijkstra_run_bounded(
+                heap, source_view, csr_weights, csr_indices, csr_indptr,
+                csrT_weights, csrT_indices, csrT_indptr,
+                dist_matrix[i], pred[i], sources[i], limit, minimum_weight)
+            continue
         if dijkstra_queue_t is DijkstraRadixHeap:
             if heap.binary_mode():
                 # The preceding search drained the queue. Once fallback is
@@ -1348,7 +1535,8 @@ cdef int _dijkstra_multi_separate(
             DTYPE_t limit,
             bint unweighted=False,
             bint use_radix=False,
-            const int[:] zero_representatives=None) except -1:
+            const int[:] zero_representatives=None,
+            DTYPE_t minimum_weight=0) except -1:
     cdef:
         unsigned int Nind = source_indices.shape[0]
         unsigned int i
@@ -1388,7 +1576,7 @@ cdef int _dijkstra_multi_separate(
                 csr_weights, csr_indices, csr_indptr,
                 csrT_weights, csrT_indices, csrT_indptr,
                 dist_matrix, pred, sources, limit, source_view,
-                zero_representatives)
+                zero_representatives, minimum_weight)
     else:
         with nogil:
             _dijkstra_run_multi(
@@ -1396,7 +1584,7 @@ cdef int _dijkstra_multi_separate(
                 csr_weights, csr_indices, csr_indptr,
                 csrT_weights, csrT_indices, csrT_indptr,
                 dist_matrix, pred, sources, limit, source_view,
-                zero_representatives)
+                zero_representatives, minimum_weight)
 
 
 def bellman_ford(csgraph, directed=True, indices=None,

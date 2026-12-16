@@ -1,0 +1,7 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-candidate'
+[1/3] Generating 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp'
+[2/3] Compiling C++ object scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/meson-generated__shortest_path.cpp.o
+scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp:14095:12: warning: ‘int __pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_forest(__Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice, __Pyx_memviewslice)’ defined but not used [-Wunused-function]
+14095 | static int __pyx_f_5scipy_6sparse_7csgraph_14_shortest_path__dijkstra_forest(__Pyx_memviewslice __pyx_v_source_indices, __Pyx_memviewslice __pyx_v_data, __Pyx_memviewslice __pyx_v_indices, __Pyx_memviewslice __pyx_v_indptr, __Pyx_memviewslice __pyx_v_dataT, __Pyx_memviewslice __pyx_v_indicesT, __Pyx_memviewslice __pyx_v_indptrT, __Pyx_memviewslice __pyx_v_dist, __Pyx_memviewslice __pyx_v_pred) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[3/3] Linking target scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so

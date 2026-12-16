@@ -1,0 +1,94 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -494,6 +494,18 @@
+                         dist_matrix[i, j] = d_ijk
+ 
+ 
++_polaris_profile = []
++cdef extern from * nogil:
++    """
++    #include <chrono>
++    static long long polaris_clock_ns() noexcept {
++        return std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now().time_since_epoch()).count();
++    }
++    """
++    long long polaris_clock_ns() noexcept
++
++
+ def dijkstra(csgraph, directed=True, indices=None,
+              return_predecessors=False,
+              unweighted=False, limit=np.inf,
+@@ -619,6 +631,8 @@
+     """
+     #------------------------------
+     # validate csgraph and convert to csr
++    cdef long long _polaris_stamp[9]
++    _polaris_stamp[0] = polaris_clock_ns()
+     csgraph = validate_graph(csgraph, directed, DTYPE, dense_output=False)
+ 
+     cdef bint negative_weights = np.any(csgraph.data < 0)
+@@ -628,6 +642,7 @@
+                       "cycles. Consider johnson or bellman_ford.")
+ 
+     N = csgraph.shape[0]
++    _polaris_stamp[1] = polaris_clock_ns()
+ 
+     #------------------------------
+     # initialize/validate indices
+@@ -685,6 +700,7 @@
+             predecessor_matrix = np.empty((len(indices), 0), dtype=ITYPE)
+             source_matrix = np.empty((len(indices), 0), dtype=ITYPE) # unused
+ 
++    _polaris_stamp[2] = polaris_clock_ns()
+     # With unit weights, first discovery in a FIFO traversal is optimal.
+     # Check exact unit weights only: scaling hop counts by an arbitrary
+     # constant would change floating-point summation and limit comparisons.
+@@ -696,6 +712,7 @@
+     csr_data = csgraph.data
+     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
+ 
++    _polaris_stamp[3] = polaris_clock_ns()
+     zero_representatives = None
+     if (all_pairs and not directed and not return_predecessors
+             and not unit_weights and not negative_weights and limitf >= 0):
+@@ -719,11 +736,13 @@
+                 n_components, dist_matrix, limitf)
+             return dist_matrix.reshape(return_shape)
+ 
++    _polaris_stamp[4] = polaris_clock_ns()
+     # The component shortcuts above write every output element. Other paths
+     # require infinity for vertices they do not reach.
+     if not min_only:
+         dist_matrix.fill(np.inf)
+ 
++    _polaris_stamp[5] = polaris_clock_ns()
+     if directed:
+         # for null transposed CSR
+         csrT_data = np.empty(0, dtype=DTYPE)
+@@ -745,6 +764,7 @@
+         csrT_indices, csrT_indptr = safely_cast_index_arrays(csrT, ITYPE, msg="csgraph")
+         csrT_data = csrT.data
+ 
++    _polaris_stamp[6] = polaris_clock_ns()
+     # Forest preprocessing is shared by independent source rows. Keep bounded
+     # and min_only searches on their existing paths, and preserve zero-row
+     # reuse when it already reduces the number of searches. Component range
+@@ -759,6 +779,7 @@
+             csrT_data, csrT_indices, csrT_indptr,
+             dist_matrix, predecessor_matrix)
+ 
++    _polaris_stamp[7] = polaris_clock_ns()
+     if min_only:
+         if unit_weights:
+             _dijkstra_unweighted(
+@@ -776,6 +797,9 @@
+             csrT_data, csrT_indices, csrT_indptr,
+             dist_matrix, predecessor_matrix, source_matrix,
+             limitf, unit_weights, use_radix, zero_representatives)
++
++    _polaris_stamp[8] = polaris_clock_ns()
++    _polaris_profile.append((_polaris_stamp[1] - _polaris_stamp[0], _polaris_stamp[2] - _polaris_stamp[1], _polaris_stamp[3] - _polaris_stamp[2], _polaris_stamp[4] - _polaris_stamp[3], _polaris_stamp[5] - _polaris_stamp[4], _polaris_stamp[6] - _polaris_stamp[5], _polaris_stamp[7] - _polaris_stamp[6], _polaris_stamp[8] - _polaris_stamp[7]))
+ 
+     if return_predecessors:
+         if min_only:

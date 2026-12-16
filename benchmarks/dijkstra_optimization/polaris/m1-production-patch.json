@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-16T00:45:39.276137+00:00",
+  "baseline_revision": "18418aeb2af9430bf4ef8c644202b8bb48d5f73e",
+  "patch_sha256": "67638e48249227cb1082db965b15cd25a2305c46e06e55b0510df33887277fe3",
+  "production_paths": [
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py",
+    "scipy/sparse/csgraph/_shortest_path.pyx",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py"
+  ],
+  "production_sha256": {
+    "benchmarks/benchmarks/sparse_csgraph_dijkstra.py": "dc45f966925efa63b043b47d6dd277d668ad2cf5c9a58582cd98dc6cbfd661f2",
+    "scipy/sparse/csgraph/_shortest_path.pyx": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b"
+  },
+  "verified_result_tree": "3dd2bedb2f044356a0999ee65def8dcc3964c97a",
+  "temporary_index_application": "passed; each resulting production blob matches the frozen worktree",
+  "source_revision_before_publication": "df7fe397978dfaee3a85d8c0973aeba31d1d4da9",
+  "source_state": "final production changes are in working tree; hashes are authoritative until publication mapping is added"
+}

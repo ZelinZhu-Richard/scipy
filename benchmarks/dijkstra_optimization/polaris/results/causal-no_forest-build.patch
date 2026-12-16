@@ -1,0 +1,11 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -750,7 +750,7 @@
+     # reuse when it already reduces the number of searches. Component range
+     # offsets are stored in ITYPE, so they must also fit its signed range.
+     cdef bint forest_done = False
+-    if (not min_only and len(indices) >= 2 and not directed
++    if (False and not min_only and len(indices) >= 2 and not directed
+             and not unit_weights and not negative_weights
+             and limitf == INFINITY and N <= INT_MAX and csgraph.nnz <= 2 * N
+             and (zero_representatives is None or n_components == N)):

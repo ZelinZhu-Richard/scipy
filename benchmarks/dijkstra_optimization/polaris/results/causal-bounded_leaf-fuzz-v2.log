@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-16T00:29:16.208659+00:00",
+  "seed": 20261130,
+  "iterations": 500,
+  "zero_iterations": 300,
+  "forest_iterations": 100,
+  "cases_passed": 5600,
+  "zero_cases_passed": 1200,
+  "forest_cases_passed": 400,
+  "runner_sha256": "ed9b0cf4f9d773e923ff93d3d595110208bb572936a7c8e01b478af83947c520",
+  "family_source_sha256": "6a51c544290c1683a9b3740d3bcd43775fde368676f8ab5d0abaad102ac42838",
+  "baseline": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "2.1.0.dev0+git20261215.18418ae",
+    "scipy_path": "/workspace/scratch/0c12673a9383/m1-install-baseline/lib/python3.12/site-packages/scipy/__init__.py",
+    "extension": "/workspace/scratch/0c12673a9383/m1-install-baseline/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "b39cbd26a98d6fa30ff6a5a64a67fca90a0ce873ebec2bd60458bf8fe8a980e3",
+    "affinity": [
+      6
+    ]
+  },
+  "candidate": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "2.1.0.dev0+git20261215.1b5e06e",
+    "scipy_path": "/workspace/scratch/0c12673a9383/m1-causal/bounded_leaf/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/__init__.py",
+    "extension": "/workspace/scratch/0c12673a9383/m1-causal/bounded_leaf/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+    "extension_sha256": "78d409e59b0853b555c880bfac94bf996f182a69fdde625663949635c569ea6c",
+    "affinity": [
+      6
+    ]
+  },
+  "elapsed_seconds": 16.631718841999827,
+  "finished_utc": "2026-12-16T00:29:32.840767+00:00"
+}

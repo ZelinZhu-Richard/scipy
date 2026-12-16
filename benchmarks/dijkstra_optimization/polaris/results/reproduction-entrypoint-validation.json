@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "syntax/help plus invalid-source failure before build mutation; full portable invocation remains for independent reviewer",
+  "runner_sha256": "671b97bf743a2dc205287bcc1605f1f158de4a4dfd907c8148d136880f0f94b0",
+  "checks": [
+    "help entry point",
+    "Python syntax compilation",
+    "wrong source revision rejects before output mutation"
+  ],
+  "patch_manifest_sha256": "0f3e6accd73578895d7c31739be7af10df69aa72995bc97d2df632b13831bc3b"
+}

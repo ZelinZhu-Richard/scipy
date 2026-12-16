@@ -1,0 +1,38 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/bounded_witnesses.py",
+    "--site",
+    "/workspace/scratch/0c12673a9383/m1-final-v3/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-v3-bounded-witnesses.json"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-16T00:39:19.933974+00:00",
+  "finished_utc": "2026-12-16T00:39:20.540298+00:00",
+  "wall_seconds": 0.606321917999594,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 52080640,
+  "peak_sample_processes": [
+    {
+      "pid": 110,
+      "parent": 109,
+      "process_group": 110,
+      "session": 110,
+      "rss_bytes": 52080640
+    }
+  ],
+  "root_child_pid": 110,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3221225472,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 0.46138799999999996,
+  "child_system_cpu_seconds": 0.05209,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-v3-bounded-witnesses.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

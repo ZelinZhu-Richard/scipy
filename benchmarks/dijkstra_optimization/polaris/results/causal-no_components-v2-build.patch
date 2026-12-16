@@ -1,0 +1,20 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -697,7 +697,7 @@
+     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
+ 
+     zero_representatives = None
+-    if (all_pairs and not directed and not return_predecessors
++    if (False and all_pairs and not directed and not return_predecessors
+             and not unit_weights and not negative_weights and limitf >= 0):
+         # Sources connected by zero-cost paths have identical distance rows.
+         # This applies to the original nonnegative weights, not to Johnson's
+@@ -753,7 +753,7 @@
+     if (not min_only and len(indices) >= 2 and not directed
+             and not unit_weights and not negative_weights
+             and limitf == INFINITY and N <= INT_MAX and csgraph.nnz <= 2 * N
+-            and (zero_representatives is None or n_components == N)):
++            and True):
+         forest_done = _dijkstra_forest(
+             indices, csr_data, csr_indices, csr_indptr,
+             csrT_data, csrT_indices, csrT_indptr,

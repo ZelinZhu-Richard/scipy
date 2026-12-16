@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_fuzz.py", line 222, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_fuzz.py", line 174, in main
+    baseline_info = provenance(args.baseline_site.resolve())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_fuzz.py", line 116, in provenance
+    raise RuntimeError(f'Incorrect complete SciPy import: {scipy.__file__}')
+RuntimeError: Incorrect complete SciPy import: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/__init__.py

@@ -1,0 +1,256 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/ninja",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "-j",
+    "1",
+    "scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-16T00:01:52.698097+00:00",
+  "finished_utc": "2026-12-16T00:02:11.526346+00:00",
+  "wall_seconds": 18.828307349998795,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 374177792,
+  "peak_sample_processes": [
+    {
+      "pid": 104,
+      "parent": 103,
+      "process_group": 104,
+      "session": 104,
+      "rss_bytes": 8015872
+    },
+    {
+      "pid": 108,
+      "parent": 104,
+      "process_group": 108,
+      "session": 104,
+      "rss_bytes": 786432
+    },
+    {
+      "pid": 109,
+      "parent": 108,
+      "process_group": 108,
+      "session": 104,
+      "rss_bytes": 1179648
+    },
+    {
+      "pid": 110,
+      "parent": 109,
+      "process_group": 108,
+      "session": 104,
+      "rss_bytes": 364195840
+    }
+  ],
+  "root_child_pid": 104,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3758096384,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 17.818814,
+  "child_system_cpu_seconds": 0.781856,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.compile.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/meson",
+    "install",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--no-rebuild",
+    "--destdir",
+    "/workspace/scratch/0c12673a9383/m1-causal/binary/installed"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-16T00:02:11.586525+00:00",
+  "finished_utc": "2026-12-16T00:02:12.797066+00:00",
+  "wall_seconds": 1.2105459949998476,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 48877568,
+  "peak_sample_processes": [
+    {
+      "pid": 117,
+      "parent": 116,
+      "process_group": 117,
+      "session": 117,
+      "rss_bytes": 35749888
+    },
+    {
+      "pid": 120,
+      "parent": 117,
+      "process_group": 117,
+      "session": 117,
+      "rss_bytes": 13127680
+    }
+  ],
+  "root_child_pid": 117,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3758096384,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 0.8336469999999999,
+  "child_system_cpu_seconds": 0.24836599999999998,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.install.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_build_manifest.py",
+    "--source-dir",
+    "/workspace/scratch/0c12673a9383/scipy-m1",
+    "--build-dir",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--site",
+    "/workspace/scratch/0c12673a9383/m1-causal/binary/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.manifest.json"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-16T00:02:12.851555+00:00",
+  "finished_utc": "2026-12-16T00:02:15.671363+00:00",
+  "wall_seconds": 2.8198133860023518,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 107671552,
+  "peak_sample_processes": [
+    {
+      "pid": 122,
+      "parent": 121,
+      "process_group": 122,
+      "session": 122,
+      "rss_bytes": 107671552
+    }
+  ],
+  "root_child_pid": 122,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3758096384,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 2.436247,
+  "child_system_cpu_seconds": 0.319631,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.import.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}
+{
+  "created_utc": "2026-12-16T00:01:52.651345+00:00",
+  "variant": "binary",
+  "base_ref": "7c5b12b5315e94d0c35f8b79400e0ff2d51a1659",
+  "original_source_sha256": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+  "candidate_source_sha256": "c3cc101109d3dd2e99742a31376b1c9ebf4cccba3c3c97a5ecd28d8a8de839df",
+  "generator_sha256": "6c60dcf6f781e95bcebba7a973c1e9e060d30d730958917af9491080c2c7aa94",
+  "output_dir": "/workspace/scratch/0c12673a9383/m1-causal/binary",
+  "patch": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.patch",
+  "patch_sha256": "ba91dc12adde5f2c26f99829cea388c572479eab9ee7db1cf92627d4f7762e43",
+  "status": "built",
+  "releasable": false,
+  "warning": "Causal diagnostic only",
+  "profile_phase_names": null,
+  "commands": [
+    {
+      "phase": "compile",
+      "command": [
+        "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py",
+        "--record",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.compile.json",
+        "--log",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.compile.log",
+        "--max-rss-gib",
+        "3.5",
+        "--timeout-seconds",
+        "600",
+        "--",
+        "/workspace/scratch/0c12673a9383/m1-env/bin/ninja",
+        "-C",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate",
+        "-j",
+        "1",
+        "scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+      "record": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.compile.json"
+    },
+    {
+      "phase": "install",
+      "command": [
+        "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py",
+        "--record",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.install.json",
+        "--log",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.install.log",
+        "--max-rss-gib",
+        "3.5",
+        "--timeout-seconds",
+        "600",
+        "--",
+        "/workspace/scratch/0c12673a9383/m1-env/bin/meson",
+        "install",
+        "-C",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate",
+        "--no-rebuild",
+        "--destdir",
+        "/workspace/scratch/0c12673a9383/m1-causal/binary/installed"
+      ],
+      "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+      "record": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.install.json"
+    },
+    {
+      "phase": "import",
+      "command": [
+        "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py",
+        "--record",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.import.json",
+        "--log",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.import.log",
+        "--max-rss-gib",
+        "3.5",
+        "--timeout-seconds",
+        "600",
+        "--",
+        "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_build_manifest.py",
+        "--source-dir",
+        "/workspace/scratch/0c12673a9383/scipy-m1",
+        "--build-dir",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate",
+        "--site",
+        "/workspace/scratch/0c12673a9383/m1-causal/binary/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+        "--output",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.manifest.json"
+      ],
+      "cwd": "/tmp",
+      "record": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.import.json"
+    }
+  ],
+  "source_restored": true,
+  "build_tree_note": "After source restoration, rebuild before installing another source identity",
+  "site": "/workspace/scratch/0c12673a9383/m1-causal/binary/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+  "manifest": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-build.manifest.json",
+  "extension_sha256": "b6a880b98230b75a284867fe6373c0bb21dd8be64155704803b25153284895af",
+  "finished_utc": "2026-12-16T00:02:15.680123+00:00"
+}

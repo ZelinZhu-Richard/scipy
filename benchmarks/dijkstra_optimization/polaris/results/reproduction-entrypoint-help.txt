@@ -1,0 +1,25 @@
+usage: reproduce_gcc.py [-h] --source-dir SOURCE_DIR --expected-revision
+                        EXPECTED_REVISION --build-dir BUILD_DIR
+                        --install-prefix INSTALL_PREFIX --pkg-config-path
+                        PKG_CONFIG_PATH [--freeze FREEZE]
+                        [--baseline-site BASELINE_SITE] [--cc CC] [--cxx CXX]
+                        [--jobs JOBS] [--max-rss-gib MAX_RSS_GIB]
+                        [--timeout-seconds TIMEOUT_SECONDS] --tag TAG
+
+Portable full-package GCC reproduction from a pinned source or source patch.
+
+options:
+  -h, --help            show this help message and exit
+  --source-dir SOURCE_DIR
+  --expected-revision EXPECTED_REVISION
+  --build-dir BUILD_DIR
+  --install-prefix INSTALL_PREFIX
+  --pkg-config-path PKG_CONFIG_PATH
+  --freeze FREEZE
+  --baseline-site BASELINE_SITE
+  --cc CC
+  --cxx CXX
+  --jobs JOBS
+  --max-rss-gib MAX_RSS_GIB
+  --timeout-seconds TIMEOUT_SECONDS
+  --tag TAG

@@ -1,0 +1,11 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -697,7 +697,7 @@
+     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")
+ 
+     zero_representatives = None
+-    if (all_pairs and not directed and not return_predecessors
++    if (False and all_pairs and not directed and not return_predecessors
+             and not unit_weights and not negative_weights and limitf >= 0):
+         # Sources connected by zero-cost paths have identical distance rows.
+         # This applies to the original nonnegative weights, not to Johnson's

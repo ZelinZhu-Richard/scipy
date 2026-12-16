@@ -18,7 +18,7 @@ distance checks passed for both original endpoints. The saved records are
 | `DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)` | 0.0734005247 | 30 | 2.3031% |
 
 The preregistered rule reached its 30-block ceiling for both endpoints. Its
-predicted margin is wider than the desired 2%; this limitation remains
+predicted margin is wider than the required 2%; this limitation remains
 visible. Pilot variance is estimated from only four blocks and is not a
 guarantee of final precision. Do not continue sampling until a bound passes.
 
@@ -31,6 +31,14 @@ at most 1.05 against the matched upstream baseline. This is an individual
 endpoint criterion, not a familywise 95% confidence claim. An unfavorable or
 insufficiently precise result is retained and reported; no undocumented
 waiver is permitted.
+
+Prospective precision clarification, 2026-12-16, before final timing: retain
+both original requirements as hard criteria. The relative one-sided margin,
+`upper_ratio / paired_point_ratio - 1`, must also be at most 0.02 for each
+original material endpoint. A bound at most 1.05 with a wider margin remains
+inconclusive under the registered precision rule. Report the threshold and
+precision decisions separately. All 30 blocks remain fixed; no extra sampling
+or threshold waiver follows an unfavorable result.
 
 ## Full inventory and point estimates
 
@@ -84,3 +92,14 @@ remain visible. Root extended the finite local deadline to 02:30 UTC on
 2026-12-16 to reserve this real portability gate; no paid compute is allowed.
 The corrected descendant/session monitor records sampled RSS, which does
 not establish a hard cap against unsampled transient spikes.
+
+## Close-out scheduling amendment
+
+On 2026-12-16, before final measurements, root extended the finite
+close-out ceiling prospectively to 03:00 UTC. The reason is the accessible full
+Clang qualification plus the fixed M1 confirmation and already frozen M2
+qualification/audits. This permits no additional optimization trials, favorable
+stopping or paid compute. Clang qualifies the frozen final source by a full
+installed-target build, ordinary import and runtime suite; the matched GCC
+baseline already has its independent full-build gate. No second-compiler
+performance comparison is claimed.

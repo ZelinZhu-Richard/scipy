@@ -1,0 +1,321 @@
+{
+  "created_utc": "2026-12-16T00:39:40.721590+00:00",
+  "raw_input": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-binary-timing.json",
+  "raw_sha256": "c8d11d6e1b167cac445862c64c3f387fc037c2f2e3a2190c069b5e19945013c6",
+  "analysis_sha256": "b13ed0a2ade0629411dbfb7aba19fd67bca7e3f42725a17a6f53fd71ab04913e",
+  "analysis_dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "point_estimator": "geometric mean of paired process-mean candidate/reference time ratios",
+  "interval_method": "one-sided 95% Student-t on process-pair mean log time ratios",
+  "bootstrap": "10000 process-pair resamples; seed 20261215; sensitivity only",
+  "familywise_claim": false,
+  "aggregate_method": "equally weighted case log ratios inside each process block, then process-block inference",
+  "regression_decision_scope": [
+    "DijkstraForests.time_multiple_sources(kind='cycle')",
+    "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)"
+  ],
+  "cases": {
+    "DijkstraForests.time_multiple_sources(kind='cycle')": {
+      "baseline": {
+        "process_blocks": 3,
+        "geometric_mean_extra_time_ratio": 1.174319998886822,
+        "geometric_mean_speedup": 0.8515566463552814,
+        "standard_error_log_ratio": 0.04209974459680296,
+        "one_sided_95_upper_ratio": 1.3279280931689736,
+        "one_sided_95_speedup_lower": 0.7530528235257042,
+        "two_sided_95_ratio": [
+          0.9797563846695618,
+          1.4075207687987095
+        ],
+        "two_sided_95_speedup": [
+          0.7104690901673016,
+          1.020661886615075
+        ],
+        "bootstrap_one_sided_95_upper_ratio": 1.2322691925687865,
+        "within_5_percent_target": false,
+        "relative_one_sided_margin": 0.13080599361993483,
+        "within_2_percent_precision_target": false,
+        "joint_regression_and_precision_target": false
+      },
+      "previous": {
+        "process_blocks": 3,
+        "geometric_mean_extra_time_ratio": 0.9521143728448784,
+        "geometric_mean_speedup": 1.0502939862277694,
+        "standard_error_log_ratio": 0.03772039816825081,
+        "one_sided_95_upper_ratio": 1.062976409647737,
+        "one_sided_95_speedup_lower": 0.9407546497964081,
+        "two_sided_95_ratio": [
+          0.8094762171216541,
+          1.1198868599268028
+        ],
+        "two_sided_95_speedup": [
+          0.8929473465429902,
+          1.2353667456170767
+        ],
+        "bootstrap_one_sided_95_upper_ratio": 0.9929124350652829,
+        "within_5_percent_target": false,
+        "relative_one_sided_margin": 0.11643773055500395,
+        "within_2_percent_precision_target": false,
+        "joint_regression_and_precision_target": false
+      }
+    },
+    "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)": {
+      "baseline": {
+        "process_blocks": 3,
+        "geometric_mean_extra_time_ratio": 1.1028718666728805,
+        "geometric_mean_speedup": 0.9067236459814483,
+        "standard_error_log_ratio": 0.04001911991733402,
+        "one_sided_95_upper_ratio": 1.239580255396882,
+        "one_sided_95_speedup_lower": 0.8067246922062545,
+        "two_sided_95_ratio": [
+          0.9284202342619121,
+          1.3101032371030725
+        ],
+        "two_sided_95_speedup": [
+          0.7632986253901798,
+          1.0770984550923681
+        ],
+        "bootstrap_one_sided_95_upper_ratio": 1.1547188141504712,
+        "within_5_percent_target": false,
+        "relative_one_sided_margin": 0.12395672866007579,
+        "within_2_percent_precision_target": false,
+        "joint_regression_and_precision_target": false
+      },
+      "previous": {
+        "process_blocks": 3,
+        "geometric_mean_extra_time_ratio": 0.9879507689959568,
+        "geometric_mean_speedup": 1.0121961856624584,
+        "standard_error_log_ratio": 0.03782394882495493,
+        "one_sided_95_upper_ratio": 1.1033190706496543,
+        "one_sided_95_speedup_lower": 0.9063561272544504,
+        "two_sided_95_ratio": [
+          0.8395697438353328,
+          1.162555855694506
+        ],
+        "two_sided_95_speedup": [
+          0.8601737242143985,
+          1.1910862764441554
+        ],
+        "bootstrap_one_sided_95_upper_ratio": 1.0297524528026307,
+        "within_5_percent_target": false,
+        "relative_one_sided_margin": 0.11677535488022839,
+        "within_2_percent_precision_target": false,
+        "joint_regression_and_precision_target": false
+      }
+    }
+  },
+  "groups": {
+    "additional": {
+      "expected_case_count": 64,
+      "measured_case_count": 2,
+      "complete_group_inventory": false,
+      "cases": [
+        "DijkstraForests.time_multiple_sources(kind='cycle')",
+        "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)"
+      ],
+      "comparisons": {
+        "baseline": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 1.138035363793061,
+          "geometric_mean_speedup": 0.8787073159721589,
+          "standard_error_log_ratio": 0.035281910851082864,
+          "one_sided_95_upper_ratio": 1.261531023749774,
+          "one_sided_95_speedup_lower": 0.7926876003632479,
+          "two_sided_95_ratio": [
+            0.9777488911568096,
+            1.3245982695120178
+          ],
+          "two_sided_95_speedup": [
+            0.7549458753018001,
+            1.0227574881899015
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.1817960493248911,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.10851653989477383,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        },
+        "previous": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 0.9698670665736623,
+          "geometric_mean_speedup": 1.0310691376837766,
+          "standard_error_log_ratio": 0.03776060398674542,
+          "one_sided_95_upper_ratio": 1.0829233149243844,
+          "one_sided_95_speedup_lower": 0.9234264201522205,
+          "two_sided_95_ratio": [
+            0.8244267130534966,
+            1.1409651239226197
+          ],
+          "two_sided_95_speedup": [
+            0.8764509791167114,
+            1.2129640927041512
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.0111646826440825,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.116568808496742,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        }
+      }
+    },
+    "all": {
+      "expected_case_count": 88,
+      "measured_case_count": 2,
+      "complete_group_inventory": false,
+      "cases": [
+        "DijkstraForests.time_multiple_sources(kind='cycle')",
+        "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)"
+      ],
+      "comparisons": {
+        "baseline": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 1.138035363793061,
+          "geometric_mean_speedup": 0.8787073159721589,
+          "standard_error_log_ratio": 0.035281910851082864,
+          "one_sided_95_upper_ratio": 1.261531023749774,
+          "one_sided_95_speedup_lower": 0.7926876003632479,
+          "two_sided_95_ratio": [
+            0.9777488911568096,
+            1.3245982695120178
+          ],
+          "two_sided_95_speedup": [
+            0.7549458753018001,
+            1.0227574881899015
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.1817960493248911,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.10851653989477383,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        },
+        "previous": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 0.9698670665736623,
+          "geometric_mean_speedup": 1.0310691376837766,
+          "standard_error_log_ratio": 0.03776060398674542,
+          "one_sided_95_upper_ratio": 1.0829233149243844,
+          "one_sided_95_speedup_lower": 0.9234264201522205,
+          "two_sided_95_ratio": [
+            0.8244267130534966,
+            1.1409651239226197
+          ],
+          "two_sided_95_speedup": [
+            0.8764509791167114,
+            1.2129640927041512
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.0111646826440825,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.116568808496742,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        }
+      }
+    },
+    "DijkstraComponentPolicy": {
+      "expected_case_count": 10,
+      "measured_case_count": 1,
+      "complete_group_inventory": false,
+      "cases": [
+        "DijkstraComponentPolicy.time_all_pairs(kind='positive', limit=0.5)"
+      ],
+      "comparisons": {
+        "baseline": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 1.1028718666728805,
+          "geometric_mean_speedup": 0.9067236459814483,
+          "standard_error_log_ratio": 0.04001911991733402,
+          "one_sided_95_upper_ratio": 1.239580255396882,
+          "one_sided_95_speedup_lower": 0.8067246922062545,
+          "two_sided_95_ratio": [
+            0.9284202342619121,
+            1.3101032371030725
+          ],
+          "two_sided_95_speedup": [
+            0.7632986253901798,
+            1.0770984550923681
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.1547188141504712,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.12395672866007579,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        },
+        "previous": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 0.9879507689959568,
+          "geometric_mean_speedup": 1.0121961856624584,
+          "standard_error_log_ratio": 0.03782394882495493,
+          "one_sided_95_upper_ratio": 1.1033190706496543,
+          "one_sided_95_speedup_lower": 0.9063561272544504,
+          "two_sided_95_ratio": [
+            0.8395697438353328,
+            1.162555855694506
+          ],
+          "two_sided_95_speedup": [
+            0.8601737242143985,
+            1.1910862764441554
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.0297524528026307,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.11677535488022839,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        }
+      }
+    },
+    "DijkstraForests": {
+      "expected_case_count": 4,
+      "measured_case_count": 1,
+      "complete_group_inventory": false,
+      "cases": [
+        "DijkstraForests.time_multiple_sources(kind='cycle')"
+      ],
+      "comparisons": {
+        "baseline": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 1.174319998886822,
+          "geometric_mean_speedup": 0.8515566463552814,
+          "standard_error_log_ratio": 0.04209974459680296,
+          "one_sided_95_upper_ratio": 1.3279280931689736,
+          "one_sided_95_speedup_lower": 0.7530528235257042,
+          "two_sided_95_ratio": [
+            0.9797563846695618,
+            1.4075207687987095
+          ],
+          "two_sided_95_speedup": [
+            0.7104690901673016,
+            1.020661886615075
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 1.2322691925687865,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.13080599361993483,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        },
+        "previous": {
+          "process_blocks": 3,
+          "geometric_mean_extra_time_ratio": 0.9521143728448784,
+          "geometric_mean_speedup": 1.0502939862277694,
+          "standard_error_log_ratio": 0.03772039816825081,
+          "one_sided_95_upper_ratio": 1.062976409647737,
+          "one_sided_95_speedup_lower": 0.9407546497964081,
+          "two_sided_95_ratio": [
+            0.8094762171216541,
+            1.1198868599268028
+          ],
+          "two_sided_95_speedup": [
+            0.8929473465429902,
+            1.2353667456170767
+          ],
+          "bootstrap_one_sided_95_upper_ratio": 0.9929124350652829,
+          "within_5_percent_target": false,
+          "relative_one_sided_margin": 0.11643773055500395,
+          "within_2_percent_precision_target": false,
+          "joint_regression_and_precision_target": false
+        }
+      }
+    }
+  }
+}

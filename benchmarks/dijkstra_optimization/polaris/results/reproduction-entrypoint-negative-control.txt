@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/reproduce_gcc.py", line 120, in <module>
+    main()
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/reproduce_gcc.py", line 48, in main
+    raise ValueError(f'Source revision is {revision}, expected {args.expected_revision}')
+ValueError: Source revision is 18418aeb2af9430bf4ef8c644202b8bb48d5f73e, expected 0000000000000000000000000000000000000000

@@ -1,0 +1,6 @@
+{
+  "scipy": "2.1.0.dev0+git20261215.1b5e06e",
+  "scipy_path": "/workspace/scratch/0c12673a9383/m1-causal/unchecked_push/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/__init__.py",
+  "extension_path": "/workspace/scratch/0c12673a9383/m1-causal/unchecked_push/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "f3bc4a8268ad49df436a0395e7e702c688010bc6ee23829ba09dcb1ad10c1516"
+}

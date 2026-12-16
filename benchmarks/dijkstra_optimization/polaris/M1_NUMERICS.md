@@ -199,3 +199,57 @@ after the same pydata-sparse conversion; other methods retain their original
 selection and validation paths. Ordinary complete-suite tests must verify
 Johnson, Yen, warnings, graph formats and input immutability against these
 actual compiled shared modules.
+
+## Rounded minimum-edge pruning (M1 H5)
+
+This path is restricted to the public weighted all-pairs operation with
+verified nonnegative weights and a finite nonnegative cutoff. A single scan
+finds the minimum stored non-NaN weight m. A zero minimum disables pruning;
+if every stored weight is NaN or infinity, m is infinity. The original paths
+remain in use for explicit sources, min-only, unweighted, negative-weight,
+infinite-cutoff and NaN-cutoff calls. Shared Johnson/Yen calls keep the
+existing default bound of zero.
+
+For any finite nonnegative label d and any usable edge weight w >= m,
+IEEE binary64 addition with the existing rounding mode is monotone in its
+operands: fl(d + m) <= fl(d + w), including overflow to infinity. Therefore
+fl(d + m) > limit proves that no outgoing relaxation from that label is
+allowed. Nonnegative extensions cannot later decrease a path label. The
+implementation still stores the improved distance and predecessor, but may
+omit its queue entry. If another path later strictly improves that label,
+the same test is performed again and the vertex is enqueued whenever it
+can extend. This preserves both shortest distances and the validity of every
+reported predecessor path. It does not require equal predecessor choices
+under ties.
+
+The actual rounded sum is essential. With d=1, m=2**-53 and limit=1,
+fl(d+m)=1 remains allowed, whereas limit-m is below1. A subtraction-based
+comparison would incorrectly discard a reachable vertex. The independent
+192-case witness family enumerates simple paths in source-to-target order,
+including this example, later shorter rediscovery, zeros, nonfinite values,
+subnormals, overflow and cutoff-adjacent representable values. It checks both
+directions, predecessors and read-only strided sparse buffers. Its observed
+`nextafter(max_float, +inf)` warning is intentional witness construction.
+
+The queue still translates allocation exceptions. No `noexcept` allocation
+or unsafe unchecked diagnostic is part of the candidate. The minimum scan
+is O(E), amortized across the N independent bounded searches; the output
+remains the same dense N-by-N array.
+
+## Forest rejection by distinct-neighbor degree (M1 H1)
+
+Ignore self-loops and nonfinite edges, and coalesce opposite/parallel arcs
+conceptually to their neighboring vertex. Every nonempty finite forest has
+a vertex with at most one distinct neighbor. If every vertex has at least
+two, no component is a tree, so the existing forest recognizer would reject
+any requested component. The precheck can select the unchanged heap path
+without allocating the forest scratch arrays. If it finds a leaf or isolated
+vertex, ordinary recognition continues unchanged. Opposite stored arcs do
+not turn a symmetric tree leaf into a degree-two vertex.
+
+The precheck stops a row after two distinct neighbors and the entire scan at
+the first leaf. Its worst-case cost is O(N+E); disconnected queries can still
+pay this global preparation, so the measured benefit is a workload-dependent
+dispatch improvement, not a promise of universal acceleration. The frozen
+33 neighboring controls and four separately registered leaf controls remain
+part of the acceptance evidence.

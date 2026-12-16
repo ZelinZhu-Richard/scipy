@@ -26,6 +26,7 @@ import types
 
 
 REPO = Path(__file__).resolve().parents[3]
+ENTRY_POINT = Path(__file__).resolve()
 BENCHMARK = 'benchmarks/benchmarks/sparse_csgraph_dijkstra.py'
 HISTORICAL = 'd55149bd3b96a72eaa85b8c0fe542cbf8596e3ee'
 PRIMARY = ('Dijkstra', 'DijkstraDensity')
@@ -167,6 +168,7 @@ def worker_main(args):
                 'benchmark_ref': args.benchmark_ref,
                 'benchmark_sha256': benchmark_hash,
                 'driver_sha256': digest(__file__), 'packages': packages,
+                'entry_point_sha256': digest(ENTRY_POINT),
                 'affinity': sorted(os.sched_getaffinity(0)),
                 'threads': {x: os.environ.get(x) for x in
                             ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS',
@@ -224,7 +226,7 @@ class Worker:
             environment.pop('PYTHONPATH', None)
         self.log_path = args.output.with_suffix(f'.{name}.block{block}.stderr.txt')
         self.log = self.log_path.open('w')
-        command = [sys.executable, str(Path(__file__).resolve()), '--worker',
+        command = [sys.executable, str(ENTRY_POINT), '--worker',
                    '--benchmark-ref', args.benchmark_ref]
         if site:
             command += ['--site', str(site)]
@@ -347,6 +349,7 @@ def main():
                   k: str(v) if isinstance(v, Path) else v
                   for k, v in vars(args).items()},
               'run_complete': False, 'blocks': []}
+    record['entry_point_sha256'] = digest(ENTRY_POINT)
     record['platform'] = list(os.uname())
     record['cpu_model'] = next((line.partition(':')[2].strip()
                                for line in Path('/proc/cpuinfo').read_text().splitlines()
@@ -376,6 +379,8 @@ def main():
             if len({value['benchmark_sha256'] for value in metadata.values()}) != 1:
                 raise AssertionError('Workers loaded different benchmark definitions')
             for name, expected in record['build_manifests'].items():
+                if name not in metadata:
+                    continue  # Inventory-only mode starts only the baseline worker.
                 if metadata[name]['extension_sha256'] != expected['extension_sha256']:
                     raise AssertionError(f'{name} binary differs from its build manifest')
                 if metadata[name]['extension_path'] != expected['extension_path']:

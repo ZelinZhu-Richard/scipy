@@ -1,98 +1,94 @@
 # POLARIS-M1 checkpoint
 
-Updated 2026-12-15 23:39:20 UTC. Owner: inherited GPT-6 Astra Pro authoring agent;
-provider API revision not exposed. Root is sole integrator and remote writer.
+Updated 2026-12-16 after the final GCC gate. Authoring agent: inherited GPT-6
+Astra Pro; provider API revision is not exposed. Root is sole integrator and
+remote writer. No requested GPT-6.3 execution is claimed.
 
-## Complete current-pair evidence
+## Current result
 
-Matched upstream baseline is `18418aeb2af9430bf4ef8c644202b8bb48d5f73e`.
-Initial fork source is merge `7c5b12b5315e94d0c35f8b79400e0ff2d51a1659`.
-All four production paths remain unchanged in the M1 worktree. Exact source
-and binary hashes, actual imports and artifact hashes are recorded in
-`results/full-build-pair-validation.json`.
+Final source is frozen in `results/m1-final-source-freeze-v3.json`. The core
+is `fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd`;
+the radix header is unchanged. Two repairs are retained provisionally pending
+frozen performance qualification: distinct-neighbor forest rejection and
+rounded minimum-edge pruning for bounded all-pairs queries. Their arguments,
+fixed attribution results, adverse controls and rejected variants are in
+`M1_CAUSAL_RESULTS.md` and `M1_NUMERICS.md`.
 
-Both ordinary Meson release configurations, complete installed-target builds
-and ordinary installations passed. The verified closure includes all 111
-installed targets, 116 outputs and their dependencies, while omitting only
-the unused second HiGHS archive. This is a full-package build, not literal
-Ninja-all completion. Both use GCC/G++ 14.2, Python 3.12.16, Cython 3.3.2 and
-scoped OpenBLAS. Meson selected NumPy 2.2.4 C headers through pkg-config;
-both actual runtimes use NumPy 2.3.5. Current source needs no Fortran compiler.
+| Final GCC gate | Result |
+| --- | --- |
+| Ordinary full installed package imports | Passed |
+| Installed csgraph collection | 1,702 |
+| Passed tests | 1,673 |
+| Existing optional DOK xfails | 29 |
+| Failures / ordinary skips | 0 / 0 |
+| Full-install exact differential cases | 6,000 passed |
+| Independent source-order numerical cases | 3,216 passed |
+| Additional bounded-label witnesses | 192 passed |
 
-| Gate | Candidate | Baseline |
-| --- | --- | --- |
-| Actual full-prefix imports, including unrelated compiled subpackages | Passed | Passed |
-| Complete installed csgraph collection | 1,684 | 1,406 |
-| Passed tests | 1,655 | 1,377 |
-| Existing optional DOK xfails | 29 | 29 |
-| Failures / ordinary skips | 0 / 0 | 0 / 0 |
+The final complete-package gate is `results/final-gcc-v3-qualification.json`.
+Its binary SHA-256 is
+`3401fe4da54e4e492c00cef837b91f103bdf267974d5582ba461dfc91424e4d0`.
+The first final test invocation had an undefined `csr_array` name in the 18
+new tests. That test-only error, failed package, full logs and initial freeze
+records are preserved; the core binary was unchanged by its correction.
 
-The historical 58 optional sparse skips became 29 passes and 29 existing
-expected failures with actual `sparse` 0.19.3. Their static reason mentions
-an older release; it is not the installed version. Candidate's first suite
-warned that timeout-plugin autoload was disabled. The affected matching
-regression separately passed with `pytest_timeout` enabled. Baseline's full
-suite enabled it, and final frozen-source suites will enable it throughout.
+## Build and baseline scope
 
-The complete candidate passed all 3,216 independent simple-path-oracle
-checks. The two complete installations passed all 6,000 differential cases,
-including 1,200 zero-component and 800 forest cases. All 88 candidate input
-hashes match the exact historical benchmark inventory generated under
-SciPy 1.17. Current upstream's `random_state` to `rng` benchmark edit remains
-distinct; the runner loads the exact historical definitions and preserves
-public-call input representation.
+Matched upstream baseline is `18418aeb2af9430bf4ef8c644202b8bb48d5f73e`;
+the initial fork is merge `7c5b12b5315e94d0c35f8b79400e0ff2d51a1659`.
+The independent baseline full installation passes 1,377 tests plus 29 existing
+xfails. The preserved initial candidate passes 1,655 plus 29 xfails. Their
+full-pair provenance remains `results/full-build-pair-validation.json`.
+Both ordinary Meson release builds include all 111 installed targets, 116
+outputs and their dependency closures. Only the independently verified unused
+second HiGHS archive is omitted. This is a full-package installed-target build,
+not literal default Ninja-all completion.
 
-## Pilot and next causal work
+Both GCC builds use GCC/G++ 14.2, Python 3.12.16, Cython 3.3.2 and scoped OpenBLAS.
+Meson selected NumPy 2.2.4 C headers through pkg-config; runtimes use NumPy 2.3.5.
+Current source requires no Fortran compiler. Actual optional sparse is 0.19.3;
+upstream's retained DOK xfail reason mentions 0.15.1. Keep those facts distinct.
 
-The registered four-process-pair pilot completed in 17.64 seconds with exact
-input and distance agreement. Its paired geometric candidate/baseline time
-ratios are 1.0809 for the original cycle control and 1.1407 for bounded
-positive all-pairs. These are pilot observations, not final claims.
+The full Clang 19.1.7 final-source pipeline started around 00:41 UTC on CPUs 4–5,
+with two compiler jobs and a 3.2 GiB sampled descendant-tree ceiling. It performs
+the same installed-target closure, an ordinary install and runtime gates.
+It is pending, not passed. No second-compiler performance claim is registered.
 
-The preregistered precision rule selects 30 final process pairs for both
-endpoints, with forecast relative margins of 3.2414% and 2.3031%. The desired
-2% planning precision was not achieved within the registered sample ceiling.
-`M1_FINAL_PROTOCOL.md` fixes the final 30-pair and unreduced 88-case protocols
-before any causal candidate timing. Keep both descriptive ratio-of-medians
-and paired-log inference estimands separate.
+## Timing status and limitations
 
-No production repair is accepted yet. Next source task: finish the bounded
-phase-profile and four-mechanism ablation generator. After M2 releases its
-quiet qualification window, compile and install those diagnostic candidates
-through the existing ordinary Meson build, retaining the original complete
-candidate prefix. Unsafe exception-check removal is diagnostic only.
+All 88 historical input records match across the original full installations.
+The historical benchmark uses `random_state=42`; merged current upstream uses
+`rng=42`. These ASTs are not historically identical. Final timing consumes
+the exact historical module and checks every generated input against its
+frozen inventory while retaining the LIL public-call representation.
 
-## Resource limitations and active state
+The four-block precision pilot selects exactly 30 final process blocks for
+both original material regressions. The one-sided 95% upper time ratio must
+be <= 1.05 and its relative margin must separately be <= 2% for a pass. Neither
+criterion is waived. The full 88-case run has three blocks and three samples,
+with the original 24 primary and 64 control denominators. It compares upstream,
+preserved candidate and final candidate. The primary geometric-mean target
+is >= 10.0 exactly. All final measurements remain pending.
 
-There are no active M1 builds, tests or timings at this checkpoint. M2 owns
-the next quiet timing window; only source/docs analysis proceeds here.
+Four adverse exploratory point controls remain explicit in the causal report.
+The cycle remains slower than baseline in the short screen. No final claim
+of repaired non-regression or a new aggregate speedup is justified yet.
 
-The initial default-all runs were deliberately interrupted after inspection
-found a redundant uninstalled archive. Their aggregate compiler RSS is
-unknown. The first resumed monitor also omitted Ninja's separate compiler
-process groups. Candidate build completion is valid, but its recorded 30 MB
-peak is invalid as compiler-memory evidence. No no-op rebuild is substituted
-for that missing observation.
+## Resources, failures and remaining work
 
-The corrected monitor follows descendants and the child session, and its
-separate-process-group control passed. The corrected baseline phase peaked
-at 3,599,679,488 sampled bytes. Adding the largest concurrent candidate-check
-sample gives 4,152,332,288 bytes, below 4 GiB for those recorded samples.
-This is not a hard continuous-time bound. The first input inventory hit its
-temporary 0.5 GiB cap at 66 cases; the preserved retry after compilation used
-a 3 GiB ceiling and matched all 88 cases. All interruptions, failed controls,
-partial records and corrections remain visible.
+The initial process-group RSS monitor missed Ninja compiler child groups.
+Candidate aggregate compiler RSS for that phase is UNKNOWN; successful builds
+cannot retroactively certify it. Corrected monitoring follows descendants and
+the child session. The recorded baseline sampled peak is 3.35 GiB; concurrent
+candidate checks add at most 0.515 GiB in the recorded phase. These are sampled
+bounds, not a joint hard guarantee against unsampled spikes. See
+`results/resource-accounting-correction.json`.
 
-The initial M1 batch began at 21:47:51 UTC. Root extended the finite local
-campaign ceiling to 02:30 UTC on 2026-12-16 specifically to reserve a real
-final-source full Clang build, installation and suite. No paid spending is
-allowed. Scoped Debian Clang 19.1.7 has passed executable/version checks;
-no Clang SciPy build or runtime gate has yet passed. Estimate 30–50 minutes
-for its full installed-target build, with uncertainty. It is not replaced
-by a focused extension check.
-
-Remaining gates are causal diagnosis/repair or visible tradeoffs, final
-frozen-source correctness, the 88-case confirmation, the 30-pair original
-regression bounds, full Clang qualification, updated patch export and the
-unsent human-reproduction packet. Human execution and another architecture
-remain pending. Historical `release-*` and `delivery-*` evidence is unchanged.
+All diagnostic build failures, incomplete inventories, import-path mistakes,
+unsafe exception-removal diagnostics and final test-definition failure are
+retained. Root prospectively extended the finite close-out ceiling to 03:00 UTC
+on December 16 solely for mandatory full Clang, fixed final measurement and
+frozen M2 qualification/audits. No additional optimization trials or paid
+spending are authorized. After Clang, perform the fixed quiet M1 measurements
+and immediately release compute to M2. External human or other-architecture
+reproduction is not completed and must not be represented as passed.

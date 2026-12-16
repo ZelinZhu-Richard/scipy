@@ -1,0 +1,812 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+...........................xxxxxxxx.x.x..xx..xx.x.x.x............xxxxxxx [ 76%]
+xxxxx................................................................... [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+..................FFFFFFFFFFFFFFFFFF..........                           [100%]
+=================================== FAILURES ===================================
+_ test_dijkstra_bounded_minimum_weight[edges0-1.0-expected0-expected_pred0-False] _
+
+directed = False, edges = [(0, 1, 1.0), (1, 2, 1.1102230246251565e-16)]
+limit = 1.0, expected = [0.0, 1.0, 1.0], expected_pred = [-9999, 0, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges0-1.0-expected0-expected_pred0-True] _
+
+directed = True, edges = [(0, 1, 1.0), (1, 2, 1.1102230246251565e-16)]
+limit = 1.0, expected = [0.0, 1.0, 1.0], expected_pred = [-9999, 0, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges1-1.0-expected1-expected_pred1-False] _
+
+directed = False, edges = [(0, 1, 0.8), (0, 2, 0.3), (1, 3, 0.3), (2, 1, 0.3)]
+limit = 1.0, expected = [0.0, 0.6, 0.3, 0.8999999999999999]
+expected_pred = [-9999, 2, 0, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges1-1.0-expected1-expected_pred1-True] _
+
+directed = True, edges = [(0, 1, 0.8), (0, 2, 0.3), (1, 3, 0.3), (2, 1, 0.3)]
+limit = 1.0, expected = [0.0, 0.6, 0.3, 0.8999999999999999]
+expected_pred = [-9999, 2, 0, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges2-1.0-expected2-expected_pred2-False] _
+
+directed = False, edges = [(0, 1, 0.8), (1, 2, 0.0), (2, 3, 0.2)], limit = 1.0
+expected = [0.0, 0.8, 0.8, 1.0], expected_pred = [-9999, 0, 1, 2]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges2-1.0-expected2-expected_pred2-True] _
+
+directed = True, edges = [(0, 1, 0.8), (1, 2, 0.0), (2, 3, 0.2)], limit = 1.0
+expected = [0.0, 0.8, 0.8, 1.0], expected_pred = [-9999, 0, 1, 2]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges3-0.6-expected3-expected_pred3-False] _
+
+directed = False, edges = [(0, 1, 0.3), (1, 2, nan), (1, 2, 0.3), (1, 3, 0.3)]
+limit = 0.6, expected = [0.0, 0.3, 0.6, 0.6], expected_pred = [-9999, 0, 1, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges3-0.6-expected3-expected_pred3-True] _
+
+directed = True, edges = [(0, 1, 0.3), (1, 2, nan), (1, 2, 0.3), (1, 3, 0.3)]
+limit = 0.6, expected = [0.0, 0.3, 0.6, 0.6], expected_pred = [-9999, 0, 1, 1]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges4-1e-323-expected4-expected_pred4-False] _
+
+directed = False
+edges = [(0, 1, np.float64(5e-324)), (1, 2, np.float64(5e-324)), (2, 3, np.float64(5e-324))]
+limit = np.float64(1e-323)
+expected = [0.0, np.float64(5e-324), np.float64(1e-323), inf]
+expected_pred = [-9999, 0, 1, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges4-1e-323-expected4-expected_pred4-True] _
+
+directed = True
+edges = [(0, 1, np.float64(5e-324)), (1, 2, np.float64(5e-324)), (2, 3, np.float64(5e-324))]
+limit = np.float64(1e-323)
+expected = [0.0, np.float64(5e-324), np.float64(1e-323), inf]
+expected_pred = [-9999, 0, 1, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges5-1.7976931348623157e+308-expected5-expected_pred5-False] _
+
+directed = False
+edges = [(0, 1, np.float64(1.7976931348623157e+308)), (1, 2, np.float64(1.7976931348623157e+308))]
+limit = np.float64(1.7976931348623157e+308)
+expected = [0.0, np.float64(1.7976931348623157e+308), inf]
+expected_pred = [-9999, 0, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges5-1.7976931348623157e+308-expected5-expected_pred5-True] _
+
+directed = True
+edges = [(0, 1, np.float64(1.7976931348623157e+308)), (1, 2, np.float64(1.7976931348623157e+308))]
+limit = np.float64(1.7976931348623157e+308)
+expected = [0.0, np.float64(1.7976931348623157e+308), inf]
+expected_pred = [-9999, 0, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges6-0.5-expected6-expected_pred6-False] _
+
+directed = False
+edges = [(0, 1, 0.25), (1, 2, np.float64(0.25000000000000006)), (2, 3, 0.25)]
+limit = 0.5, expected = [0.0, 0.25, 0.5, inf]
+expected_pred = [-9999, 0, 1, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges6-0.5-expected6-expected_pred6-True] _
+
+directed = True
+edges = [(0, 1, 0.25), (1, 2, np.float64(0.25000000000000006)), (2, 3, 0.25)]
+limit = 0.5, expected = [0.0, 0.25, 0.5, inf]
+expected_pred = [-9999, 0, 1, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges7-1.0-expected7-expected_pred7-False] _
+
+directed = False, edges = [(0, 1, nan), (1, 2, inf)], limit = 1.0
+expected = [0.0, inf, inf], expected_pred = [-9999, -9999, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges7-1.0-expected7-expected_pred7-True] _
+
+directed = True, edges = [(0, 1, nan), (1, 2, inf)], limit = 1.0
+expected = [0.0, inf, inf], expected_pred = [-9999, -9999, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges8-1.0-expected8-expected_pred8-False] _
+
+directed = False, edges = [(0, 1, 1.0), (1, 2, 1.0)], limit = 1.0
+expected = [0.0, 1.0, inf], expected_pred = [-9999, 0, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+_ test_dijkstra_bounded_minimum_weight[edges8-1.0-expected8-expected_pred8-True] _
+
+directed = True, edges = [(0, 1, 1.0), (1, 2, 1.0)], limit = 1.0
+expected = [0.0, 1.0, inf], expected_pred = [-9999, 0, -9999]
+
+    @pytest.mark.parametrize('directed', [False, True])
+    @pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+        ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+        ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+         [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+        ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+         [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+        ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+         [0., .3, .6, .6], [-9999, 0, 1, 1]),
+        ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+          (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+         [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+         [-9999, 0, 1, -9999]),
+        ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+         np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+        ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+         [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+        ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+         [0., np.inf, np.inf], [-9999, -9999, -9999]),
+        ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+    ])
+    def test_dijkstra_bounded_minimum_weight(
+            directed, edges, limit, expected, expected_pred):
+        # All-pairs bounded queries may omit queue entries whose next extension
+        # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+        n = len(expected)
+        edges = sorted(edges, key=lambda edge: edge[0])
+        rows, cols, weights = map(np.asarray, zip(*edges))
+        indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+>       graph = csr_array((weights, cols.astype(np.int32), indptr.astype(np.int32)),
+                ^^^^^^^^^
+                          shape=(n, n))
+E       NameError: name 'csr_array' is not defined
+
+/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages/scipy/sparse/csgraph/tests/test_shortest_path.py:1379: NameError
+=========================== short test summary info ============================
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-reverse_cuthill_mckee] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-maximum_bipartite_matching] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-structural_rank] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_connected_components[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_laplacian[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_order_search[DOK-breadth_first_order] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_order_search[DOK-depth_first_order] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_tree_search[DOK-breadth_first_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_tree_search[DOK-depth_first_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_minimum_spanning_tree[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_maximum_flow[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_min_weight_full_bipartite_matching[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-minimum_spanning_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-minimum_spanning_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges0-1.0-expected0-expected_pred0-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges0-1.0-expected0-expected_pred0-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges1-1.0-expected1-expected_pred1-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges1-1.0-expected1-expected_pred1-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges2-1.0-expected2-expected_pred2-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges2-1.0-expected2-expected_pred2-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges3-0.6-expected3-expected_pred3-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges3-0.6-expected3-expected_pred3-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges4-1e-323-expected4-expected_pred4-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges4-1e-323-expected4-expected_pred4-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges5-1.7976931348623157e+308-expected5-expected_pred5-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges5-1.7976931348623157e+308-expected5-expected_pred5-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges6-0.5-expected6-expected_pred6-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges6-0.5-expected6-expected_pred6-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges7-1.0-expected7-expected_pred7-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges7-1.0-expected7-expected_pred7-True]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges8-1.0-expected8-expected_pred8-False]
+FAILED tests/test_shortest_path.py::test_dijkstra_bounded_minimum_weight[edges8-1.0-expected8-expected_pred8-True]
+18 failed, 1655 passed, 29 xfailed in 9.40s

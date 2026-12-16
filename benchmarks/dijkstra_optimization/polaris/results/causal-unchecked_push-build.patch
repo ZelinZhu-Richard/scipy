@@ -1,0 +1,19 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -813,14 +813,14 @@
+     cdef cppclass DijkstraBinaryHeap:
+         DijkstraBinaryHeap() except +
+         size_t size() noexcept
+-        void push(const dist_index_pair_t&) except +
++        void push(const dist_index_pair_t&)
+         dist_index_pair_t top() noexcept
+         void pop() noexcept
+ 
+     cdef cppclass DijkstraRadixHeap:
+         DijkstraRadixHeap() noexcept
+         size_t size() noexcept
+-        void push(const dist_index_pair_t&) except +
++        void push(const dist_index_pair_t&)
+         dist_index_pair_t top() except +
+         void pop() noexcept
+         bint binary_mode() noexcept

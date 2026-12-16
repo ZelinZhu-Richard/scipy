@@ -83,6 +83,16 @@ def main():
         assert actual['complete_group_inventory'] and actual['measured_case_count'] == count
         assert math.isclose(actual['comparisons']['baseline']['geometric_mean_speedup'], speedup)
         checks.append({'case': f'{group} constant-ratio analytical fixture', 'status': 'passed'})
+    stable = analysis.interval([math.log(1.04)] * 4)
+    assert stable['within_5_percent_target']
+    assert stable['within_2_percent_precision_target']
+    assert stable['joint_regression_and_precision_target']
+    checks.append({'case': 'known constant ratio passes both final criteria', 'status': 'passed'})
+    wide = analysis.interval([math.log(.45), math.log(.55)] * 3)
+    assert wide['within_5_percent_target']
+    assert not wide['within_2_percent_precision_target']
+    assert not wide['joint_regression_and_precision_target']
+    checks.append({'case': 'fast but imprecise ratio cannot pass final precision criterion', 'status': 'passed'})
     summary = runner.summarize(raw)
     assert summary['per_case_estimator'] == 'ratio of median process mean call times'
     assert summary['groups']['all']['count'] == len(raw['blocks'][0]['cases'])

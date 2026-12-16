@@ -1,0 +1,4 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-candidate'
+[1/3] Generating 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp'
+[2/3] Compiling C++ object scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/meson-generated__shortest_path.cpp.o
+[3/3] Linking target scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so

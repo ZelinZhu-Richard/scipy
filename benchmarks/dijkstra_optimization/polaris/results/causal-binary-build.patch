@@ -1,0 +1,11 @@
+--- a/scipy/sparse/csgraph/_shortest_path.pyx
++++ b/scipy/sparse/csgraph/_shortest_path.pyx
+@@ -691,7 +691,7 @@
+     # A bounded query can visit far fewer edges than this scan would read.
+     cdef bint unit_weights = unweighted or (
+         limitf == INFINITY and _dijkstra_is_unit_weight(csgraph.data))
+-    cdef bint use_radix = (not negative_weights
++    cdef bint use_radix = (False and not negative_weights
+                            and dijkstra_radix_heap_supported())
+     csr_data = csgraph.data
+     csr_indices, csr_indptr = safely_cast_index_arrays(csgraph, ITYPE, msg="csgraph")

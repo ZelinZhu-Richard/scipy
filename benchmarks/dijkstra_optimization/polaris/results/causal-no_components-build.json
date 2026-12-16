@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-15T23:58:25.129838+00:00",
+  "variant": "no_components",
+  "base_ref": "7c5b12b5315e94d0c35f8b79400e0ff2d51a1659",
+  "original_source_sha256": "c58a847e1764842c8876d953562ccde1ecba3ecef3beb7c1aa80bf3e990cf3e1",
+  "candidate_source_sha256": "f3ba7424378177967e348b584d870568b436e4ac8a18e89da46856e45ac7d761",
+  "generator_sha256": "0e1d3cfcbb5076053340e2a6dff878db3b9fba240df9ed617db38d46a25185ae",
+  "output_dir": "/workspace/scratch/0c12673a9383/m1-causal/no_components",
+  "patch": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.patch",
+  "patch_sha256": "6b1c1ab68af6f768f6084a1a0b694c15b72fb9d64d567f4cd68a0a16925bb19d",
+  "status": "failed",
+  "releasable": false,
+  "warning": "Causal diagnostic only",
+  "profile_phase_names": null,
+  "commands": [
+    {
+      "phase": "compile",
+      "command": [
+        "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py",
+        "--record",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.compile.json",
+        "--log",
+        "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.compile.log",
+        "--max-rss-gib",
+        "3.5",
+        "--timeout-seconds",
+        "600",
+        "--",
+        "/workspace/scratch/0c12673a9383/m1-env/bin/ninja",
+        "-C",
+        "/workspace/scratch/0c12673a9383/m1-build-candidate",
+        "-j",
+        "1",
+        "scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+      "record": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.compile.json"
+    }
+  ],
+  "source_restored": true,
+  "build_tree_note": "After source restoration, rebuild before installing another source identity",
+  "failure": "CalledProcessError(1, ['/workspace/scratch/0c12673a9383/m1-env/bin/python', '/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/run_limited.py', '--record', '/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.compile.json', '--log', '/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_components-build.compile.log', '--max-rss-gib', '3.5', '--timeout-seconds', '600', '--', '/workspace/scratch/0c12673a9383/m1-env/bin/ninja', '-C', '/workspace/scratch/0c12673a9383/m1-build-candidate', '-j', '1', 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so'])",
+  "finished_utc": "2026-12-15T23:58:26.795075+00:00"
+}

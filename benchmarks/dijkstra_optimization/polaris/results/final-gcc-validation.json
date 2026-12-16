@@ -1,0 +1,37 @@
+{
+  "status": "passed GCC correctness; Clang and final performance pending",
+  "created_utc": "2026-12-16T00:42:24.665512+00:00",
+  "source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b"
+  },
+  "extension_sha256": "3401fe4da54e4e492c00cef837b91f103bdf267974d5582ba461dfc91424e4d0",
+  "compiled_and_installed_binary_match": true,
+  "csgraph_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "29",
+    "tests": "1702",
+    "time": "8.955",
+    "timestamp": "2026-12-15T19:39:08.256855-05:00",
+    "hostname": "f3de60a90500"
+  },
+  "test_passes": 1673,
+  "expected_xfails": 29,
+  "ordinary_skips": 0,
+  "differential_cases": 6000,
+  "numeric_oracle_cases": 3216,
+  "bounded_witness_cases": 192,
+  "evidence_sha256": {
+    "m1-final-source-freeze-v3.json": "265adef9b663cb09abe48c50931cd8e1db7a9a5513694071be7ec77b78b154e9",
+    "final-gcc-v3-qualification.json": "82ec2a2cfd0977689628b310dd47e6bd05fc176885a9423e03b589cb71a8ea2b",
+    "final-gcc-v3-manifest.json": "5a28de29fe66aa3f38f6a88378943a0ca72480a54839a94b172c625f1b3bc7dd",
+    "final-gcc-v3-csgraph-tests.xml": "8bc07cb044951211119114eb47fe8a26faa166eb26ef3bb7fd93ea1005e1f225",
+    "final-gcc-v3-differential.json": "6af9571eef53770894744a1fb15bf7a6a5c8bdbb15435e02a184a169f7bfe848",
+    "final-gcc-v3-numeric-oracle.json": "3e6bc7edcbde053c158282e11ff7237844655b641888f301b528757a70b2edd7",
+    "final-gcc-v3-bounded-witnesses.json": "8cd31c099d488e6da4606589f6f4595bbcf437834675840ef129995ba0c1dd41",
+    "harness-validation-v4.json": "79ab8b23c0b945790f52da15bef5142c3c6e977367030d646706288a825910fb"
+  }
+}

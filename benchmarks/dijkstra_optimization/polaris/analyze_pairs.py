@@ -85,7 +85,11 @@ def interval(values):
             'two_sided_95_speedup': ([1 / two_sided[1], 1 / two_sided[0]]
                                    if two_sided is not None else None),
             'bootstrap_one_sided_95_upper_ratio': float(np.quantile(bootstrap, .95)),
-            'within_5_percent_target': upper <= 1.05 if upper is not None else None}
+            'within_5_percent_target': upper <= 1.05 if upper is not None else None,
+            'relative_one_sided_margin': upper / math.exp(center) - 1 if upper is not None else None,
+            'within_2_percent_precision_target': upper / math.exp(center) <= 1.02 if upper is not None else None,
+            'joint_regression_and_precision_target': (upper <= 1.05 and upper / math.exp(center) <= 1.02)
+                                                     if upper is not None else None}
 
 
 def aggregate_intervals(effects, inventory):

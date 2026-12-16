@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-16T00:39:04.310993+00:00",
+  "status": "frozen before final gates",
+  "source_sha256": {
+    "scipy/sparse/csgraph/_shortest_path.pyx": "fa62ff1a44dfdc1056f5515cc111a634a7b820aa8bf453b53b6c6b7a6cc2a8dd",
+    "scipy/sparse/csgraph/dijkstra_radix_heap.h": "ee659f6568e398023ff133d794a560e3e03ebefe8890c85f691951b06ac0dede",
+    "scipy/sparse/csgraph/tests/test_shortest_path.py": "eec816bf9d8750e04383390f30798a325b0b725a4c140be6839e7f353fc6b49b"
+  },
+  "diagnostic_source_sha256": "877ba012e4f4b0ab8c10d2ae6958c854f4569dc28722157c2a1921cc3741ce7a",
+  "changes_since_diagnostic": "comments, minimum helper docstring, redundant forest_done assignment removed, and 18 targeted tests",
+  "no_more_tuning": true,
+  "adverse_point_controls_retained": [
+    "random_degree8_n1024",
+    "tree_plus_edge_n100000",
+    "positive_n384_density0.49_unlimited",
+    "symmetric_tree"
+  ],
+  "changes_since_freeze_v1": "Remove unreachable bounded deduplicate_sources argument/check and misleading shared-caller comment; fix blank lines and test continuation alignment. No algorithm change.",
+  "changes_since_freeze_v2": "Test-only correction: use imported scipy.sparse.csr_array instead of undefined unqualified csr_array. Original1655 pass/29xfail and all18 NameError failures preserved. Core and binary unchanged."
+}

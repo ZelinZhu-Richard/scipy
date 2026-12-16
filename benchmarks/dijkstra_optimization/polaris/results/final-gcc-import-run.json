@@ -1,0 +1,56 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_build_manifest.py",
+    "--source-dir",
+    "/workspace/scratch/0c12673a9383/scipy-m1",
+    "--build-dir",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--site",
+    "/workspace/scratch/0c12673a9383/m1-final/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-manifest.json"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-16T00:37:58.617650+00:00",
+  "finished_utc": "2026-12-16T00:38:01.314109+00:00",
+  "wall_seconds": 2.696468548001576,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 114835456,
+  "peak_sample_processes": [
+    {
+      "pid": 13,
+      "parent": 12,
+      "process_group": 13,
+      "session": 13,
+      "rss_bytes": 107909120
+    },
+    {
+      "pid": 15,
+      "parent": 13,
+      "process_group": 13,
+      "session": 13,
+      "rss_bytes": 2904064
+    },
+    {
+      "pid": 25,
+      "parent": 15,
+      "process_group": 13,
+      "session": 13,
+      "rss_bytes": 4022272
+    }
+  ],
+  "root_child_pid": 13,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3221225472,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 2.039196,
+  "child_system_cpu_seconds": 0.38665499999999997,
+  "affinity": [
+    6
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/final-gcc-import.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

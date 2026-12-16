@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "scope": "harness and analytical fixtures; not performance evidence",
+  "source_sha256": {
+    "full_bench.py": "35e0d7fcc064df6f4ddca06ac0dcfc5ea231ed4cbfd89141f642e202ff2bd64e",
+    "analyze_pairs.py": "b13ed0a2ade0629411dbfb7aba19fd67bca7e3f42725a17a6f53fd71ab04913e",
+    "check_measurement.py": "2b96310ba3370e3d6d57830c52c98a469ad4c519520b1711645391178a07c831"
+  },
+  "checks": [
+    {
+      "case": "valid prior transport record",
+      "status": "accepted"
+    },
+    {
+      "case": "empty blocks",
+      "status": "rejected",
+      "reason": "Process-block count differs from the protocol"
+    },
+    {
+      "case": "truncated block count",
+      "status": "rejected",
+      "reason": "Process-block count differs from the protocol"
+    },
+    {
+      "case": "empty cases",
+      "status": "rejected",
+      "reason": "Measured case inventory differs from the protocol"
+    },
+    {
+      "case": "missing sample",
+      "status": "rejected",
+      "reason": "Sample count differs from the protocol"
+    },
+    {
+      "case": "zero timing",
+      "status": "rejected",
+      "reason": "Timing samples must be finite and positive"
+    },
+    {
+      "case": "infinite timing",
+      "status": "rejected",
+      "reason": "Timing samples must be finite and positive"
+    },
+    {
+      "case": "inconsistent elapsed",
+      "status": "rejected",
+      "reason": "Inconsistent elapsed and per-call timing"
+    },
+    {
+      "case": "duplicate implementation",
+      "status": "rejected",
+      "reason": "Sample order or implementation inventory differs"
+    },
+    {
+      "case": "--blocks 0",
+      "status": "rejected"
+    },
+    {
+      "case": "--blocks -1",
+      "status": "rejected"
+    },
+    {
+      "case": "--repeats 0",
+      "status": "rejected"
+    },
+    {
+      "case": "--sample-time 0",
+      "status": "rejected"
+    },
+    {
+      "case": "--sample-time nan",
+      "status": "rejected"
+    },
+    {
+      "case": "--sample-time inf",
+      "status": "rejected"
+    },
+    {
+      "case": "--warmups -1",
+      "status": "rejected"
+    },
+    {
+      "case": "empty regex",
+      "status": "rejected without completion"
+    },
+    {
+      "case": "primary constant-ratio analytical fixture",
+      "status": "passed"
+    },
+    {
+      "case": "additional constant-ratio analytical fixture",
+      "status": "passed"
+    },
+    {
+      "case": "all constant-ratio analytical fixture",
+      "status": "passed"
+    },
+    {
+      "case": "known constant ratio passes both final criteria",
+      "status": "passed"
+    },
+    {
+      "case": "fast but imprecise ratio cannot pass final precision criterion",
+      "status": "passed"
+    },
+    {
+      "case": "descriptive estimator and inventory",
+      "status": "passed"
+    }
+  ]
+}

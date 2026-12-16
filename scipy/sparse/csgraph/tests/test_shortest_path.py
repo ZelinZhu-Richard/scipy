@@ -1345,3 +1345,56 @@ def test_dijkstra_invalid_readonly_strided_sources(position, invalid_index):
     assert_array_equal(backing, before)
     assert not indices.flags.writeable
     assert indices.strides == (2 * indices.itemsize,)
+
+
+@pytest.mark.parametrize('directed', [False, True])
+@pytest.mark.parametrize('edges, limit, expected, expected_pred', [
+    ([(0, 1, 1.), (1, 2, 2.**-53)], 1., [0., 1., 1.], [-9999, 0, 1]),
+    ([(0, 1, .8), (0, 2, .3), (2, 1, .3), (1, 3, .3)], 1.,
+     [0., .3 + .3, .3, (.3 + .3) + .3], [-9999, 2, 0, 1]),
+    ([(0, 1, .8), (1, 2, 0.), (2, 3, .2)], 1.,
+     [0., .8, .8, 1.], [-9999, 0, 1, 2]),
+    ([(0, 1, .3), (1, 2, np.nan), (1, 2, .3), (1, 3, .3)], .6,
+     [0., .3, .6, .6], [-9999, 0, 1, 1]),
+    ([(0, 1, np.nextafter(0., 1.)), (1, 2, np.nextafter(0., 1.)),
+      (2, 3, np.nextafter(0., 1.))], 2 * np.nextafter(0., 1.),
+     [0., np.nextafter(0., 1.), 2 * np.nextafter(0., 1.), np.inf],
+     [-9999, 0, 1, -9999]),
+    ([(0, 1, np.finfo(float).max), (1, 2, np.finfo(float).max)],
+     np.finfo(float).max, [0., np.finfo(float).max, np.inf], [-9999, 0, -9999]),
+    ([(0, 1, .25), (1, 2, np.nextafter(.25, np.inf)), (2, 3, .25)], .5,
+     [0., .25, .5, np.inf], [-9999, 0, 1, -9999]),
+    ([(0, 1, np.nan), (1, 2, np.inf)], 1.,
+     [0., np.inf, np.inf], [-9999, -9999, -9999]),
+    ([(0, 1, 1.), (1, 2, 1.)], 1., [0., 1., np.inf], [-9999, 0, -9999]),
+])
+def test_dijkstra_bounded_minimum_weight(
+        directed, edges, limit, expected, expected_pred):
+    # All-pairs bounded queries may omit queue entries whose next extension
+    # exceeds the cutoff. Preserve terminal outputs and later rediscoveries.
+    n = len(expected)
+    edges = sorted(edges, key=lambda edge: edge[0])
+    rows, cols, weights = map(np.asarray, zip(*edges))
+    indptr = np.r_[0, np.cumsum(np.bincount(rows.astype(int), minlength=n))]
+    graph = scipy.sparse.csr_array(
+        (weights, cols.astype(np.int32), indptr.astype(np.int32)), shape=(n, n))
+    for attr in ('data', 'indices', 'indptr'):
+        values = getattr(graph, attr)
+        backing = np.empty(2 * len(values), dtype=values.dtype)
+        backing[::2] = values
+        view = backing[::2]
+        view.flags.writeable = False
+        setattr(graph, attr, view)
+    before = tuple(getattr(graph, attr).tobytes()
+                   for attr in ('data', 'indices', 'indptr'))
+    dist, pred = dijkstra(graph, directed=directed, limit=limit,
+                         return_predecessors=True)
+    assert_array_equal(dist[0], expected)
+    assert_array_equal(pred[0], expected_pred)
+    # Explicit sources retain the ordinary weighted search route.
+    reference = dijkstra(graph, directed=directed, limit=limit,
+                         indices=np.arange(n))
+    assert_array_equal(dist, reference)
+    assert_array_equal(dijkstra(graph, directed=directed, limit=limit), dist)
+    assert before == tuple(getattr(graph, attr).tobytes()
+                           for attr in ('data', 'indices', 'indptr'))

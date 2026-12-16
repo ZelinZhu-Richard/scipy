@@ -1,0 +1,62 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/ninja",
+    "-C",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "-j",
+    "1",
+    "scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so"
+  ],
+  "cwd": "/workspace/scratch/0c12673a9383/scipy-m1",
+  "started_utc": "2026-12-15T23:58:05.958489+00:00",
+  "finished_utc": "2026-12-15T23:58:21.277778+00:00",
+  "wall_seconds": 15.319315999997343,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 368812032,
+  "peak_sample_processes": [
+    {
+      "pid": 9,
+      "parent": 8,
+      "process_group": 9,
+      "session": 9,
+      "rss_bytes": 8007680
+    },
+    {
+      "pid": 13,
+      "parent": 9,
+      "process_group": 13,
+      "session": 9,
+      "rss_bytes": 786432
+    },
+    {
+      "pid": 14,
+      "parent": 13,
+      "process_group": 13,
+      "session": 9,
+      "rss_bytes": 1179648
+    },
+    {
+      "pid": 15,
+      "parent": 14,
+      "process_group": 13,
+      "session": 9,
+      "rss_bytes": 358838272
+    }
+  ],
+  "root_child_pid": 9,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3758096384,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 13.898806,
+  "child_system_cpu_seconds": 1.217233,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-no_forest-build.compile.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}

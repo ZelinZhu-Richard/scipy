@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/forest_leaf_bench.py", line 40, in <module>
+    full_bench.main()
+  File "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_bench.py", line 382, in main
+    if metadata[name]['extension_sha256'] != expected['extension_sha256']:
+       ~~~~~~~~^^^^^^
+KeyError: 'candidate'

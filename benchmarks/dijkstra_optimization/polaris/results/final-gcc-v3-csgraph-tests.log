@@ -1,0 +1,55 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+...........................xxxxxxxx.x.x..xx..xx.x.x.x............xxxxxxx [ 76%]
+xxxxx................................................................... [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+..............................................                           [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-reverse_cuthill_mckee] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-maximum_bipartite_matching] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_csgraph_equiv[DOK-structural_rank] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_connected_components[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_laplacian[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_order_search[DOK-breadth_first_order] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_order_search[DOK-depth_first_order] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_tree_search[DOK-breadth_first_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_tree_search[DOK-depth_first_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_minimum_spanning_tree[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_maximum_flow[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_min_weight_full_bipartite_matching[DOK] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-inf-isposinf-minimum_spanning_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-shortest_path] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-dijkstra] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-floyd_warshall] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-bellman_ford] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-johnson] - pydata/sparse (0.15.1) does not implement necessary operations
+XFAIL tests/test_pydata_sparse.py::test_nonzero_fill_value[DOK-nan-isnan-minimum_spanning_tree] - pydata/sparse (0.15.1) does not implement necessary operations
+1673 passed, 29 xfailed in 8.96s

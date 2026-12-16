@@ -1,0 +1,18 @@
+ninja: Entering directory `/workspace/scratch/0c12673a9383/m1-build-candidate'
+[1/3] Generating 'scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp'
+FAILED: [code=1] scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp 
+/workspace/scratch/0c12673a9383/m1-env/bin/cython --cplus -3 --fast-fail -Xfreethreading_compatible=True --shared=scipy._cyutility --output-file scipy/sparse/csgraph/_shortest_path.cpython-312-x86_64-linux-gnu.so.p/_shortest_path.cpp --include-dir . ../scipy-m1/scipy/sparse/csgraph/_shortest_path.pyx
+
+Error compiling Cython file:
+------------------------------------------------------------
+...
+    # offsets are stored in ITYPE, so they must also fit its signed range.
+    cdef bint forest_done = False
+    if (not min_only and len(indices) >= 2 and not directed
+            and not unit_weights and not negative_weights
+            and limitf == INFINITY and N <= INT_MAX and csgraph.nnz <= 2 * N
+            and (zero_representatives is None or n_components == N)):
+                                                 ^
+------------------------------------------------------------
+/workspace/scratch/0c12673a9383/scipy-m1/scipy/sparse/csgraph/_shortest_path.pyx:756:49: undeclared name not builtin: n_components
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,66 @@
+{
+  "command": [
+    "/workspace/scratch/0c12673a9383/m1-env/bin/python",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/full_build_manifest.py",
+    "--source-dir",
+    "/workspace/scratch/0c12673a9383/scipy-m1",
+    "--build-dir",
+    "/workspace/scratch/0c12673a9383/m1-build-candidate",
+    "--site",
+    "/workspace/scratch/0c12673a9383/m1-causal/profile/installed/workspace/scratch/0c12673a9383/m1-install-candidate/lib/python3.12/site-packages",
+    "--output",
+    "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-profile-build.manifest.json"
+  ],
+  "cwd": "/tmp",
+  "started_utc": "2026-12-15T23:55:38.020531+00:00",
+  "finished_utc": "2026-12-15T23:55:40.839480+00:00",
+  "wall_seconds": 2.81895983999857,
+  "exit_code": 0,
+  "peak_sampled_aggregate_rss_bytes": 114761728,
+  "peak_sample_processes": [
+    {
+      "pid": 25,
+      "parent": 24,
+      "process_group": 25,
+      "session": 25,
+      "rss_bytes": 111484928
+    },
+    {
+      "pid": 52,
+      "parent": 25,
+      "process_group": 25,
+      "session": 25,
+      "rss_bytes": 1572864
+    },
+    {
+      "pid": 53,
+      "parent": 52,
+      "process_group": 25,
+      "session": 25,
+      "rss_bytes": 786432
+    },
+    {
+      "pid": 73,
+      "parent": 53,
+      "process_group": 25,
+      "session": 25,
+      "rss_bytes": 917504
+    }
+  ],
+  "root_child_pid": 25,
+  "rss_scope": "live descendant tree plus child session, including separate process groups",
+  "rss_sample_period_seconds": 0.2,
+  "rss_limit_bytes": 3758096384,
+  "timeout_seconds": 600.0,
+  "termination_reason": null,
+  "child_user_cpu_seconds": 2.274746,
+  "child_system_cpu_seconds": 0.311537,
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/workspace/scratch/0c12673a9383/scipy-m1/benchmarks/dijkstra_optimization/polaris/results/causal-profile-build.import.log",
+  "monitor_sha256": "09502be5f446ca34f83221a6e7afd77d9f59825d4907117b68a21d4ad801caa5"
+}
